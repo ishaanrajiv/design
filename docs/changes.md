@@ -9,6 +9,7 @@ To update an app: copy the new `dist/tokens.css` or `dist/Design.swift` over the
 ## 2026-12-11
 
 - **`Design.Type` is now `Design.Typography`.** The 2026-12-10 `Design.swift` doesn't compile; copy this one over it.
+- **`.designLift()` works off the main actor,** in a `TextFieldStyle` body or a `PhotosPicker` label, where the 2026-12-10 version failed under Swift 6.
 - **`Font.designTitle` and `Font.designFigure`** are the same styles, for use inside `extension Font` (where `Design` means SwiftUI's `Font.Design`).
 - Nothing changes on the web: `tokens.css` differs only in its version.
 

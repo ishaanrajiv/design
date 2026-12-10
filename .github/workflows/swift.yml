@@ -19,9 +19,12 @@ jobs:
         run: |
           node scripts/build.mjs
           git diff --exit-code -- dist marks/out docs
-      - name: Design.swift compiles for iOS and macOS
+      # -emit-sil runs Swift 6's concurrency checks, which -typecheck skips.
+      - name: Design.swift compiles for iOS and macOS in Swift 6
         run: |
-          xcrun swiftc -typecheck -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
+          xcrun swiftc -swift-version 6 -wmo -emit-sil -o /dev/null -module-name UseDesign \
+            -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
             -target arm64-apple-ios17.0-simulator dist/Design.swift scripts/check/UseDesign.swift
-          xcrun swiftc -typecheck -sdk "$(xcrun --sdk macosx --show-sdk-path)" \
+          xcrun swiftc -swift-version 6 -wmo -emit-sil -o /dev/null -module-name UseDesign \
+            -sdk "$(xcrun --sdk macosx --show-sdk-path)" \
             -target arm64-apple-macos14.0 dist/Design.swift scripts/check/UseDesign.swift

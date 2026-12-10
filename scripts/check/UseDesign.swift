@@ -22,3 +22,12 @@ struct UseDesign: View {
 extension Font {
     static let inAnExtension = Font.designTitle
 }
+
+// SwiftUI builds a text field style's body and a picker's label off the main actor, so
+// designLift() has to work there too. Only Swift 6's region checks catch this, which is
+// why the workflow compiles to SIL rather than only type-checking.
+struct LiftedField: TextFieldStyle {
+    func _body(configuration: TextField<Self._Label>) -> some View {
+        configuration.background(Capsule().fill(Design.Ground.raised)).designLift()
+    }
+}
