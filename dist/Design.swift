@@ -33,7 +33,7 @@ public enum Design {
 
     /// Large titles and the figures that matter, in the system font like everything else on Apple platforms.
     /// Only the wordmark is Geist.
-    public enum Type {
+    public enum Typography {
         public static let title = Font.largeTitle.weight(.semibold)
         public static let figure = Font.body.weight(.semibold).monospacedDigit()
     }
@@ -141,6 +141,14 @@ public struct DesignLift: ViewModifier {
 
 extension View {
     public func designLift() -> some View { modifier(DesignLift()) }
+}
+
+/// Inside `extension Font`, `Design` names SwiftUI's `Font.Design`, so the type styles are here too:
+/// `.font(.designTitle)`, `.font(.designFigure)`.
+private typealias DesignTokens = Design
+extension Font {
+    public static let designTitle = DesignTokens.Typography.title
+    public static let designFigure = DesignTokens.Typography.figure
 }
 
 extension Color {

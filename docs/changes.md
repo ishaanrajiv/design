@@ -15,7 +15,7 @@ The first version with a stamp. It covers everything since the first design lang
 - **Light grounds lighten as things rise:** Surface `#EAE4E3` → `#FAF8F7`, Raised `#E0D9D8` → `#FFFFFF`. Ground stays `#F2EDED`. Dark mode is unchanged.
 - **Secondary text on the web, light mode:** `rgba(60, 60, 67, 0.6)` → `#6D6B6F`, so it reaches 4.5:1 on every ground. Apple platforms keep the system's `.secondary`.
 - **Web text is Geist** (`--ds-font`), not the system font. Titles and figures are Geist too, changing only weight and tracking. The wordmark is still Geist 500 everywhere.
-- **Apple titles and figures are the system font,** semibold (`Design.Type.title`, `Design.Type.figure`). Any Geist title or figure in an app moves back to the system font.
+- **Apple titles and figures are the system font,** semibold (`.font(.designTitle)`, `.font(.designFigure)`, or `Design.Typography.title` and `.figure`). Any Geist title or figure in an app moves back to the system font.
 
 ### Names added
 
