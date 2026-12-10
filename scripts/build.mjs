@@ -286,7 +286,7 @@ public struct DesignLift: ViewModifier {
 }
 
 extension View {
-    public func designLift() -> some View { modifier(DesignLift()) }
+    nonisolated public func designLift() -> some View { modifier(DesignLift()) }
 }
 
 /// Inside \`extension Font\`, \`Design\` names SwiftUI's \`Font.Design\`, so the type styles are here too:
