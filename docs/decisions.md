@@ -10,6 +10,7 @@ What we decided, why, and what we turned down. Newest first. A product goes by i
 - **Unlit marks are published** (`mark-*-unlit.svg`): the same mark with its light out, the lit unit at ink 0.2 over the page. Every agent drew its own from the old description (every piece in ink at 0.2 and 0.32), and the judges read that as a disabled icon. Keeping the rest of the mark as it is lets it read as itself, waiting.
 - **Group before boxing, and say a state once:** the judges called a column of identical rounded cards a dashboard template, and caught "Failing" said twice. Settings are rows on one surface; a card is for one thing you act on.
 - **Added as trial tokens:** a capsule corner (`--ds-radius-full`) and the web's text sizes (`--ds-size-*`, from Apple's text styles). Agents invented both.
+- **Fourth round, with Vercel's design.md as a third arm** (same two screens, three of each): ours again took the top three places with both judges on both screens. Three wordings were tightened after agents read them too literally: Save is disabled, not neutral, until something changes; a history row keeps its own result even when the state is said above it; and a full meter says what's left ("2 GB left").
 - Kept: the selected tab in the app's tint while a chosen pill is lit. Both judges called it two colours for "selected", but the tab bar is the system's, tinted by the app, and the platform comes first.
 
 ## 2026-12-10: one family per platform, one colour for actions
