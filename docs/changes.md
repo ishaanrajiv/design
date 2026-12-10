@@ -6,6 +6,12 @@ Every generated file names its version: the first line of `dist/tokens.css` and 
 
 To update an app: copy the new `dist/tokens.css` or `dist/Design.swift` over the old one, keep the app's own choices (its accent, its tint) where they were, then work through the list below for every version newer than the app's. The reasons are in [decisions.md](decisions.md) under the same dates.
 
+## 2026-12-11
+
+- **`Design.Type` is now `Design.Typography`.** The 2026-12-10 `Design.swift` doesn't compile; copy this one over it.
+- **`Font.designTitle` and `Font.designFigure`** are the same styles, for use inside `extension Font` (where `Design` means SwiftUI's `Font.Design`).
+- Nothing changes on the web: `tokens.css` differs only in its version.
+
 ## 2026-12-10
 
 The first version with a stamp. It covers everything since the first design language (2026-11-14).
@@ -15,7 +21,7 @@ The first version with a stamp. It covers everything since the first design lang
 - **Light grounds lighten as things rise:** Surface `#EAE4E3` → `#FAF8F7`, Raised `#E0D9D8` → `#FFFFFF`. Ground stays `#F2EDED`. Dark mode is unchanged.
 - **Secondary text on the web, light mode:** `rgba(60, 60, 67, 0.6)` → `#6D6B6F`, so it reaches 4.5:1 on every ground. Apple platforms keep the system's `.secondary`.
 - **Web text is Geist** (`--ds-font`), not the system font. Titles and figures are Geist too, changing only weight and tracking. The wordmark is still Geist 500 everywhere.
-- **Apple titles and figures are the system font,** semibold (`Design.Type.title`, `Design.Type.figure`). Any Geist title or figure in an app moves back to the system font.
+- **Apple titles and figures are the system font,** semibold (`Design.Type.title` and `.figure` as published, `Design.Typography` from 2026-12-11). Any Geist title or figure in an app moves back to the system font.
 
 ### Names added
 

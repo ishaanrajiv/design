@@ -2,6 +2,13 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2026-12-11: Design.Type becomes Design.Typography
+
+- **Why:** Swift rejects a member named `Type`, so the `Design.swift` published on 2026-12-10 didn't compile in an app. Homelab's iPhone app was the first to copy it and found that.
+- **Now:** `Design.Typography.title` and `.figure`, with `Font.designTitle` and `Font.designFigure` beside them: inside `extension Font`, `Design` means SwiftUI's `Font.Design`, so an app's own type scale can't reach the enum by name.
+- **A check:** on every pull request, GitHub builds the outputs, fails if they differ from what's committed, and compiles `Design.swift` for iOS and macOS beside `scripts/check/UseDesign.swift`, which writes every name the way an app does.
+- Turned down: backticks around `Type` (it compiles, but an app still can't write `Design.Type.title`) and `Design.Font` (it hides SwiftUI's `Font` inside the file).
+
 ## 2026-12-10: versions, and a list of changes for the apps
 
 - **Why:** every app copies `dist/` by hand, and nothing in a copy said which version it was. Apps copied in November still follow the old rules (the system font for web text, Geist titles on iPhone, buttons in the tint) with no way to tell.

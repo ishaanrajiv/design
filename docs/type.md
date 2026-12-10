@@ -12,7 +12,7 @@ Every product's name (the wordmark) is set in **Geist, weight 500, tracked −0.
 
 ## Everything else: one family per platform
 
-- **On iOS and macOS, the system font**, through the platform's text styles. Large titles are the system's large title in semibold (`Design.Type.title`), and the figures that matter are semibold with equal-width digits (`Design.Type.figure`). It matches the tab bars, sheets and keyboards the system draws, and scales with Dynamic Type.
+- **On iOS and macOS, the system font**, through the platform's text styles. Large titles are the system's large title in semibold (`Design.Typography.title`), and the figures that matter are semibold with equal-width digits (`Design.Typography.figure`). It matches the tab bars, sheets and keyboards the system draws, and scales with Dynamic Type.
 - **On the web, Geist** (`--ds-font`), for body, labels, titles and figures alike. Titles and figures change only weight and tracking (`--ds-title-*`, `--ds-figure-*`).
 - A market app that chooses a face of its own uses it on the web for all of these, and records the change in [decisions.md](decisions.md).
 
