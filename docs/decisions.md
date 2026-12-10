@@ -2,6 +2,36 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2026-12-10: what a blind test asked for
+
+- **The test:** two agents got the same brief, one with this repo and one with nothing, and two other models ranked the results without knowing which was which. Both judges rated the repo's result lower on slop and higher on cohesion, but they found it flat, and the agent had to invent parts that were still "to add".
+- **Lift:** in light mode, raised things carry a faint navy shadow (`--ds-lift`, `.designLift()`). White on near-white paper read as paint, not as something you could pick up. Dark mode keeps lifting by tone alone. Turned down: a border around cards (it's what generic pages do), and a shadow in both modes.
+- **Published the parts marked "to add":** control edge, track, fill, unlit, and the title and figure styles. Track is primary text at 0.12, not Line: Line nearly vanishes on dark Raised.
+- **Published corners and spacing as trial values:** the agent invented its own when they weren't there. They may still change.
+- **Secondary text on the web:** the build darkens Apple's value in light mode until it reaches 4.5:1 on every ground (`#6D6B6F`), the way it derives the tints. Dark mode passes as it is. Turned down: primary text for everything (it flattened the hierarchy in the test) and a hand-picked grey.
+- **A fill carries its number,** and **a mark belongs to its own app.** The test produced a meter with no scale and a mark on a page that wasn't the app's.
+- **Second round, on app screens** (an iPhone stats screen and a web services page, each made with this repo, with nothing, and with Vercel's design.md): the repo won the web page with both judges and came second on the phone. Its phone screen used pills where iOS has a segmented control, a pair of matching stat tiles, and bars with no values; its web page coloured every running service in a green close to Homelab's accent and put the failure under the CPU chart. So: switching views is the platform's segmented control, a chart keeps its values, figures don't go in matching tiles, normal status is quiet and what needs you comes first. Turned down: a per-app rule for Homelab's green; making status quiet fixes it for every app.
+
+## 2026-12-10: light cards lift, nest shallow, Geist for titles
+
+- **Light elevation:** Surface becomes `#FAF8F7` and Raised becomes white; Ground stays Light paper `#F2EDED`. Before, each level was darker than the one under it, so cards looked sunk in and the pink cast gathered in them. Dark mode already got lighter as things rose; now both modes do.
+- **What it fixes for free:** the light tints were derived for 4.5:1 on Ground and fell to about 3.8:1 on the old Raised. With lighter cards, Ground is the darkest thing a tint sits on, so every tint and graphic passes on every ground at the values the apps already use (tints 4.51:1 or more, graphics 3:1 or more). No app's colour moves.
+- **Nest shallow:** a thing sits in one container at most. A chart draws straight onto its card, with no well inside it; an empty state sits on the page, not in a card of its own.
+- **Geist for titles and figures:** large titles and the figures that matter (a chart's caption, a stat) are set in Geist 600, tracked tight. Body text stays on the platform's text styles, so Dynamic Type and the system's own pieces still match. Names stay Geist 500.
+- **Kept:** the chosen pill stays lit, with its peers on Raised.
+- Turned down: **darkening every light tint** in OKLCH until it passed on the old Raised (every app's colour would move, and Avia and Paperside would move toward critical), a **lighter Raised alone** (`#FCF9F7`), and three quieter pills: **lit with bare peers**, **filled in the tint**, and **an ink wash**. Progress inside rows and where Edit, Remove and buttons sit are each app's call, so the language says nothing about them.
+
+## 2026-12-10: building blocks, not rules
+
+- **Why:** a review on 2026-12-09 found prescriptive prose that nothing checks: "4.5:1 or more" while the light tints failed on two of three grounds, "one lit" with three exceptions among six public marks, Undercut's opacities off the ladder. We first split the docs into spec, rules and guide. Trying the rules on real screens showed what goes wrong: the rules layer turns into components, deciding what a progress bar looks like and where Edit goes. That's each app's job.
+- **Tokens:** values, checked by the build, in `tokens/tokens.json`. An app that uses them gets the contrast floors and accent distances without thinking about them. An exception is written in the data next to the value, with the reason.
+- **Parts:** how tokens combine into the pieces every screen is built from: a ground, a separator, a control's edge, a fill on a track, the lit thing, the tint, a state, a focus ring, a type role, a mark lit or unlit. Each part is published by name in `dist/tokens.css` and `dist/Design.swift`, so an app, or an agent building one, writes names, not values. A part has no layout: a progress bar is a fill on a track, and its shape is the app's. The parts to add are listed in [parts.md](parts.md).
+- **[DESIGN.md](../DESIGN.md):** one file, for people and agents, at the root: what to load, the priority order, the parts, the ideas behind them with their reasons, examples of parts composed in more than one way, and the habits to avoid. Judgement is worded as judgement. Anything stated as a rule can be checked ("a tint reaches 4.5:1 on every ground", not "keep text readable").
+- **Where a fix goes:** to the narrowest place that holds it. A value goes in the tokens, a reusable piece in the parts, anything a script can check in the build, and judgement in DESIGN.md. Components and layouts stay in the apps.
+- **How it grows:** a part or an idea joins when a second app arrives at it on its own. A failure seen once stays out until it repeats.
+- **Prompted by** Vercel's public `design.md` ([how they built it](https://vercel.com/blog/how-our-agents-build-on-brand-pages-with-design-md)): judgement in one prose file, a bounded vocabulary of tokens and parts in a stylesheet the agent never reads, and checks in code. Theirs makes one-off web pages; ours covers native apps too, so the parts exist twice, in CSS and in Swift.
+- Turned down: **spec, rules and guide** (the rules layer drifted into components), **a guide only** (prescriptive prose nobody checks, which is how the tints drifted), and **a component library** (most screens don't exist yet, and the apps differ by platform).
+
 ## 2026-11-26: Homelab's mark becomes the Home rack
 
 - **Why change:** the dish (a petri dish of lights) never landed. It was a pun on "lab", its six small cells blurred together below 29 px, and nothing in it said "home".

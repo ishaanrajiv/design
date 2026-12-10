@@ -10,9 +10,34 @@ public enum Design {
     /// Grounds: ours, in both appearances (sheets and grouped lists too).
     public enum Ground {
         public static let ground = Color.design(light: 0xF2EDED, dark: 0x080808)
-        public static let surface = Color.design(light: 0xEAE4E3, dark: 0x161616)
-        public static let raised = Color.design(light: 0xE0D9D8, dark: 0x1F1E1D)
+        public static let surface = Color.design(light: 0xFAF8F7, dark: 0x161616)
+        public static let raised = Color.design(light: 0xFFFFFF, dark: 0x1F1E1D)
         public static let line = Color.design(light: 0xDAD5D6, dark: 0x272624)
+        /// For a field or control whose border is its only edge: 3:1 on every ground.
+        public static let lineStrong = Color.design(light: 0x8C8889, dark: 0x6A6968)
+    }
+
+    /// Parts built from roles. See docs/parts.md.
+    public enum Part {
+        /// The empty part of anything that fills.
+        public static let track = Color.primary.opacity(0.12)
+        /// The filled part: the app's tint.
+        public static let fill = Color.accentColor
+        /// The pieces that aren't the point, such as a chart's other bars.
+        public static let unlit = Color.primary.opacity(0.2)
+    }
+
+    /// Geist for large titles and the figures that matter. Everything else uses the system's text styles.
+    public enum Type {
+        public static let title = Font.custom("Geist", size: 34, relativeTo: .largeTitle).weight(.semibold)
+        public static let figure = Font.custom("Geist", size: 17, relativeTo: .body).weight(.semibold).monospacedDigit()
+    }
+
+    /// Trial values (docs/parts.md, "To try").
+    public enum Radius {
+        public static let r1: CGFloat = 8
+        public static let r2: CGFloat = 12
+        public static let r3: CGFloat = 16
     }
 
     /// Text and icons: the system's label colours (P2). Never cream.
@@ -96,6 +121,20 @@ public enum Design {
         /// Proser: the tint, for tab selection, toggles, progress and links (4.5:1 on light ground).
         public static let proserTint = Color.design(light: 0xC62F64, dark: 0xE79AB5)
     }
+}
+
+/// Light mode only: a faint shadow under raised things. Dark mode lifts by tone alone.
+public struct DesignLift: ViewModifier {
+    @Environment(\.colorScheme) private var scheme
+    public func body(content: Content) -> some View {
+        content
+            .shadow(color: scheme == .light ? Color(hex: 0x232838).opacity(0.06) : .clear, radius: 1, y: 1)
+            .shadow(color: scheme == .light ? Color(hex: 0x232838).opacity(0.10) : .clear, radius: 10, y: 6)
+    }
+}
+
+extension View {
+    public func designLift() -> some View { modifier(DesignLift()) }
 }
 
 extension Color {

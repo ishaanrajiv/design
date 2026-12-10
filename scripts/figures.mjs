@@ -89,7 +89,7 @@ export function figures({ T, products, rendered, contrast, font }) {
         text(x + pw - 42, 106, `Line ${g.line}`, { size: 11, fill: t.secondary, family: MONO, anchor: "end" }) +
         rect(x + 42, 130, pw - 84, 100, 12, g.raised) +
         tag(x + 60, 160, "Raised", g.raised) +
-        text(x + 60, 210, "Cards on a surface, pressed rows, inputs", { size: 12, fill: t.secondary }) +
+        text(x + 60, 210, "Cards, popovers and fields", { size: 12, fill: t.secondary }) +
         tag(x + 24, 270, "Ground", g.ground) +
         text(x + pw - 24, 270, "Ours on sheets and lists too", { size: 12, fill: t.secondary, anchor: "end" })
       );

@@ -10,6 +10,10 @@ Every product's name (the wordmark) and the lab tools' display numbers are set i
 - The market apps use Geist by default but aren't bound to it. If an app needs a face of its own, it may change it; record the change and the reason in [decisions.md](decisions.md).
 - Geist replaced Outfit on 2026-11-14. Apps still using Outfit move when they next touch their wordmark.
 
+## Titles and figures: Geist 600
+
+Large titles and the figures that matter (a chart's caption, a stat) are set in **Geist, weight 600, tracked tight**. They scale with Dynamic Type like the system's styles do. Everything else stays on the platform's text styles, so the system's own pieces still match (decisions.md, 2026-12-10).
+
 ## Body text
 
 Each product's choice. The default on Apple platforms is the system font (SF), which matches the system chrome; on the web, the system font stack (`-apple-system, system-ui, sans-serif`) or Geist.
