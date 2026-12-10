@@ -1,0 +1,27 @@
+name: Swift
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: The build is current
+        run: |
+          node scripts/build.mjs
+          git diff --exit-code -- dist marks/out docs
+      - name: Design.swift compiles for iOS and macOS
+        run: |
+          xcrun swiftc -typecheck -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
+            -target arm64-apple-ios17.0-simulator dist/Design.swift scripts/check/UseDesign.swift
+          xcrun swiftc -typecheck -sdk "$(xcrun --sdk macosx --show-sdk-path)" \
+            -target arm64-apple-macos14.0 dist/Design.swift scripts/check/UseDesign.swift

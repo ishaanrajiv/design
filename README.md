@@ -121,7 +121,7 @@ open dist/preview.html     # or xdg-open on Linux
 
 Edit `tokens/tokens.json` or `marks/marks.mjs`, rebuild, and commit the outputs with the change. The figures on this page are rebuilt too, so they always show the current values.
 
-Every output names its version, the date in `version.date` (`--ds-version`, `Design.version`), so a copy in an app says how old it is. When a change reaches the apps, move the date and say what an app has to do in [docs/changes.md](docs/changes.md); the build stops if that entry is missing.
+Every output names its version, the date in `version.date` (`--ds-version`, `Design.version`), so a copy in an app says how old it is. When a change reaches the apps, move the date and say what an app has to do in [docs/changes.md](docs/changes.md); the build stops if that entry is missing. On every pull request, GitHub checks that the committed outputs match a fresh build and that `dist/Design.swift` compiles for iOS and macOS, with every name written the way an app writes it (`scripts/check/UseDesign.swift`).
 
 ## Adding a product
 
