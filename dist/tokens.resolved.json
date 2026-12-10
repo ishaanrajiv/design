@@ -2,7 +2,7 @@
   "$comment": "The single source of truth for colour, marks and type. Edit here, then run `node scripts/build.mjs`. Light-mode shades of each accent are derived by the build (see docs/colour.md), not written by hand.",
   "version": {
     "$comment": "The date this version of the language was published. Every generated file carries it, so a copy in an app says which version it is. Change it when a change reaches the apps, and say what changed in docs/changes.md under the same date; the build checks that the entry exists.",
-    "date": "2026-12-10"
+    "date": "2026-12-11"
   },
   "grounds": {
     "dark": {

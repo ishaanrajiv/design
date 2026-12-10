@@ -2,12 +2,18 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2026-12-11: Design.Type becomes Design.Typography
+
+- **Why:** Swift rejects a member named `Type`, so the `Design.swift` published on 2026-12-10 didn't compile in an app. Homelab's iPhone app was the first to copy it and found that.
+- **Now:** `Design.Typography.title` and `.figure`, with `Font.designTitle` and `Font.designFigure` beside them: inside `extension Font`, `Design` means SwiftUI's `Font.Design`, so an app's own type scale can't reach the enum by name.
+- **A check:** on every pull request, GitHub builds the outputs, fails if they differ from what's committed, and compiles `Design.swift` for iOS and macOS beside `scripts/check/UseDesign.swift`, which writes every name the way an app does.
+- Turned down: backticks around `Type` (it compiles, but an app still can't write `Design.Type.title`) and `Design.Font` (it hides SwiftUI's `Font` inside the file).
+
 ## 2026-12-10: versions, and a list of changes for the apps
 
 - **Why:** every app copies `dist/` by hand, and nothing in a copy said which version it was. Apps copied in November still follow the old rules (the system font for web text, Geist titles on iPhone, buttons in the tint) with no way to tell.
 - **The version is the date it was published,** in `version.date`, and every output carries it: the first line of each file, `--ds-version`, `Design.version`. Several changes on one day share it.
 - **[changes.md](changes.md)** says, version by version, what an app has to do: values that moved, names added, habits to change. The build stops if the current version has no entry. Decisions keep the reasons; changes keep the to-do list.
-- **`Design.Type` is now `Design.Typography`,** with `Font.designTitle` and `Font.designFigure` beside it. Swift rejects a member named `Type`, so the file as published on 2026-12-10 didn't compile in an app; the first app to copy it found that. Inside `extension Font`, `Design` means SwiftUI's `Font.Design`, hence the shortcuts. The build is now type-checked against iOS and macOS before it ships.
 - Turned down: **numbered versions** (P1 to P3 already name options we weighed, and a number says nothing about age), **a package the apps install** (the apps span Swift, web pages with no build step and several repos; copying stays the simplest thing that works) and **a script here that checks the apps** (it would have to know where they live, which stays out of this repo).
 
 ## 2026-12-10: a full meter turns critical, Save waits, the unlit marks
