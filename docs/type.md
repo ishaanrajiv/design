@@ -2,7 +2,7 @@
 
 ## Names: Geist Medium
 
-Every product's name (the wordmark) and the lab tools' display numbers are set in **Geist, weight 500, tracked −0.025em, in sentence case**: "Lyrate", "Avia".
+Every product's name (the wordmark) is set in **Geist, weight 500, tracked −0.025em, in sentence case**: "Lyrate", "Avia".
 
 ![Geist Medium as a specimen, and the Lyrate and Avia wordmarks beside their marks, in dark and light mode](img/type.svg)
 
@@ -10,9 +10,13 @@ Every product's name (the wordmark) and the lab tools' display numbers are set i
 - The market apps use Geist by default but aren't bound to it. If an app needs a face of its own, it may change it; record the change and the reason in [decisions.md](decisions.md).
 - Geist replaced Outfit on 2026-11-14. Apps still using Outfit move when they next touch their wordmark.
 
-## Body text
+## Everything else: one family per platform
 
-Each product's choice. The default on Apple platforms is the system font (SF), which matches the system chrome; on the web, the system font stack (`-apple-system, system-ui, sans-serif`) or Geist.
+- **On iOS and macOS, the system font**, through the platform's text styles. Large titles are the system's large title in semibold (`Design.Type.title`), and the figures that matter are semibold with equal-width digits (`Design.Type.figure`). It matches the tab bars, sheets and keyboards the system draws, and scales with Dynamic Type.
+- **On the web, Geist** (`--ds-font`), for body, labels, titles and figures alike. Titles and figures change only weight and tracking (`--ds-title-*`, `--ds-figure-*`).
+- A market app that chooses a face of its own uses it on the web for all of these, and records the change in [decisions.md](decisions.md).
+
+Geist titles over system body text on iOS looked like two typefaces on one screen, so we dropped it there (decisions.md, 2026-12-10).
 
 Whatever the face, text colours follow the platform ([colour.md](colour.md)).
 

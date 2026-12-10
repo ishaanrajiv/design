@@ -1,19 +1,37 @@
 # Design
 
-The design language behind my apps: how their marks are built, which colour does which job, and the type. Every app starts from here and copies its tokens and icons from here. There's nothing to install.
+The design language behind my apps: the building blocks every screen is made from, and the ideas behind them. It describes; it doesn't legislate. It gives each app its marks, its colours and its type as named parts, and leaves the components (a progress bar, a filter row, a settings screen) to the app. Every app copies its tokens and icons from here. There's nothing to install.
+
+Building a screen? Start with [DESIGN.md](DESIGN.md).
 
 ![Every mark, as its dark and light app icon, grouped into market apps, the site and lab tools](docs/img/marks.svg)
 
 Lyrate, Avia and Tern are out; Paperside and Hocin haven't launched yet. The lab tools (Homelab, Otto, Library, Books, Primer, Undercut and Proser) are only for me.
 
-## The system in six lines
+## How it fits together
 
-1. **Marks are built from a few flat, rounded pieces, and one is lit.** The lit piece takes the product's accent; the rest step down a ladder of opacities. [Marks](docs/marks.md)
-2. **Icons sit on a Night tile in dark mode, and on a cream tile washed with the accent in light mode.** One drawing; the appearance changes the fills.
-3. **Text follows the platform.** iOS and macOS use the system's label colours, and the web mirrors them. Cream is never a text colour. [Colour](docs/colour.md)
-4. **The grounds are ours:** a near-black Night in dark mode and a warm Light paper in light mode, on sheets and lists too.
-5. **Cream is a light, and the accent is the tint.** Cream (Navy in light mode) fills the selected thing and the primary button; the accent colours tabs, toggles, progress and links.
-6. **Names are set in Geist Medium,** in sentence case, tracked a little tight. Body text is each product's choice. [Type](docs/type.md)
+| Layer | What it holds | Where |
+| --- | --- | --- |
+| **Tokens** | Every value: grounds, accents and their derived shades, states, the mark ladder, type. The build checks them. | `tokens/tokens.json`, built to `dist/` |
+| **Parts** | The pieces a screen is built from, each made of tokens and published by name: Page, Raised, Tint, Track and fill, Unlit, Title, Figure… No layout and no shape of their own. | [docs/parts.md](docs/parts.md) |
+| **Ideas** | The judgement: what each part is for, how parts compose, and the habits to reject. | [DESIGN.md](DESIGN.md) |
+| **Components** | How a particular screen puts the parts together. | Each app, not here |
+
+A fix goes in the narrowest place that holds it. Something joins this repo when a second app arrives at it on its own; until then it stays in the app that needed it. The reasons are in [docs/decisions.md](docs/decisions.md) (2026-12-10).
+
+## The ideas
+
+1. **The system draws navigation; we draw content.** Tab bars, sheets, menus and alerts are the system's, glass included. The grounds under content are ours.
+2. **Text follows the platform.** iOS and macOS use the system's label colours, and the web mirrors them. Cream is never a text colour.
+3. **Cream is a light.** Cream (Navy in light mode) fills the one chosen thing and the primary button. If everything is lit, nothing is.
+4. **Higher is lighter.** Page, group, raised: each lighter than the one under it, in both appearances.
+5. **One lit thing.** A mark has one accent region, a chart lights the point that matters, and an empty screen waits with its mark unlit.
+6. **Nest shallow.** A thing sits in one container at most.
+7. **The accent is the app, never a state.** States have their own shared colours.
+8. **Nothing by colour alone.** A destructive action has a glyph and a verb; a state has a glyph and a word.
+9. **How often something happens decides whether it moves.** Frequent things don't animate; occasional ones use a spring with no bounce.
+
+Each comes with its reason in [DESIGN.md](DESIGN.md).
 
 ## Colour
 
@@ -24,20 +42,21 @@ Each colour has one job, and the same screen reads the same in both appearances:
 | Role | Its job | What it never does |
 | --- | --- | --- |
 | **Text** | Titles, labels, secondary lines: the system's own colours, so they match the tab bars, sheets and keyboards iOS draws itself. | Take on cream or the accent. |
-| **Grounds** | The page, the surfaces on it, and the raised things on those. | Fall back to iOS's greys: sheets and grouped lists are set explicitly. |
+| **Grounds** | The page, the groups on it, and the raised things on those, each lighter than the one under it. | Fall back to iOS's greys: sheets and grouped lists are set explicitly. |
 | **Lit** | The selected or switched-on thing, and the primary button. Cream in dark mode, Navy in light mode. | Colour text on its own. |
-| **Tint** | The product's accent, for tab selection, toggles, progress and links. Set once per app. | Mean a state. |
+| **Tint** | The product's accent at 4.5:1, for links, tab selection, toggles and the fill of anything with progress. Set once per app. | Mean a state, or colour a button. |
+| **Graphic** | The product's accent at 3:1, for marks, a chart's lit point and indicators without words. | Fill every bar of a chart. |
 | **States** | Critical, fine and error text, shared by every product. | Become anyone's accent. |
 
 ### Grounds
 
-Four layers per appearance. They stay ours everywhere, including the sheets and grouped lists that iOS would otherwise paint grey.
+Four layers per appearance, and higher is lighter in both: in light mode the page is a warm paper, groups are near-white and raised things are white. The page is the darkest thing a tint sits on, which is what the tints are built for. The grounds stay ours everywhere, including the sheets and grouped lists that iOS would otherwise paint grey.
 
 ![The ground, surface, raised and line colours in dark and light mode, nested as they are used](docs/img/grounds.svg)
 
 ### Accents
 
-Each product has one accent, taken from its own world (Paperside's comic red, Avia's tent clay, Undercut's tyre compound) and kept at a pastel lightness, 4.9:1 or more on Night. The build derives every light-mode shade, so nobody picks them by hand. The light graphic shade is 3:1 on Light paper, for marks and controls. The light tint is 4.5:1, because a tint often colours text. The light tile is the accent washed 14% into cream.
+Each product has one accent, taken from its own world (Paperside's comic red, Avia's tent clay, Undercut's tyre compound) and kept at a pastel lightness, 4.9:1 or more on Night. The build derives every light-mode shade, so nobody picks them by hand. The light graphic shade is 3:1 on every light ground, for marks and controls. The light tint is 4.5:1, because a tint often colours text. The light tile is the accent washed 14% into cream.
 
 ![A hue wheel placing each accent, and a table of each product's dark accent and the three light shades derived from it](docs/img/accents.svg)
 
@@ -55,7 +74,7 @@ Each mark comes from the product's world: Lyrate's riffled pages, Avia's tent, T
 
 ![Geist Medium as a specimen, and the Lyrate and Avia wordmarks beside their marks, in dark and light mode](docs/img/type.svg)
 
-Names are set in **Geist, weight 500, tracked −0.025em, in sentence case**. Body text is each product's choice; on Apple platforms the default is the system font, which matches the system's own chrome. Geist is under the SIL Open Font License, and a copy is in [`fonts/`](fonts/). More in [docs/type.md](docs/type.md).
+Names are set in **Geist, weight 500, tracked −0.025em, in sentence case**, on every platform. Otherwise each platform has one family: the **system font** on iOS and macOS, so the app matches the system's own chrome, and **Geist** on the web. Large titles and the figures that matter are semibold in that family. Geist is under the SIL Open Font License, and a copy is in [`fonts/`](fonts/). More in [docs/type.md](docs/type.md).
 
 ## Using it
 
@@ -74,12 +93,13 @@ ContentView()
     .background(Design.Ground.ground)
 ```
 
-Icons are in `marks/out/<product>/`. Dark is the default on the web; light follows `prefers-color-scheme`, or set `data-theme="light"` or `"dark"` on `<html>`.
+Then build from the parts by name (`--ds-raised`, `Design.Ground.raised`), never from a value. Icons are in `marks/out/<product>/`. Dark is the default on the web; light follows `prefers-color-scheme`, or set `data-theme="light"` or `"dark"` on `<html>`.
 
 ## Layout
 
 | Path | What |
 | --- | --- |
+| `DESIGN.md` | For anyone building a screen, person or agent: what to load, the parts, the ideas, and habits to reject. |
 | `tokens/tokens.json` | The source of truth for colour, marks and type. |
 | `marks/marks.mjs` | Every mark, drawn in code. |
 | `marks/avia/` | Avia's own tent art (two PNG layers), recoloured by the build. |
@@ -89,7 +109,7 @@ Icons are in `marks/out/<product>/`. Dark is the default on the web; light follo
 | `dist/tokens.resolved.json` | Every value, light shades included. |
 | `marks/out/<product>/` | `icon-dark.svg`, `icon-light.svg`, `mark-dark.svg`, `mark-light.svg`. |
 | `dist/preview.html` | Every mark and colour on one page. |
-| `docs/` | The guide, and `docs/img/`, the figures on this page. |
+| `docs/` | The guide, and `docs/img/`, the figures on this page. `docs/parts.md` lists every part and which are still to come. |
 | `fonts/` | Geist, and its licence. |
 
 ## Build
@@ -112,6 +132,8 @@ Edit `tokens/tokens.json` or `marks/marks.mjs`, rebuild, and commit the outputs 
 ## Status
 
 - Tokens and marks are decided. The reasoning, and the options turned down, are in [docs/decisions.md](docs/decisions.md).
+- Some parts are still being tried: corners and spacing are published as trial values, and hover, press, focus and motion aren't built yet. [docs/parts.md](docs/parts.md) marks each one.
+- The build checks in [DESIGN.md](DESIGN.md) (contrast on every ground, the mark ladder, accent distances, CSS and Swift publishing the same names) are planned, not running yet.
 - System text with cream as a light is decided but not yet in any app. It starts as a pilot on Lyrate's Books screen and Avia's Settings sheet, before the rest move over.
 - `dist/Design.swift` hasn't been compiled yet; the pilot is its first use.
 
