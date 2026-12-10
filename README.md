@@ -109,7 +109,7 @@ Then build from the parts by name (`--ds-raised`, `Design.Ground.raised`), never
 | `dist/tokens.resolved.json` | Every value, light shades included. |
 | `marks/out/<product>/` | `icon-dark.svg`, `icon-light.svg`, `mark-dark.svg`, `mark-light.svg`. |
 | `dist/preview.html` | Every mark and colour on one page. |
-| `docs/` | The guide, and `docs/img/`, the figures on this page. `docs/parts.md` lists every part and which are still to come. |
+| `docs/` | The guide, and `docs/img/`, the figures on this page. `docs/parts.md` lists every part and which are still to come; `docs/changes.md` says what changed in each version. |
 | `fonts/` | Geist, and its licence. |
 
 ## Build
@@ -120,6 +120,8 @@ open dist/preview.html     # or xdg-open on Linux
 ```
 
 Edit `tokens/tokens.json` or `marks/marks.mjs`, rebuild, and commit the outputs with the change. The figures on this page are rebuilt too, so they always show the current values.
+
+Every output names its version, the date in `version.date` (`--ds-version`, `Design.version`), so a copy in an app says how old it is. When a change reaches the apps, move the date and say what an app has to do in [docs/changes.md](docs/changes.md); the build stops if that entry is missing.
 
 ## Adding a product
 

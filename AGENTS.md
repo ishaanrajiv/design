@@ -21,5 +21,6 @@ Write in the first person: "I" for my own choices, "we" for decisions reached by
 - `tokens/tokens.json` and `marks/marks.mjs` are the sources. Run `node scripts/build.mjs` after changing either, and commit the outputs (`dist/`, `marks/out/`, `docs/products.md`, `docs/img/`) with the change.
 - Don't edit generated files by hand. `docs/products.md` and the figures in `docs/img/` come from `scripts/build.mjs` and `scripts/figures.mjs`.
 - Record each decision, with what was turned down, in `docs/decisions.md`, newest first.
+- When a change reaches the apps, move `version.date` in `tokens/tokens.json` to the day it's published and add what an app has to do to `docs/changes.md` under that date. Several changes on one day share a version.
 - Exploration pages made while deciding stay out of the repo. Summarise them in `docs/decisions.md` instead.
 - Licence terms: the code is MIT, the marks and names are reserved ([NOTICE.md](NOTICE.md)). Keep new files in the right camp.

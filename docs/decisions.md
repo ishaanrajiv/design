@@ -2,6 +2,13 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2026-12-10: versions, and a list of changes for the apps
+
+- **Why:** every app copies `dist/` by hand, and nothing in a copy said which version it was. Apps copied in November still follow the old rules (the system font for web text, Geist titles on iPhone, buttons in the tint) with no way to tell.
+- **The version is the date it was published,** in `version.date`, and every output carries it: the first line of each file, `--ds-version`, `Design.version`. Several changes on one day share it.
+- **[changes.md](changes.md)** says, version by version, what an app has to do: values that moved, names added, habits to change. The build stops if the current version has no entry. Decisions keep the reasons; changes keep the to-do list.
+- Turned down: **numbered versions** (P1 to P3 already name options we weighed, and a number says nothing about age), **a package the apps install** (the apps span Swift, web pages with no build step and several repos; copying stays the simplest thing that works) and **a script here that checks the apps** (it would have to know where they live, which stays out of this repo).
+
 ## 2026-12-10: a full meter turns critical, Save waits, the unlit marks
 
 - **The test:** a third round on two screens the guide hadn't seen (Lyrate's empty Want to read shelf, a Homelab settings page for a failing service), three agents with this repo and three with nothing. All three of ours ranked above all three others with both judges, on both screens. The type, action and goal changes from the round before drew no complaints.
