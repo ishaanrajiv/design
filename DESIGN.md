@@ -7,7 +7,7 @@ The apps are Lyrate, Avia, Tern, Paperside and Hocin (market apps), the site, an
 ## Load these
 
 1. **This file**, for judgement.
-2. **The tokens**, for every value. On the web, `dist/tokens.css`. On iOS and macOS, `dist/Design.swift`. Use them by name and don't read them for values to copy.
+2. **The tokens**, for every value. On the web, `dist/tokens.css`. On iOS and macOS, `dist/Design.swift`. Use them by name and don't read them for values to copy. An app's copy names its version on its first line; if it's older than this repo's, [docs/changes.md](docs/changes.md) lists what to update.
 3. **The app's mark**, from `marks/out/<product>/`. Never redraw, recolour or reshape a mark.
 
 Set the app's accent once, at the root:
