@@ -27,13 +27,14 @@ public enum Design {
         public static let unlit = Color.primary.opacity(0.2)
     }
 
-    /// Geist for large titles and the figures that matter. Everything else uses the system's text styles.
+    /// Large titles and the figures that matter, in the system font like everything else on Apple platforms.
+    /// Only the wordmark is Geist.
     public enum Type {
-        public static let title = Font.custom("Geist", size: 34, relativeTo: .largeTitle).weight(.semibold)
-        public static let figure = Font.custom("Geist", size: 17, relativeTo: .body).weight(.semibold).monospacedDigit()
+        public static let title = Font.largeTitle.weight(.semibold)
+        public static let figure = Font.body.weight(.semibold).monospacedDigit()
     }
 
-    /// Trial values (docs/parts.md, "To try").
+    /// Trial values (docs/parts.md, "Trial, published").
     public enum Radius {
         public static let r1: CGFloat = 8
         public static let r2: CGFloat = 12

@@ -2,7 +2,8 @@
 /* Dark by default. Light follows the system, or set data-theme="light" | "dark" on <html>. */
 /* An app picks its accent once:  :root { --ds-accent: var(--ds-lyrate); --ds-tint: var(--ds-lyrate-tint); } */
 /* --ds-text-secondary is the web's: Apple's value, darkened in light mode to 4.5:1 on every ground. */
-/* Radius and space are trial values (docs/parts.md, "To try"). */
+/* --ds-font is Geist, for everything on the web; titles and figures change only weight and tracking. */
+/* Radius and space are trial values (docs/parts.md, "Trial, published"). */
 :root {
   color-scheme: dark;
   --ds-ground: #080808;
@@ -55,11 +56,12 @@
   --ds-wordmark-font: "Geist", -apple-system, system-ui, sans-serif;
   --ds-wordmark-weight: 500;
   --ds-wordmark-tracking: -0.025em;
-  --ds-title-font: "Geist", -apple-system, system-ui, sans-serif;
+  --ds-font: "Geist", -apple-system, system-ui, sans-serif;
+  --ds-title-font: var(--ds-font);
   --ds-title-weight: 600;
   --ds-title-tracking: -0.03em;
   --ds-title-size: 2.125rem;
-  --ds-figure-font: "Geist", -apple-system, system-ui, sans-serif;
+  --ds-figure-font: var(--ds-font);
   --ds-figure-weight: 600;
   --ds-figure-tracking: -0.02em;
   --ds-figure-numeric: tabular-nums;

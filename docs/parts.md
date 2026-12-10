@@ -23,7 +23,7 @@ Each level is lighter than the one under it, in both appearances.
 | --- | --- | --- | --- | --- |
 | Text | The platform's label colours | `--ds-text-primary` … `-quaternary` | `Design.Text.*` (the system's) | Published |
 | Lit | Cream in dark mode, Navy in light: the chosen thing among its peers, and the primary button | `--ds-lit`, `--ds-on-lit` | `Design.Lit.fill`, `Design.Lit.on` | Published |
-| Tint | The product's accent at 4.5:1 on every ground: links, text buttons, system selection (tabs, toggles), progress | `--ds-tint` | `Design.Accent.<product>Tint` | Published |
+| Tint | The product's accent at 4.5:1 on every ground: links in running text, system selection (tabs, toggles), progress. Not a button colour: the next action is lit and the rest are neutral | `--ds-tint` | `Design.Accent.<product>Tint` | Published |
 | Graphic | The product's accent at 3:1 on every ground: marks, a chart's highlighted point, indicators without text | `--ds-accent` | `Design.Accent.<product>` | Published |
 | States | Critical, fine and error text, shared by every product | `--ds-critical`, `--ds-fine`, `--ds-error-text` | `Design.State.*` | Published |
 | Ask | Lab tools only: something waits on your answer | `--ds-lab-ask` | `Design.labAsk` | Published |
@@ -44,10 +44,11 @@ Each level is lighter than the one under it, in both appearances.
 
 | Part | Made of | CSS | Swift | Status |
 | --- | --- | --- | --- | --- |
-| Name | Geist 500, tracked −0.025em, sentence case | `--ds-wordmark-*` | none yet | Published (CSS) |
-| Title | Geist 600, tracked −0.03em, at the large-title size (34); scales with Dynamic Type | `--ds-title-font`, `-weight`, `-tracking`, `-size` | `Design.Type.title` | Published |
-| Figure | Geist 600 with equal-width digits: a chart's caption, a stat | `--ds-figure-font`, `-weight`, `-tracking`, `-numeric` | `Design.Type.figure` | Published |
-| Everything else | The platform's text styles (`.body`, `.headline`, `.footnote`…), or the system font stack on the web | | | Published (the system's) |
+| Name | Geist 500, tracked −0.025em, sentence case, on every platform | `--ds-wordmark-*` | none yet | Published (CSS) |
+| Text on the web | Geist, for everything: body, labels, titles and figures | `--ds-font` | | Published |
+| Title | Semibold at the large-title size (34): the system font on Apple platforms, scaling with Dynamic Type; Geist tracked −0.03em on the web | `--ds-title-font`, `-weight`, `-tracking`, `-size` | `Design.Type.title` | Published |
+| Figure | Semibold with equal-width digits: a chart's caption, a stat. The system font on Apple platforms, Geist on the web | `--ds-figure-font`, `-weight`, `-tracking`, `-numeric` | `Design.Type.figure` | Published |
+| Everything else on Apple platforms | The platform's text styles (`.body`, `.headline`, `.footnote`…) | | the system's | Published |
 
 ## Shape, space and motion
 

@@ -40,11 +40,11 @@ Every part is a name in `dist/tokens.css` and `dist/Design.swift`. [docs/parts.m
 - **Grounds.** Page (`ground`), group (`surface`) and raised (`raised`), each lighter than the one under it. In light mode a raised thing also carries `lift`. Separators are `line`; a control whose border is its only edge uses `line-strong`.
 - **Text.** The platform's label colours: primary, secondary, tertiary. On the web, `text-secondary` is darkened in light mode to reach 4.5:1, so use it freely for secondary lines. Never cream, and never the accent for body text.
 - **Lit.** Cream in dark mode and Navy in light: the chosen thing among its peers, and the primary button. Text on it is `on-lit`. Lit is a fill, never a text colour.
-- **Tint.** The accent, dark enough to read as text: links, text buttons, tabs, toggles and the fill of anything with progress.
+- **Tint.** The accent, dark enough to read as text: links in running text, the system's selection (tabs, toggles) and the fill of anything with progress. It isn't a button colour.
 - **Graphic.** The accent at 3:1: marks, a chart's highlighted point, indicators without words.
 - **States.** Critical, fine and error text, shared by every app. Ask is the lab tools' "waiting on you".
 - **Track, fill and unlit.** `track` is the empty part of anything that fills and `fill` the filled part, in the tint. `unlit` is for the pieces that aren't the point, such as a chart's other bars.
-- **Type.** Names in Geist 500 (`wordmark-*`). Large titles (`title-*`) and the figures that matter (`figure-*`) in Geist 600. Everything else in the platform's text styles.
+- **Type.** One family per platform. On Apple platforms everything is the system font: the platform's text styles, with `Design.Type.title` and `.figure` for large titles and the figures that matter. On the web everything is Geist (`--ds-font`), with `title-*` and `figure-*` changing only weight and tracking. The one exception is a product's name, set in Geist 500 everywhere (`wordmark-*`).
 - **Shape and space.** Corners `radius-1` to `-3` (8, 12, 16) and spacing `space-4` to `space-64`. These are trial values; use them rather than inventing your own.
 - **Marks.** Lit, with one accent region; unlit, with every piece in ink, for a screen waiting for its first item. A mark belongs to its own app: its icon, its header or sidebar, its empty states and about screen. It never decorates content made for someone else.
 
@@ -71,6 +71,12 @@ Lit fills the one thing you've chosen and the one thing to do next. If everythin
 In both appearances, each level is lighter than the one under it: page, then group, then raised. In dark mode that step is the whole of elevation. In light mode, raised things also carry `lift`, a faint shadow, because white on near-white paper otherwise reads as flat paint rather than something you could pick up. No other shadows, and no borders around cards.
 
 *Why:* darker cards on a light page look sunk in. It also keeps every tint readable: the page is the darkest thing a tint sits on, and the tints are built for the page. The lift came from a blind test, where both judges found the light cards flat.
+
+### One colour for actions
+
+On a screen, the thing to do next is lit and every other action is neutral: primary text on raised. A state colour appears only where something is wrong or an action destroys something. An action looks the same everywhere on a screen: if it has a label in one place, it has one in every place.
+
+*Why:* in a blind test, a page with a lit primary button, text buttons in the tint and a failure in red read as three colours competing. With one lit action, the eye goes to it and then to whatever is wrong.
 
 ### One lit thing
 
@@ -100,7 +106,8 @@ Anything frequent, or from the keyboard, doesn't animate. Anything occasional us
 
 These are examples, not specs. Each is one way to build something from the parts; an app may build it differently from the same parts.
 
-- **Progress** is a fill on a track. A bar under a title, a ring at the end of a row and a row's bottom edge are all the same parts. A fill always comes with its number ("4 of 6", "64%") or a scale, so it says what it measures and out of what. A fill with no number is decoration.
+- **Progress** is a fill on a track. A bar under a title and a row's bottom edge are the same parts. A fill always comes with its number ("4 of 6", "64%") or a scale, so it says what it measures and out of what. A fill with no number is decoration.
+- **Progress toward a goal** ("17 of 24 books") is a bar with its number. A ring is for the one figure a screen is about, drawn large enough to hold its number inside it. A small ring beside other content reads as an ornament.
 - **A chart** is unlit bars with one lit bar in the graphic colour. The lit bar carries its value on the chart, and the caption says why it matters. The unlit bars keep a quiet scale or their own values in secondary text, so the chart still reads without the highlight.
 - **Switching between views of one thing** (Week, Month, Year) is the platform's segmented control on Apple platforms, with its own raised thumb. On the web it's one raised track holding the options, with the chosen one lit. It is never a row of separate pills.
 - **A filter row** narrows a collection (Reading, Finished, Saved): pills on raised, with the chosen one lit.
@@ -108,6 +115,8 @@ These are examples, not specs. Each is one way to build something from the parts
 - **Status in a list** is quiet when it's normal. "Running" or "Synced" is secondary text with no colour; only what needs you carries a state colour, a glyph and a word. What needs you comes first: above the rest of the list, and above any telemetry.
 - **An empty state** is the unlit mark, a line that names what's missing ("No books in Want to read"), and one lit button that fixes it.
 - **A field** is raised, with a control edge where the border is its only sign.
+- **Actions.** The next step is a lit button. Other actions are raised buttons with primary text, in light mode with `lift`. A destructive action uses the system's destructive role, or critical on the web, with a glyph and a verb. On Apple platforms, the system tints the buttons it draws in its bars; leave those as they are.
+- **An icon-only action** fits when it repeats on every row of a dense list, its glyph is one everyone knows (close, more, search, share, add), and it has a tooltip and an accessible label. Anything else keeps its word. A row that needs you shows its actions with labels, and so do the rows around it.
 
 ## Habits to reject
 
@@ -124,6 +133,10 @@ These turned up in drafts. Each one looks finished but breaks an idea above.
 - Every row of a list coloured by its status, when most rows are fine.
 - The accent with more than its jobs: it's the tint and the lit graphic, never a status as well.
 - An icon-only control smaller than the target: 44 pt by touch, 28 pt by pointer.
+- The same action labelled in one place and a bare icon in another on the same screen.
+- Text buttons in the tint beside a lit button: two colours asking for the same click.
+- A second typeface for titles or numbers. One family per platform.
+- A small ring as the only picture of a goal.
 - A mark used as decoration on something that isn't its app's.
 - Every bar of a chart in the accent.
 - A destructive action marked only by being red.

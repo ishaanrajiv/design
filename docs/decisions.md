@@ -2,6 +2,14 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2026-12-10: one family per platform, one colour for actions
+
+- **Why:** after two rounds of blind tests the repo led on both screens, and both judges named the same leftovers. On the phone, Geist titles and figures over system body text read as a second typeface. On the web, a lit primary button, text buttons in Homelab's olive tint and a failure in red read as three colours competing. Bare icons sat beside the same actions labelled on the failing service, and the reading goal was a ring too small to say anything.
+- **Type:** one family per platform. On iOS and macOS, titles and figures are the system font, semibold, with equal-width digits for figures; on the web, Geist for everything (`--ds-font`). The wordmark stays Geist 500 everywhere. Turned down: keeping Geist titles on Apple platforms (two faces on every screen), and the system font on the web too (it's a different face on every operating system, so the web would lose its one look).
+- **Actions:** the next step is lit and every other action is neutral, primary text on raised. The tint keeps links, the system's selection and progress, but stops colouring buttons. State colours appear only where something is wrong or destroyed. Turned down: text buttons in the tint (a second colour asking for a click), and a quieter tint for Homelab alone (the problem is every app's).
+- **Icon-only actions:** only for a glyph everyone knows, repeated on every row of a dense list, with a tooltip and an accessible label. An action looks the same everywhere on a screen. On Apple platforms the system's bar buttons stay as the system draws them.
+- **Goals:** progress toward a goal is a bar with its number; a ring only for the figure a screen is about, large enough to hold its number.
+
 ## 2026-12-10: what a blind test asked for
 
 - **The test:** two agents got the same brief, one with this repo and one with nothing, and two other models ranked the results without knowing which was which. Both judges rated the repo's result lower on slop and higher on cohesion, but they found it flat, and the agent had to invent parts that were still "to add".

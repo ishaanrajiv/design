@@ -118,20 +118,22 @@
       "case": "sentence",
       "licence": "SIL OFL 1.1"
     },
-    "title": {
+    "$comment": "One family per platform: the system font on Apple platforms, Geist on the web. Only the wordmark is Geist everywhere.",
+    "web": {
       "family": "Geist",
+      "note": "Everything on the web: body, labels, titles and figures. A market app may choose another face, and then uses it for all of these."
+    },
+    "title": {
       "weight": 600,
       "tracking": "-0.03em",
       "size": 34,
-      "note": "The large-title size; it scales with Dynamic Type."
+      "note": "The large-title size; it scales with Dynamic Type. On Apple platforms the system's large title, semibold, with its own tracking."
     },
     "figure": {
-      "family": "Geist",
       "weight": 600,
       "tracking": "-0.02em",
       "numeric": "tabular-nums"
-    },
-    "body": "Each product's choice. The system font (SF) is the default on Apple platforms."
+    }
   },
   "products": {
     "lyrate": {

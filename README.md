@@ -44,7 +44,7 @@ Each colour has one job, and the same screen reads the same in both appearances:
 | **Text** | Titles, labels, secondary lines: the system's own colours, so they match the tab bars, sheets and keyboards iOS draws itself. | Take on cream or the accent. |
 | **Grounds** | The page, the groups on it, and the raised things on those, each lighter than the one under it. | Fall back to iOS's greys: sheets and grouped lists are set explicitly. |
 | **Lit** | The selected or switched-on thing, and the primary button. Cream in dark mode, Navy in light mode. | Colour text on its own. |
-| **Tint** | The product's accent at 4.5:1, for links, text buttons, tab selection, toggles and the fill of anything with progress. Set once per app. | Mean a state. |
+| **Tint** | The product's accent at 4.5:1, for links, tab selection, toggles and the fill of anything with progress. Set once per app. | Mean a state, or colour a button. |
 | **Graphic** | The product's accent at 3:1, for marks, a chart's lit point and indicators without words. | Fill every bar of a chart. |
 | **States** | Critical, fine and error text, shared by every product. | Become anyone's accent. |
 
@@ -74,7 +74,7 @@ Each mark comes from the product's world: Lyrate's riffled pages, Avia's tent, T
 
 ![Geist Medium as a specimen, and the Lyrate and Avia wordmarks beside their marks, in dark and light mode](docs/img/type.svg)
 
-Names are set in **Geist, weight 500, tracked −0.025em, in sentence case**. Large titles and the figures that matter (a chart's caption, a stat) are **Geist 600**, tracked tight, and scale with Dynamic Type. Everything else uses the platform's text styles, so it matches the system's own chrome. Geist is under the SIL Open Font License, and a copy is in [`fonts/`](fonts/). More in [docs/type.md](docs/type.md).
+Names are set in **Geist, weight 500, tracked −0.025em, in sentence case**, on every platform. Otherwise each platform has one family: the **system font** on iOS and macOS, so the app matches the system's own chrome, and **Geist** on the web. Large titles and the figures that matter are semibold in that family. Geist is under the SIL Open Font License, and a copy is in [`fonts/`](fonts/). More in [docs/type.md](docs/type.md).
 
 ## Using it
 
@@ -132,7 +132,7 @@ Edit `tokens/tokens.json` or `marks/marks.mjs`, rebuild, and commit the outputs 
 ## Status
 
 - Tokens and marks are decided. The reasoning, and the options turned down, are in [docs/decisions.md](docs/decisions.md).
-- Some parts are decided but not yet built: the control edge, track and fill, unlit, and the title and figure styles. Others, such as corners, spacing and motion, are still being tried. [docs/parts.md](docs/parts.md) marks each one.
+- Some parts are still being tried: corners and spacing are published as trial values, and hover, press, focus and motion aren't built yet. The unlit marks are still to add. [docs/parts.md](docs/parts.md) marks each one.
 - The build checks in [DESIGN.md](DESIGN.md) (contrast on every ground, the mark ladder, accent distances, CSS and Swift publishing the same names) are planned, not running yet.
 - System text with cream as a light is decided but not yet in any app. It starts as a pilot on Lyrate's Books screen and Avia's Settings sheet, before the rest move over.
 - `dist/Design.swift` hasn't been compiled yet; the pilot is its first use.

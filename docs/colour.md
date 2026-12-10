@@ -27,7 +27,7 @@ iOS draws parts of every screen itself: Liquid Glass tab bars and buttons, sheet
 Each product has one accent, taken from its own world and kept at a pastel lightness (4.9:1 or more on Night). The build derives its light-mode shades so nobody hand-picks them:
 
 - **Light graphic** (3:1 on Light paper): marks and controls on light pages.
-- **Light tint** (4.5:1 on Light paper): the tint, since it often colours text (links, text buttons).
+- **Light tint** (4.5:1 on Light paper): the tint, since it often colours text (links).
 - **Light tile** (accent mixed 14% into `#F7F4EF`) and **tile lit** (3:1 on that tile): the light-mode icon.
 
 ![A hue wheel placing each accent, and a table of each product's dark accent and the three light shades derived from it](img/accents.svg)
