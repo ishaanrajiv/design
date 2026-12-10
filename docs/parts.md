@@ -34,7 +34,7 @@ Each level is lighter than the one under it, in both appearances.
 | Part | Made of | CSS | Swift | Status |
 | --- | --- | --- | --- | --- |
 | Track | Primary text at 0.12: the empty part of anything that fills | `--ds-track` | `Design.Part.track` | Published |
-| Fill | Tint: the filled part of a track. It always comes with its number or a scale | `--ds-fill` | `Design.Part.fill` | Published |
+| Fill | Tint: the filled part of a track. It always comes with its number or a scale. When the amount is itself the problem (a full disk), it's critical, with the word | `--ds-fill` | `Design.Part.fill` | Published |
 | Unlit | Primary text at 0.2, the ladder's last step: the pieces that aren't the point (a chart's other bars, an unlit mark) | `--ds-unlit` | `Design.Part.unlit` | Published |
 | Hover and press | Primary text laid over the thing at 5% and 9% | `--ds-hover`, `--ds-press` | `Design.Part.hover`, `.press` | To try |
 | Disabled | The thing at 40% opacity | `--ds-disabled` | `Design.Part.disabled` | To try |
@@ -48,13 +48,14 @@ Each level is lighter than the one under it, in both appearances.
 | Text on the web | Geist, for everything: body, labels, titles and figures | `--ds-font` | | Published |
 | Title | Semibold at the large-title size (34): the system font on Apple platforms, scaling with Dynamic Type; Geist tracked −0.03em on the web | `--ds-title-font`, `-weight`, `-tracking`, `-size` | `Design.Type.title` | Published |
 | Figure | Semibold with equal-width digits: a chart's caption, a stat. The system font on Apple platforms, Geist on the web | `--ds-figure-font`, `-weight`, `-tracking`, `-numeric` | `Design.Type.figure` | Published |
+| Text sizes on the web | Apple's text-style sizes: caption 12, footnote 13, subheadline 15, callout 16, body and headline 17, title-3 20, title-2 22, title-1 28 | `--ds-size-*` | the text styles themselves | Trial, published |
 | Everything else on Apple platforms | The platform's text styles (`.body`, `.headline`, `.footnote`…) | | the system's | Published |
 
 ## Shape, space and motion
 
 | Part | Made of | CSS | Swift | Status |
 | --- | --- | --- | --- | --- |
-| Corners | 8, 12 and 16; a corner inside another is the outer radius minus the padding between them | `--ds-radius-1` … `-3` | `Design.Radius.r1` … `r3` | Trial, published |
+| Corners | 8, 12 and 16; a corner inside another is the outer radius minus the padding between them. Full for a capsule | `--ds-radius-1` … `-3`, `--ds-radius-full` | `Design.Radius.r1` … `r3`, `Capsule()` | Trial, published |
 | Spacing | A 4 pt scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64. System containers keep their own spacing | `--ds-space-4` … `-64` | none yet | Trial, published |
 | Motion | None for what happens often or from the keyboard; a spring with no bounce, about 0.35 s, for what happens now and then; a fade when Reduce Motion is on | `--ds-ease`, `--ds-duration` | `Design.Motion.*` | To try |
 
@@ -64,7 +65,7 @@ Each level is lighter than the one under it, in both appearances.
 | --- | --- | --- | --- |
 | Mark, lit | One accent region, the rest of the pieces on the ladder | `marks/out/<product>/mark-*.svg` | Published |
 | Icon | The mark on its tile, dark and light | `marks/out/<product>/icon-*.svg` | Published |
-| Mark, unlit | Every piece in ink; the lit piece at 0.2, the rest at 0.32. For a screen that is waiting for its first item | `marks/out/<product>/mark-*-unlit.svg` | To add |
+| Mark, unlit | The same mark with its light out: the lit unit becomes ink at 0.2 over the page, and the rest stays as it is. For a screen that is waiting for its first item | `marks/out/<product>/mark-*-unlit.svg` | Published |
 
 ## Adding a part
 

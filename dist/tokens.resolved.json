@@ -133,6 +133,18 @@
       "weight": 600,
       "tracking": "-0.02em",
       "numeric": "tabular-nums"
+    },
+    "sizes": {
+      "$comment": "The web's text sizes in px, from Apple's text styles; trial values. Apple platforms use the text styles themselves.",
+      "caption": 12,
+      "footnote": 13,
+      "subheadline": 15,
+      "callout": 16,
+      "body": 17,
+      "headline": 17,
+      "title-3": 20,
+      "title-2": 22,
+      "title-1": 28
     }
   },
   "products": {

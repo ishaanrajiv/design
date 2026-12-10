@@ -2,6 +2,16 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2026-12-10: a full meter turns critical, Save waits, the unlit marks
+
+- **The test:** a third round on two screens the guide hadn't seen (Lyrate's empty Want to read shelf, Homelab's settings for a failing backups service), three agents with this repo and three with nothing. All three of ours ranked above all three others with both judges, on both screens. The type, action and goal changes from the round before drew no complaints.
+- **A full meter turns critical:** at 498 of 500 GB, a fill in Homelab's olive read as healthy to both judges. When the amount is itself the problem, the fill takes critical and the number says so. Turned down: a warning colour of our own (states stay shared), and a threshold in the tokens (when full is a problem is the app's call).
+- **Save waits:** with one lit action, Save drifted to a plain button floating under its form. It sits at the foot of what it saves, neutral until something changes, then lit.
+- **Unlit marks are published** (`mark-*-unlit.svg`): the same mark with its light out, the lit unit at ink 0.2 over the page. Every agent drew its own from the old description (every piece in ink at 0.2 and 0.32), and the judges read that as a disabled icon. Keeping the rest of the mark as it is lets it read as itself, waiting.
+- **Group before boxing, and say a state once:** the judges called a column of identical rounded cards a dashboard template, and caught "Failing" said twice. Settings are rows on one surface; a card is for one thing you act on.
+- **Added as trial tokens:** a capsule corner (`--ds-radius-full`) and the web's text sizes (`--ds-size-*`, from Apple's text styles). Agents invented both.
+- Kept: the selected tab in the app's tint while a chosen pill is lit. Both judges called it two colours for "selected", but the tab bar is the system's, tinted by the app, and the platform comes first.
+
 ## 2026-12-10: one family per platform, one colour for actions
 
 - **Why:** after two rounds of blind tests the repo led on both screens, and both judges named the same leftovers. On the phone, Geist titles and figures over system body text read as a second typeface. On the web, a lit primary button, text buttons in Homelab's olive tint and a failure in red read as three colours competing. Bare icons sat beside the same actions labelled on the failing service, and the reading goal was a ring too small to say anything.

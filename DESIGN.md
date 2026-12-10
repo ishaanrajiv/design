@@ -43,10 +43,10 @@ Every part is a name in `dist/tokens.css` and `dist/Design.swift`. [docs/parts.m
 - **Tint.** The accent, dark enough to read as text: links in running text, the system's selection (tabs, toggles) and the fill of anything with progress. It isn't a button colour.
 - **Graphic.** The accent at 3:1: marks, a chart's highlighted point, indicators without words.
 - **States.** Critical, fine and error text, shared by every app. Ask is the lab tools' "waiting on you".
-- **Track, fill and unlit.** `track` is the empty part of anything that fills and `fill` the filled part, in the tint. `unlit` is for the pieces that aren't the point, such as a chart's other bars.
-- **Type.** One family per platform. On Apple platforms everything is the system font: the platform's text styles, with `Design.Type.title` and `.figure` for large titles and the figures that matter. On the web everything is Geist (`--ds-font`), with `title-*` and `figure-*` changing only weight and tracking. The one exception is a product's name, set in Geist 500 everywhere (`wordmark-*`).
-- **Shape and space.** Corners `radius-1` to `-3` (8, 12, 16) and spacing `space-4` to `space-64`. These are trial values; use them rather than inventing your own.
-- **Marks.** Lit, with one accent region; unlit, with every piece in ink, for a screen waiting for its first item. A mark belongs to its own app: its icon, its header or sidebar, its empty states and about screen. It never decorates content made for someone else.
+- **Track, fill and unlit.** `track` is the empty part of anything that fills and `fill` the filled part, in the tint. When the amount is itself the problem, such as a disk that's full, the fill is `critical` instead. `unlit` is for the pieces that aren't the point, such as a chart's other bars.
+- **Type.** One family per platform. On Apple platforms everything is the system font: the platform's text styles, with `Design.Type.title` and `.figure` for large titles and the figures that matter. On the web everything is Geist (`--ds-font`), sized by `size-*` (Apple's text styles: `size-body`, `size-footnote`…), with `title-*` and `figure-*` changing only weight and tracking. The one exception is a product's name, set in Geist 500 everywhere (`wordmark-*`).
+- **Shape and space.** Corners `radius-1` to `-3` (8, 12, 16), `radius-full` for a capsule (`Capsule()` in SwiftUI), and spacing `space-4` to `space-64`. These are trial values; use them rather than inventing your own.
+- **Marks.** Lit, with one accent region; unlit (`mark-*-unlit.svg`), the same mark with its light out, for a screen waiting for its first item. A mark belongs to its own app: its icon, its header or sidebar, its empty states and about screen. It never decorates content made for someone else.
 
 ## The ideas
 
@@ -88,6 +88,8 @@ A mark has one accent region. A chart lights the point that matters and leaves t
 
 A thing sits in one container at most. A chart draws straight onto its card, and an empty state sits on the page.
 
+Group with space and a heading before reaching for a box. A card is for one thing you act on as a whole. Settings are rows on one surface, split by separators; a page that's a column of identical rounded cards is a dashboard template.
+
 *Why:* every container adds an edge and a tone. Three in a thumb's width is noise.
 
 ### The accent is the app, never a state
@@ -106,16 +108,17 @@ Anything frequent, or from the keyboard, doesn't animate. Anything occasional us
 
 These are examples, not specs. Each is one way to build something from the parts; an app may build it differently from the same parts.
 
-- **Progress** is a fill on a track. A bar under a title and a row's bottom edge are the same parts. A fill always comes with its number ("4 of 6", "64%") or a scale, so it says what it measures and out of what. A fill with no number is decoration.
+- **Progress** is a fill on a track. A bar under a title and a row's bottom edge are the same parts. A fill always comes with its number ("4 of 6", "64%") or a scale, so it says what it measures and out of what; a fill with no number is decoration. When the amount is the problem (498 of 500 GB), the fill turns critical and the number says so ("498 of 500 GB, full"), so a full bar never reads as healthy.
 - **Progress toward a goal** ("17 of 24 books") is a bar with its number. A ring is for the one figure a screen is about, drawn large enough to hold its number inside it. A small ring beside other content reads as an ornament.
 - **A chart** is unlit bars with one lit bar in the graphic colour. The lit bar carries its value on the chart, and the caption says why it matters. The unlit bars keep a quiet scale or their own values in secondary text, so the chart still reads without the highlight.
 - **Switching between views of one thing** (Week, Month, Year) is the platform's segmented control on Apple platforms, with its own raised thumb. On the web it's one raised track holding the options, with the chosen one lit. It is never a row of separate pills.
 - **A filter row** narrows a collection (Reading, Finished, Saved): pills on raised, with the chosen one lit.
 - **Figures** sit in the content they describe, or in one group split by separators. A row of matching stat tiles, each with its own icon, is a template, not a design.
-- **Status in a list** is quiet when it's normal. "Running" or "Synced" is secondary text with no colour; only what needs you carries a state colour, a glyph and a word. What needs you comes first: above the rest of the list, and above any telemetry.
+- **Status in a list** is quiet when it's normal. "Running" or "Synced" is secondary text with no colour; only what needs you carries a state colour, a glyph and a word. What needs you comes first: above the rest of the list, and above any telemetry. A state is said once, where it's explained, not again in a badge beside it.
 - **An empty state** is the unlit mark, a line that names what's missing ("No books in Want to read"), and one lit button that fixes it.
 - **A field** is raised, with a control edge where the border is its only sign.
 - **Actions.** The next step is a lit button. Other actions are raised buttons with primary text, in light mode with `lift`. A destructive action uses the system's destructive role, or critical on the web, with a glyph and a verb. On Apple platforms, the system tints the buttons it draws in its bars; leave those as they are.
+- **Saving a form.** Save sits at the foot of the group it saves. It's neutral until something has changed, then lit, because saving is now the next step.
 - **An icon-only action** fits when it repeats on every row of a dense list, its glyph is one everyone knows (close, more, search, share, add), and it has a tooltip and an accessible label. Anything else keeps its word. A row that needs you shows its actions with labels, and so do the rows around it.
 
 ## Habits to reject
@@ -137,6 +140,10 @@ These turned up in drafts. Each one looks finished but breaks an idea above.
 - Text buttons in the tint beside a lit button: two colours asking for the same click.
 - A second typeface for titles or numbers. One family per platform.
 - A small ring as the only picture of a goal.
+- A full meter in the tint, reading as healthy.
+- Every section in its own identical card.
+- The same state said twice: a badge, and a panel explaining it.
+- Save lit before anything has changed, or floating away from what it saves.
 - A mark used as decoration on something that isn't its app's.
 - Every bar of a chart in the accent.
 - A destructive action marked only by being red.

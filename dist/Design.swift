@@ -39,6 +39,7 @@ public enum Design {
         public static let r1: CGFloat = 8
         public static let r2: CGFloat = 12
         public static let r3: CGFloat = 16
+        // A full round end is Capsule(), not a radius.
     }
 
     /// Text and icons: the system's label colours (P2). Never cream.

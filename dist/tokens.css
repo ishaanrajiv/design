@@ -3,7 +3,7 @@
 /* An app picks its accent once:  :root { --ds-accent: var(--ds-lyrate); --ds-tint: var(--ds-lyrate-tint); } */
 /* --ds-text-secondary is the web's: Apple's value, darkened in light mode to 4.5:1 on every ground. */
 /* --ds-font is Geist, for everything on the web; titles and figures change only weight and tracking. */
-/* Radius and space are trial values (docs/parts.md, "Trial, published"). */
+/* Radius, space and the web text sizes (--ds-size-*, from Apple's text styles) are trial values (docs/parts.md, "Trial, published"). */
 :root {
   color-scheme: dark;
   --ds-ground: #080808;
@@ -68,6 +68,16 @@
   --ds-radius-1: 8px;
   --ds-radius-2: 12px;
   --ds-radius-3: 16px;
+  --ds-radius-full: 999px;
+  --ds-size-caption: 0.75rem;
+  --ds-size-footnote: 0.8125rem;
+  --ds-size-subheadline: 0.9375rem;
+  --ds-size-callout: 1rem;
+  --ds-size-body: 1.0625rem;
+  --ds-size-headline: 1.0625rem;
+  --ds-size-title-3: 1.25rem;
+  --ds-size-title-2: 1.375rem;
+  --ds-size-title-1: 1.75rem;
   --ds-space-4: 4px;
   --ds-space-8: 8px;
   --ds-space-12: 12px;

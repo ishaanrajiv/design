@@ -20,4 +20,4 @@ Market apps ship publicly and must be told apart from each other. Lab tools are 
 | Undercut | lab | `#B58CFF` | `#9E68FF` | `#803AFF` | `#EEE5F1` | 7.8:1 | A tyre in dark rubber with its compound band in the accent. |
 | Proser | lab | `#E79AB5` | `#D9608B` | `#C62F64` | `#F5E7E7` | 9.2:1 | Two voices: a pair of opening quotation marks, mine in ink and the agent's in rose. |
 
-Each mark's files are in `marks/out/<product>/`: `icon-dark.svg`, `icon-light.svg`, `mark-dark.svg`, `mark-light.svg`.
+Each mark's files are in `marks/out/<product>/`: `icon-dark.svg`, `icon-light.svg`, `mark-dark.svg`, `mark-light.svg`, and the unlit marks `mark-dark-unlit.svg` and `mark-light-unlit.svg`.

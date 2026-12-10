@@ -132,7 +132,7 @@ Edit `tokens/tokens.json` or `marks/marks.mjs`, rebuild, and commit the outputs 
 ## Status
 
 - Tokens and marks are decided. The reasoning, and the options turned down, are in [docs/decisions.md](docs/decisions.md).
-- Some parts are still being tried: corners and spacing are published as trial values, and hover, press, focus and motion aren't built yet. The unlit marks are still to add. [docs/parts.md](docs/parts.md) marks each one.
+- Some parts are still being tried: corners and spacing are published as trial values, and hover, press, focus and motion aren't built yet. [docs/parts.md](docs/parts.md) marks each one.
 - The build checks in [DESIGN.md](DESIGN.md) (contrast on every ground, the mark ladder, accent distances, CSS and Swift publishing the same names) are planned, not running yet.
 - System text with cream as a light is decided but not yet in any app. It starts as a pilot on Lyrate's Books screen and Avia's Settings sheet, before the rest move over.
 - `dist/Design.swift` hasn't been compiled yet; the pilot is its first use.
