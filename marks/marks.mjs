@@ -1,5 +1,5 @@
-// Every mark, drawn on a 100×100 grid. The build renders each one four ways:
-// icon-dark (Night tile), icon-light (tinted cream tile), mark-dark and mark-light (no tile, for pages).
+// Every mark, drawn on a 100×100 grid. In dark and light appearances we draw
+// the app icon on a tile and the bare mark in its lit and unlit states.
 //
 // A mark gets a context `c`:
 //   c.lit     the lit unit's colour (the accent, or its light shade)

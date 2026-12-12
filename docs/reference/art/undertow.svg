@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <title>Undertow</title>
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#157884"/><stop offset="1" stop-color="#0e1a34"/>
+    </linearGradient>
+    <pattern id="waves" width="90" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+      <path d="M0 5q22-9 45 0t45 0" fill="none" stroke="#a9f0d4" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="200" height="300" fill="url(#sea)"/>
+  <circle cx="106" cy="113" r="64" fill="#f4cb73"/>
+  <path d="M0 135Q76 172 123 112T200 84V300H0" fill="#0c485c"/>
+  <path d="M0 135Q76 172 123 112T200 84V300H0" fill="url(#waves)"/>
+  <path d="M0 236l200-42v106H0" fill="#0e1a34"/>
+  <text x="100" y="267" text-anchor="middle" font-size="39" font-family="serif" font-style="italic" fill="#fff4da">Undertow</text>
+</svg>

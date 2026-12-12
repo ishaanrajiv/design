@@ -6,6 +6,11 @@ Every generated file names its version: the first line of `dist/tokens.css` and 
 
 To update an app: copy the new `dist/tokens.css` or `dist/Design.swift` over the old one, keep the app's own choices (its accent, its tint) where they were, then work through the list below for every version newer than the app's. The reasons are in [decisions.md](decisions.md) under the same dates.
 
+## 2026-12-12
+
+- **Paperside’s dark tint** is lighter so links stay legible on Surface and Raised. Copy the new stylesheet or Swift file and use `--ds-paperside-tint` or `Design.Accent.papersideTint` for links, selection and progress. In the resolved JSON, read `shades.darkText` for tint and keep `shades.dark` for graphics. The mark and light colours stay the same.
+- Other apps keep their colours.
+
 ## 2026-12-11
 
 - **`Design.Type` is now `Design.Typography`.** The 2026-12-10 `Design.swift` doesn't compile; copy this one over it.
@@ -29,7 +34,7 @@ The first version with a stamp. It covers everything since the first design lang
 - **Parts:** `--ds-line-strong` / `Design.Ground.lineStrong` (a control's own edge), `--ds-track`, `--ds-fill`, `--ds-unlit` (`Design.Part.*`), and `--ds-lift` / `.designLift()` (a faint navy shadow in light mode, none in dark).
 - **Type:** `--ds-font`, `--ds-title-*`, `--ds-figure-*`, and the web text sizes `--ds-size-*` (trial).
 - **Shape and space, trial:** `--ds-radius-1…3` and `--ds-radius-full` (`Design.Radius.r1…r3`; a full round end is `Capsule()`), `--ds-space-*`.
-- **Marks:** `mark-dark-unlit.svg` and `mark-light-unlit.svg` for every product: the mark with its light out, for a disabled or waiting state. Don't draw your own.
+- **Marks:** `mark-dark-unlit.svg` and `mark-light-unlit.svg` for the identities published here. Use these when the mark needs its light out for a disabled or waiting state.
 
 ### Habits to change
 

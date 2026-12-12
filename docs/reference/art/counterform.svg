@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" fill="#231f20">
+  <title>Counterform</title>
+  <rect width="200" height="300" fill="#ffeacc"/>
+  <g font-family="sans-serif" font-weight="bold">
+    <text x="11" y="39" font-size="32" letter-spacing="-2">Counterform</text>
+    <text x="13" y="59" font-size="10" letter-spacing="2">VOLUME 01</text>
+  </g>
+  <path fill="#e94620" d="M0 78h100v100H0zm100 100h100v100H100z"/>
+  <path d="M100 78a100 100 0 0 1 0 200 100 100 0 0 1 0-200"/>
+  <path fill="#e94620" d="M100 78a100 100 0 0 0-100 100h100zm0 200a100 100 0 0 0 100-100H100z"/>
+  <circle cx="100" cy="178" r="54" fill="#ffeacc"/>
+  <path d="M100 124a54 54 0 0 0-54 54h54zm0 108a54 54 0 0 0 54-54h-54z"/>
+  <circle cx="100" cy="178" r="16" fill="#e94620"/>
+</svg>

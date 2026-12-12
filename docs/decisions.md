@@ -2,6 +2,94 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2026-12-12: check the published marks and accents
+
+We kept Undercut’s dark rubber and its hub at the original strengths. Rounding them to the nearest step would change an existing icon. We check the [three exceptions](marks.md#the-grammar) only for Undercut and use the five shared strengths everywhere else. We also check both appearances of each named accent and tint in the generated CSS and Swift. Comparing just the names would miss a tint that still used the graphic colour.
+
+## 2026-12-12: show the language in the README
+
+We chose a short visual introduction over the product catalogue and property tables. Holding one thing constant makes the decision visible. For example, the same covers change size with the task, and four measures at 64% take four different shapes. We draw these examples from the same sources as the reference. The guide keeps the rules and the parts list keeps the values.
+
+## 2026-12-12: adoption stays in the app
+
+We dropped the assumption that each new app needs a product entry here. The list records the identities we maintain together. A new app can use the shared roles and calculate its own shades locally. We kept the existing names and assets so apps using them can keep doing so.
+
+## 2026-12-12: teach the roles in context
+
+We chose an offline HTML reference built from the same sources as the guide. We turned down prescribing layouts or personalities by product. A shelf and a search result in the same app can give the very same cover different jobs. We’ll keep selected examples with original artwork and leave exploratory comparisons and app screenshots out.
+
+## 2026-12-12: follow the artwork into the player
+
+We chose D for the player. The artwork, play button and position marker stay in view as the player opens and closes. We passed over the instant swap (A), fade (B) and short spring (C) here because they lost the connection between the two sizes.
+
+We chose C for the first book, storage details and Bookmark. A small movement was enough to show what changed. We passed over the cut and fade for ordinary use. These actions didn’t need D’s longer transition. Bookmark gets a slight press even though it’s frequent. The save takes effect on input.
+
+The study used springs without bounce, 240 ms for C and 350 ms for D. These are reference timings. We kept immediate keyboard responses and the existing Reduce Motion alternative, a 150 ms fade in the study.
+
+## 2026-12-12: let the product mark lead
+
+We chose A, the existing product mark, as the primary image on welcome and empty screens. It stayed clear across a reader, a media player and a device manager. When an app has a mark, we can give it a recognisable introduction without commissioning another drawing.
+
+We passed over the separate objects in B. We liked the scenes in C for occasional use and shelved them for now. The repeated lines in D were interesting, but their fine edges pulled us away from the soft shapes we chose. We may explore something between A and D later. For now the marks stay as drawn.
+
+## 2026-12-12: solid and layered interface icons
+
+We chose C + D after comparing the drawings in a player, a reading list, storage controls and a desktop sidebar. Solid shapes held their own beside artwork. Two strengths of the same ink separated the pages of a book and the arrow from its tray. We’ll start the supporting layer at 60% opacity.
+
+We passed over Loop’s outlines (A) and the breaks in Open line (B) as defaults. We also turned down using C or D everywhere. Filling every part equally lost detail in small drawings. Splitting Play into two tones suggested a division that had no meaning.
+
+We made one exception for Bookmark. An empty ribbon means unsaved and a filled ribbon means saved. We dropped the tiny inset check because it was easy to miss at 16 px. We kept this convention specific to the bookmark toggle.
+
+## 2026-12-12: indicators follow the measure
+
+- **Reading and playback.** We chose B’s split rail, even when chapters have meaningful boundaries. The marker has room to stand out and the whole work keeps one scale. We passed over the fine line, ruler ticks and chapter segments.
+- **Countable goals.** We chose D, one unit per item. Each finished book takes one place. The continuous lines and graduation marks made the count harder to see.
+- **Capacity.** We chose C’s graduated scale over the fine line, bar and blocks. Its ticks give reference points as space runs out.
+- **Transfers.** We chose B’s soft bar. A continuous fill suits a transfer even when the files vary in size. We dropped the thin line, ticks and blocks.
+- **Trends.** We kept A’s line for continuous change and B’s bars for separate intervals. We passed over stems, steps and prescribing a single chart for all data.
+
+## 2026-12-12: keep Geist on the web
+
+I still preferred Geist after comparing it with DM Sans, Source Sans 3, Sora, Nunito and Newsreader headings over Geist. We tried reading lists, media details, live figures and settings with the same surfaces, spacing and emphasis. We kept one face for web titles, labels, body text and figures. The DM Sans file we tried also gave digits different widths with tabular figures requested.
+
+Wordmarks stay in Geist Medium across platforms. Apple interfaces keep the system’s text styles.
+
+## 2026-12-12: position and selection
+
+We chose B for listening, reading and activity. Neutral ink shows the range. A single accent marks the playback position, current page or measurement. The current item in a queue keeps its ordinary background and gets a check. We passed over filling the elapsed range with colour, stepping the ink towards the current point and washing the row with the accent. We want the current point to stand out and the rest of the range to stay readable.
+
+We chose A for an explicit choice among peers, like the library to open first. Fill the chosen option with Lit and add a check. We preferred the clarity of the whole option changing to a slight lift, a change in ink strength or a tint wash. Native controls keep their system selection treatment.
+
+This settles emphasis for those cases. We’ll study the shapes of indicators separately. The published Fill still serves ordinary progress on a track.
+
+## 2026-12-12: geometry and spacing
+
+We chose B for both geometry and spacing. With soft relief held constant, I liked its balance of rounded surfaces, room around content and separation between groups. We compared a media queue, a reading list, settings and a dense activity log. We kept B over A’s tighter packing, C’s continuous corners and D’s rounder controls and wider gaps.
+
+For the next studies, we’ll use B’s circular radii of 20 px on a group, 15 on a control, 11 on a thumbnail and 5 on a cover. The study used 20 px page margins, a 14 px media inset, 12 px between related items, 12 px of vertical padding on each side of a row and 18 px between groups. The 20 px curve around an image inset by 14 px leaves a 6 px curve on the image.
+
+These are reference measurements for the web studies. Apps keep using the published trial tokens and native controls keep their own geometry.
+
+## 2026-12-12: soft relief across the interface
+
+We chose B, soft relief, for every surface and control in the material study. We compared settings, a library with artwork, a dense activity list and button states in light and dark. I liked the way a quiet group sits close to the page while a button lifts clear of it. Inset controls keep the same soft edges.
+
+I found the flat tonal treatment (A) generic. The warm paper and fine outlines in C added little to B. The highlights and carved edges in D were interesting but too pronounced, even for buttons and inset controls. We ruled out mixing those treatments into B.
+
+We'll carry soft relief into the geometry study. The exact radii, surface colours and shadows are still open. Apps keep using the published parts in the meantime.
+
+## 2026-12-12: our own interface icons on iOS and the web
+
+We want everyday actions to look related across apps. We chose to draw common icons as well as product-specific ones. We turned down using SF Symbols and a stock web family as the primary sets because that would give the same action two different drawings. SF Symbols on iOS and each web app's default icons cover gaps while the set grows. The system keeps its controls and any glyphs it supplies itself.
+
+Lyrate is the first app using our icons. We're aiming for 500–1,000 across the family. We'll decide later whether the drawings live here or in a separate repository.
+
+## 2026-12-12: keep the mark, check the tint on every ground
+
+- I found that Paperside’s vermilion passed on the dark page but fell to 4.44:1 on Surface and 4.08:1 on Raised. I kept the mark and graphic at `#E2462F`. The build mixes the dark tint toward white only as far as it needs to go (`#E45641` for Paperside). I ruled out changing the mark or weakening the text threshold.
+- I check resolved colours before publishing them, including secondary text over each ground. The reading figure now uses the published track, a page count and one sync result with a glyph. I dropped the pair of status dots because they showed contradictory results and gave ordinary status undue weight.
+- I want one point of attention on a screen. Counting lit elements across the whole screen made a selected filter compete in the rules with the next action. I kept the single highlight within a mark or chart and let type, space and contrast set the order across the screen.
+
 ## 2026-12-11: Design.Type becomes Design.Typography
 
 - **Why:** Swift rejects a member named `Type`, so the `Design.swift` published on 2026-12-10 didn't compile in an app. Homelab's iPhone app was the first to copy it and found that.

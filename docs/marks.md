@@ -11,9 +11,13 @@ Every mark is drawn on a 100×100 grid and follows four rules.
 3. **Live area.** The mark sits in the middle ~62% of the tile (roughly 19 to 81 on the grid).
 4. **Tells you what it is.** Each mark comes from the product's world: Lyrate's riffled pages, Avia's tent, Tern's t and cursor, the site's initials, Paperside's comic panels, Hocin's projector beam, Homelab's roof over a rack, Library's shelf, Books' open book, Primer's cited passage, Undercut's tyre, Proser's two voices.
 
-## Four renderings
+Undercut keeps three ink strengths from its original tyre drawing. In dark mode the rubber is at 24% so it stays darker than the rim. The hub uses 60% of the rim’s strength in both appearances, giving 54% on dark and 36% on light. We keep these values specific to this mark.
 
-The build renders every mark four ways, into `marks/out/<product>/`.
+## Published files
+
+![The selected app icons in both appearances, grouped by product type.](img/marks.svg)
+
+For the identities we publish here, the build draws six files in `marks/out/<product>/`.
 
 | File | Ground | Ink | Lit piece | Use |
 | --- | --- | --- | --- | --- |
@@ -21,6 +25,8 @@ The build renders every mark four ways, into `marks/out/<product>/`.
 | `icon-light.svg` | Cream `#F7F4EF` washed 14% with the accent | Navy `#232838` | the accent darkened to 3:1 on its tile | App icon in light mode |
 | `mark-dark.svg` | none (dark page) | Paper | the accent | Beside the wordmark on dark pages |
 | `mark-light.svg` | none (light page) | Navy | the accent's light graphic shade | Beside the wordmark on light pages |
+| `mark-dark-unlit.svg` | none (dark page) | Paper | Paper at 20% | Waiting for a first item |
+| `mark-light-unlit.svg` | none (light page) | Navy | Navy at 20% | Waiting for a first item |
 
 Both tiles carry a hairline at 8% (white on Night, black on cream) so they hold their edge on any wallpaper.
 
@@ -35,5 +41,7 @@ Avia keeps its own tent art (two PNG layers, `marks/avia/`); only its fills foll
 The mark sits left of the name, its height about 1.2× the name's cap height, with a gap of about a third of the mark's width. Names are in Geist Medium (see [type.md](type.md)). On a page, use the bare mark; the tiled icon is for places that show app icons.
 
 ## Adding a mark
+
+Keep a new app’s mark in the app by default. The grammar above works there too. Only follow the build instructions below if we’ve chosen to publish that identity here.
 
 Draw it in `marks/marks.mjs` as a function of the context `c` (`c.lit`, `c.ink`, `c.dark`, `c.ground`, `c.t`), using `tile()` for the frame. Keep to the grammar above, build, and check it in `dist/preview.html` at 64px, 29px and 20px in both appearances before it ships.
