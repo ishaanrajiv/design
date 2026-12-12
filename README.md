@@ -1,6 +1,6 @@
 # Design
 
-I use the same design language for a reader, a media player and a terminal. Look for soft greys, warm ink and a little colour where your eye should land.
+This is the design language behind my apps: a reader, a media player and a terminal. It’s mostly greys and warm ink, with colour kept for the few things that need it.
 
 ![Four marks on a dark ground. Lyrate’s fanned pages, Paperside’s comic panels, Hocin’s projector beam and Tern’s lowercase t with a yellow cursor.](docs/img/identities.svg)
 
@@ -28,7 +28,7 @@ I might remember the orange cover before I remember *Counterform*. On a shelf, t
 
 A small change in tone groups the controls. Play lights up in cream or navy. Bookmark gets just enough lift to feel pressable. One blue stroke marks where I paused.
 
-Open the player in the [interactive reference](docs/reference/README.md) and follow the artwork, button and marker as they move. They carry the same position into the larger view.
+Open the player in the [interactive reference](docs/reference/README.md) to see the artwork, button and marker carry over into the larger view.
 
 ## What does 64% mean?
 
@@ -44,7 +44,7 @@ Play reads as a single shape. A quieter second layer lets the arrow stand out fr
 
 ## Using the language
 
-Start with [DESIGN.md](DESIGN.md). Each app owns its layout, [accent](docs/colour.md#local-accents) and artwork. You can use the language without adding your app here.
+Start with [DESIGN.md](DESIGN.md). Each app owns its layout, [accent](docs/colour.md#local-accents) and artwork. An app can use the language without being listed here.
 
 - **Explore** the [marks and colours](docs/products.md) or open [the interactive reference](dist/reference.html) locally. It works offline.
 - **Build** with the [parts](docs/parts.md), [CSS](dist/tokens.css) and [SwiftUI](dist/Design.swift). See [changes](docs/changes.md) when updating an app.
@@ -64,4 +64,4 @@ When a change reaches apps, update the version date and record the migration in 
 
 The code, tokens and guide are [MIT licensed](LICENSE). I reserve the [product names, marks and app icons](NOTICE.md). Geist uses the [SIL Open Font License](fonts/Geist-OFL.txt).
 
-This is my own design language. You’re welcome to fork it. I’m not taking issues or pull requests.
+You’re welcome to fork it, but I’m not taking issues or pull requests.
