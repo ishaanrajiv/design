@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <title>Night Orbit</title>
+  <rect width="200" height="300" fill="#252036"/>
+  <g stroke="#dfa9fa" stroke-width="1.5" fill="none" transform="rotate(32 95 111)">
+    <ellipse cx="95" cy="110" rx="38" ry="138"/>
+    <ellipse cx="95" cy="110" rx="58" ry="145"/>
+    <ellipse cx="95" cy="110" rx="80" ry="154"/>
+    <ellipse cx="95" cy="110" rx="105" ry="168"/>
+  </g>
+  <circle cx="95" cy="111" r="49" fill="#e78ec0"/>
+  <circle cx="109" cy="101" r="42" fill="#583a90"/>
+  <circle cx="41" cy="68" r="10" fill="#fee5aa"/>
+  <g fill="#fff2d4" font-family="sans-serif" font-size="41" font-weight="bold" letter-spacing="-2">
+    <text x="16" y="241">NIGHT</text><text x="16" y="280">ORBIT</text>
+  </g>
+</svg>

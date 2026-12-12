@@ -13,7 +13,20 @@ const text = (x, y, s, o = {}) =>
   `<text x="${x}" y="${y}" font-size="${o.size ?? 13}" font-weight="${o.weight ?? 400}" fill="${o.fill}"${o.anchor ? ` text-anchor="${o.anchor}"` : ""}${o.family ? ` font-family="${o.family}"` : ""}${o.ls ? ` letter-spacing="${o.ls}"` : ""}>${esc(s)}</text>`;
 const rect = (x, y, w, h, r, fill, extra = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"${extra}/>`;
 /** A rendered mark or icon (a full <svg>), placed at x, y and sized s. */
-const place = (svg, x, y, s) => svg.replace("<svg ", `<svg x="${x}" y="${y}" width="${s}" height="${s}" `);
+const place = (svg, x, y, w, h = w) => svg.replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+
+// Example drawings shared by the static guide and the interactive reference.
+const bookmark = (saved) =>
+  `<path d="M6 7Q6 3.5 9.5 3.5H14.5Q18 3.5 18 7V20.5L12 17 6 20.5Z" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>`;
+const play = '<path d="M5.5 5q0-2.8 2.5-1.4l12 7q2.4 1.4 0 2.8l-12 7Q5.5 21.8 5.5 19Z"/>';
+const pause = rect(5, 4, 5.5, 16, 2.3, "currentColor") + rect(13.5, 4, 5.5, 16, 2.3, "currentColor");
+const read =
+  '<path opacity=".6" d="M11 6Q7 4 3.4 4.7Q2 5 2 6.5V18q0 1.3 1.5 1Q7 18 11 20Z"/>' +
+  '<path d="M13 6q4-2 7.6-1.3Q22 5 22 6.5V18q0 1.3-1.5 1Q17 18 13 20Z"/>';
+const download =
+  '<path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '<path opacity=".6" d="M3 16Q3 14 5 14h.2q.8 4.5 6.8 4.5t6.8-4.5h.2q2 0 2 2v1q0 4-4 4H7q-4 0-4-4Z"/>';
+export const interfaceIcons = { play, pause, read, download, unsaved: bookmark(false), saved: bookmark(true) };
 
 const hue = (h) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -24,12 +37,13 @@ const hue = (h) => {
   return x * 60;
 };
 
-export function figures({ T, products, rendered, contrast, font }) {
+export function figures({ T, parts, products, rendered, contrast, font, art }) {
   const M = T.marks;
   const modes = {
     dark: { g: T.grounds.dark, t: T.text.dark, lit: T.lit.dark, ink: M.paper, label: "Dark" },
     light: { g: T.grounds.light, t: T.text.light, lit: T.lit.light, ink: M.navy, label: "Light" },
   };
+  for (const mode of Object.keys(modes)) modes[mode].t = { ...T.text[mode], secondary: parts[mode].webTextSecondary };
   const state = (k, mode) => T.states[k][mode];
   const on = (bg) => (contrast("#000000", bg) > contrast("#FFFFFF", bg) ? "#0C0E15" : "#FFFFFF");
   const out = {};
@@ -97,12 +111,111 @@ export function figures({ T, products, rendered, contrast, font }) {
     out.grounds = doc(312, pane("dark", 0) + pane("light", 452));
   }
 
+  // --- Interface icon examples. The bookmark has the same contour in both states.
+  {
+    const { play, pause, read, download, unsaved, saved } = interfaceIcons;
+    const rows = [
+      ["Solid", ["Play", play], ["Pause", pause]],
+      ["Layered", ["Read", read], ["Download", download]],
+      ["Bookmark", ["Unsaved", unsaved], ["Saved", saved]],
+    ];
+    const pane = (mode, x) => {
+      const { g, t } = modes[mode];
+      let body = rect(x, 0, 428, 212, 20, g.ground);
+      rows.forEach(([label, ...items], i) => {
+        const y = 42 + 64 * i;
+        if (i) body += rect(x + 24, y - 32, 380, 1, 0, g.line);
+        body += text(x + 24, y + 5, label, { size: 16, weight: 600, fill: t.primary });
+        items.forEach(([name, drawing], j) => {
+          const left = x + 144 + 134 * j;
+          body += `<g transform="translate(${left} ${y - 12})" color="${t.primary}" fill="currentColor">${drawing}</g>`;
+          body += text(left + 32, y + 5, name, { size: 14, fill: t.secondary });
+        });
+      });
+      return body;
+    };
+    out["interface-icons"] = doc(212, pane("dark", 0) + pane("light", 452));
+  }
+
+  // Keep the full scale even when a chapter boundary falls next to the marker.
+  const rail = (mode, x, y, width, fraction, tint = products.lyrate.shades[mode + "Text"]) => {
+    const { t } = modes[mode];
+    const at = width * fraction;
+    return (
+      rect(x, y - 4, Math.max(0, at - 5), 8, 3, t.secondary) +
+      rect(x + at - 2, y - 9, 4, 18, 2, tint) +
+      rect(x + at + 5, y - 4, Math.max(0, width - at - 5), 8, 3, parts[mode].unlit)
+    );
+  };
+
+  const goal = (mode, x, y, width, count, total) => {
+    const pitch = (width + 4) / total;
+    const tint = products.lyrate.shades[mode + "Text"];
+    return Array.from({ length: total }, (_, i) =>
+      rect(x + i * pitch, y - 9, pitch - 4, 18, 3, i < count ? tint : parts[mode].unlit)).join("");
+  };
+  const capacity = (mode, x, y, width, used) => {
+    const tint = products.lyrate.shades[mode + "Text"];
+    let ticks = "";
+    for (let i = 0; i <= 40; i++) {
+      if (Math.abs(i / 40 - used) * width < 5) continue;
+      const h = i % 5 === 0 ? 20 : 11;
+      ticks += rect(x + (width - 2) * i / 40, y - h / 2, 2, h, 1, i / 40 < used ? tint : parts[mode].unlit);
+    }
+    return ticks + rect(x + width * used - 2, y - 13, 4, 26, 2, tint);
+  };
+  const transfer = (mode, x, y, width, fraction) =>
+    rect(x, y - 6, width, 12, 6, parts[mode].track) +
+    rect(x, y - 6, width * fraction, 12, 6, products.lyrate.shades[mode + "Text"]);
+
+  // --- One example per kind of measure, using the same width and accent.
+  {
+    const pane = (mode, x) => {
+      const { g, t } = modes[mode];
+      const shades = products.lyrate.shades;
+      const graphic = mode === "dark" ? shades.dark : shades.lightGraphic;
+      const left = x + 24;
+      const width = 380;
+      const label = (y, name, value) =>
+        text(left, y, name, { size: 16, weight: 600, fill: t.primary }) +
+        text(left + width, y, value, { size: 14, fill: t.secondary, anchor: "end" });
+      let body = rect(x, 0, 428, 566, 20, g.ground);
+      body += label(38, "Position", "Page 192 of 300") + rail(mode, left, 62, width, 192 / 300);
+      body += label(108, "Goal", "17 of 24 books") + goal(mode, left, 133, width, 17, 24);
+      body += label(182, "Capacity", "370 of 500 GB · 130 GB free") + capacity(mode, left, 210, width, 370 / 500);
+      body += label(264, "Transfer", "320 of 500 MB · 64%") + transfer(mode, left, 288, width, 0.64);
+
+      const series = [12, 15, 14, 16, 20, 22, 24, 23, 21];
+      const points = series.map((v, i) => [left + i * width / (series.length - 1), 412 - (v - 10) * 4]);
+      body += label(332, "Temperature", "14:00 · 24 °C");
+      body += `<path d="M${points.join("L")}" stroke="${t.secondary}" stroke-width="3" stroke-linejoin="round" fill="none"/>`;
+      body += `<circle cx="${points[6][0]}" cy="${points[6][1]}" r="6" fill="${graphic}" stroke="${g.ground}" stroke-width="2"/>`;
+      points.forEach(([px, py], i) => {
+        const anchor = i === 0 ? "start" : i === points.length - 1 ? "end" : "middle";
+        body += text(px, py - 11, series[i] + "°", { size: 12, fill: t.secondary, anchor });
+        if (i % 2 === 0) body += text(px, 429, (8 + i) + ":00", { size: 12, fill: t.secondary, anchor });
+      });
+      const days = [12, 28, 20, 36, 25, 52, 31];
+      body += label(466, "Reading", "Saturday · 52 min");
+      days.forEach((v, i) => {
+        const bx = left + i * 55;
+        const top = 532 - v * 0.78;
+        body += rect(bx, top, 48, 532 - top, 4, i === 5 ? graphic : t.secondary);
+        body += text(bx + 24, top - 6, v, { size: 12, fill: t.secondary, anchor: "middle" });
+        body += text(bx + 24, 549, ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i], { size: 12, fill: t.secondary, anchor: "middle" });
+      });
+      return body;
+    };
+    out.indicators = doc(566, pane("dark", 0) + pane("light", 452));
+  }
+
   // --- Roles: one screen in each appearance, every colour doing its one job.
   {
     const accent = products.lyrate.shades;
     const pane = (mode, x) => {
       const { g, t, lit } = modes[mode];
-      const tint = mode === "dark" ? accent.dark : accent.lightText;
+      const tint = mode === "dark" ? accent.darkText : accent.lightText;
+      const [page, total] = [192, 300];
       const pw = 428;
       const role = (y, s) => text(x + pw - 20, y, s, { size: 10, fill: t.secondary, family: MONO, anchor: "end" });
       const cx = x + 24;
@@ -111,37 +224,36 @@ export function figures({ T, products, rendered, contrast, font }) {
       return (
         rect(x, 0, pw, 470, 20, g.ground, ` stroke="${g.line}"`) +
         text(cx, 52, "Reading", { size: 28, weight: 700, fill: t.primary }) +
-        text(cx, 76, "Three books in progress", { size: 14, fill: t.secondary }) +
-        role(52, "text: system") +
+        text(cx, 76, "Last opened today", { size: 14, fill: t.secondary }) +
+        role(52, "primary text") +
         // Lit: the selected pill.
         rect(cx, 98, 128, 32, 16, lit.fill) +
-        text(cx + 64, 119, "On this iPhone", { size: 13, weight: 600, fill: lit.on, anchor: "middle" }) +
+        `<path d="M${cx + 12} 114l3 3 6-7" fill="none" stroke="${lit.on}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` +
+        text(cx + 72, 119, "On this iPhone", { size: 13, weight: 600, fill: lit.on, anchor: "middle" }) +
         rect(cx + 136, 98, 84, 32, 16, g.raised) +
         text(cx + 178, 119, "Server", { size: 13, weight: 500, fill: t.secondary, anchor: "middle" }) +
         role(119, "lit · raised") +
-        // A grouped list on Surface, with a Line between rows and a tinted toggle and progress.
-        rect(cx, 148, 262, 152, 14, g.surface) +
+        // A grouped list on Surface, with a Line between rows and a tinted toggle and page marker.
+        rect(cx, 148, 262, 152, T.parts.radius[2], g.surface) +
         text(cx + 16, 176, "The Odyssey", { size: 15, weight: 500, fill: t.primary }) +
         text(cx + 16, 196, "Homer", { size: 13, fill: t.secondary }) +
-        rect(cx + 16, 208, 230, 4, 2, g.line) +
-        rect(cx + 16, 208, 148, 4, 2, tint) +
+        text(cx + 246, 196, `Page ${page} of ${total}`, { size: 13, fill: t.secondary, anchor: "end" }) +
+        rail(mode, cx + 16, 210, 230, page / total) +
         `<line x1="${cx + 16}" x2="${cx + 262}" y1="226" y2="226" stroke="${g.line}" stroke-width="1.5"/>` +
-        text(cx + 16, 254, "Middlemarch", { size: 15, weight: 500, fill: t.primary }) +
-        text(cx + 16, 274, "George Eliot", { size: 13, fill: t.secondary }) +
+        text(cx + 16, 254, "Keep offline", { size: 15, weight: 500, fill: t.primary }) +
+        text(cx + 16, 274, "Read without Wi-Fi", { size: 13, fill: t.secondary }) +
         toggle(cx + 202, 245, true) +
         role(180, "surface") +
-        role(213, "tint: progress") +
+        role(213, "ink + position") +
         role(230, "line") +
         role(262, "tint: toggle") +
         // A link in the tint.
         text(cx, 330, "See all books", { size: 15, weight: 500, fill: tint }) +
         role(330, "tint: link") +
-        // States: shared, never an accent.
-        `<circle cx="${cx + 5}" cy="${361}" r="5" fill="${state("fine", mode)}"/>` +
-        text(cx + 18, 366, "Synced", { size: 13, fill: t.secondary }) +
-        `<circle cx="${cx + 91}" cy="${361}" r="5" fill="${state("critical", mode)}"/>` +
-        text(cx + 104, 366, "Couldn't reach the server", { size: 13, fill: state("errorText", mode) }) +
-        role(366, "states") +
+        // One failed sync, with a glyph and a reason.
+        `<path transform="translate(${cx} 353)" d="M8 0L16 14H0Z M8 5V8 M8 11v.4" fill="none" stroke="${state("critical", mode)}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>` +
+        text(cx + 24, 366, "Sync failed. No connection.", { size: 13, fill: state("errorText", mode) }) +
+        role(366, "critical + error text") +
         // The primary button is lit too.
         rect(cx, 392, 262, 48, 24, lit.fill) +
         text(cx + 131, 422, "Continue reading", { size: 16, weight: 600, fill: lit.on, anchor: "middle" }) +
@@ -178,20 +290,21 @@ export function figures({ T, products, rendered, contrast, font }) {
       wheel +
       text(cx, cy - 6, "Outer: market apps", { size: 11, fill: dark.t.secondary, anchor: "middle" }) +
       text(cx, cy + 10, "and the site, kept apart", { size: 11, fill: dark.t.secondary, anchor: "middle" }) +
-      text(cx, cy + 30, "Inner: lab tools", { size: 11, fill: dark.t.tertiary, anchor: "middle" });
+      text(cx, cy + 30, "Inner: lab tools", { size: 11, fill: dark.t.secondary, anchor: "middle" });
 
     const x0 = ww + 16;
     const cols = [
       ["Dark", (p) => [p.shades.dark, dark.g.ground]],
+      ["Dark tint", (p) => [p.shades.darkText, dark.g.ground]],
       ["Light graphic", (p) => [p.shades.lightGraphic, T.grounds.light.ground]],
       ["Light tint", (p) => [p.shades.lightText, T.grounds.light.ground]],
       ["Light tile", (p) => [p.shades.lightTile, null]],
     ];
-    const chipW = 88;
-    const c0 = x0 + 150;
+    const chipW = 78;
+    const c0 = x0 + 126;
     let right = rect(x0, 0, W - x0, h, 20, dark.g.surface);
     right += text(x0 + 24, 34, "ACCENT", { size: 10, weight: 600, fill: dark.t.secondary, ls: "0.08em" });
-    cols.forEach(([name], i) => (right += text(c0 + i * (chipW + 8), 34, name.toUpperCase(), { size: 10, weight: 600, fill: dark.t.secondary, ls: "0.08em" })));
+    cols.forEach(([name], i) => (right += text(c0 + i * (chipW + 8), 34, name.toUpperCase(), { size: 9, weight: 600, fill: dark.t.secondary, ls: "0.08em" })));
     list.forEach(([k, p], r) => {
       const y = 56 + r * rowH;
       right += place(rendered[k]["icon-dark"], x0 + 24, y, 24);
@@ -227,10 +340,123 @@ export function figures({ T, products, rendered, contrast, font }) {
     out.ladder = doc(230, pane("dark", 0) + pane("light", 452));
   }
 
+  // The README uses a few identities to show how the drawings and controls work.
+  const glyph = (name, x, y, size, colour) =>
+    `<g transform="translate(${x} ${y}) scale(${size / 24})" color="${colour}" fill="currentColor">${interfaceIcons[name]}</g>`;
+  const face = `@font-face{font-family:"Geist Figure";src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:100 900}`;
+  const G = `'Geist Figure', Geist, ${SANS}`;
+  const { wordmark, title } = T.type;
+  const [small, medium, large] = T.parts.radius;
+
+  {
+    const keys = ["lyrate", "paperside", "hocin", "tern"];
+    let body = rect(0, 0, W, 254, large, M.night);
+    keys.forEach((key, i) => {
+      const centre = 125 + 210 * i;
+      body += place(rendered[key]["mark-dark"], centre - 65, 36, 130);
+      body += text(centre, 211, products[key].name, {
+        family: G, weight: wordmark.weight, ls: wordmark.tracking, size: 26, anchor: "middle", fill: modes.dark.t.primary,
+      });
+    });
+    out.identities = doc(254, body, `<style>${face}</style>`);
+  }
+
+  // From the five strengths of ink to the same shelf, waiting, lit and on a tile.
+  {
+    const shelf = rendered.library;
+    const row = (mode, y) => {
+      const { g, ink } = modes[mode];
+      let body = rect(0, y, W, 158, 0, g.ground);
+      M.ladder.forEach((opacity, i) => {
+        body += rect(56 + i * 36, y + 34, 28, 90, 7, ink, ` opacity="${opacity}"`);
+      });
+      return body +
+        place(shelf[`mark-${mode}-unlit`], 310, y + 26, 100) +
+        place(shelf[`mark-${mode}`], 510, y + 26, 100) +
+        place(shelf[`icon-${mode}`], 704, y + 20, 118);
+    };
+    out.ink = doc(316, `<g clip-path="url(#ink)">${row("dark", 0)}${row("light", 158)}</g>`,
+      `<clipPath id="ink">${rect(0, 0, W, 316, large, "white")}</clipPath>`);
+  }
+
+  // One drawing per work. The shelf and list reuse the exact same art at different sizes.
+  {
+    const { g, t } = modes.dark;
+    const works = [["counterform", "Counterform"], ["undertow", "Undertow"], ["orbit", "Night Orbit"]];
+    let defs = "";
+    let body = rect(0, 0, W, 284, large, g.ground);
+    works.forEach(([name], i) => {
+      defs += `<g id="${name}" clip-path="url(#cover)">${place(art(name), 0, 0, 200, 300)}</g>`;
+      body += `<use href="#${name}" transform="translate(${32 + i * 152} 37) scale(.7)"/>`;
+    });
+    [0, 2, 1].forEach((index, i) => {
+      const [name, titleText] = works[index];
+      const y = 22 + i * 80;
+      if (i) body += rect(532, y, 316, 1, 0, g.line);
+      body += text(532, y + 48, titleText, { size: 24, fill: t.primary, weight: 550, family: G, ls: title.tracking });
+      body += `<use href="#${name}" transform="translate(812 ${y + 13}) scale(.18)"/>`;
+    });
+    out.covers = doc(284, body, `<style>${face}</style><clipPath id="cover">${rect(0, 0, 200, 300, medium, "white")}</clipPath>` + defs);
+  }
+
+  // Keep the artwork unchanged. Only the surrounding surfaces and controls switch appearance.
+  {
+    const pane = (mode, x) => {
+      const { g, t, lit } = modes[mode];
+      const accent = products.hocin.shades;
+      const tint = mode === "dark" ? accent.darkText : accent.lightText;
+      return rect(x, 0, 432, 406, large, g.ground) +
+        rect(x + 24, 24, 384, 358, large, g.surface) +
+        `<use href="#still" x="${x + 40}" y="40"/>` +
+        text(x + 40, 273, "Last light", { family: G, size: 26, weight: title.weight, ls: title.tracking, fill: t.primary }) +
+        text(x + 40, 302, "Episode 4", { family: G, size: 19, fill: t.secondary }) +
+        rect(x + 196, 252, 126, 52, 26, lit.fill) +
+        glyph("play", x + 216, 266, 24, lit.on) +
+        text(x + 248, 285, "Play", { family: G, size: 21, weight: 600, fill: lit.on }) +
+        rect(x + 338, 252, 52, 52, 26, g.raised, mode === "light" ? ' filter="url(#lift)"' : "") +
+        glyph("unsaved", x + 350, 264, 28, t.primary) +
+        rail(mode, x + 40, 327, 352, 30 / 52, tint) +
+        text(x + 40, 363, "30:00", { family: G, size: 18, weight: T.type.figure.weight, fill: t.primary }) +
+        text(x + 392, 363, "52:00", { family: G, size: 18, anchor: "end", fill: t.secondary });
+    };
+    const defs = `<style>${face}</style>
+      <clipPath id="frame">${rect(0, 0, 352, 194, small, "white")}</clipPath>
+      <g id="still" clip-path="url(#frame)">${place(art("crossing"), 0, 0, 352, 194)}</g>
+      <filter id="lift" x="-50%" y="-50%" width="200%" height="200%">
+        <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="${M.navy}" flood-opacity=".06"/>
+        <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="${M.navy}" flood-opacity=".08"/>
+      </filter>`;
+    out.playback = doc(406, pane("dark", 0) + pane("light", 448), defs);
+  }
+
+  {
+    const { g, t } = modes.light;
+    let body = rect(0, 0, W, 162, large, g.ground);
+    [["play", "pause"], ["read", "download"], ["unsaved", "saved"]].forEach((pair, i) => {
+      const cx = 156 + 284 * i;
+      if (i) body += rect(cx - 142, 38, 1, 86, 0, g.line);
+      body += glyph(pair[0], cx - 84, 49, 64, t.primary) + glyph(pair[1], cx + 20, 49, 64, t.primary);
+    });
+    out.glyphs = doc(162, body);
+  }
+
+  // Hold the fraction, ink and scale constant so the shape explains the difference.
+  {
+    const { g, t } = modes.dark;
+    const x = 380, width = 458;
+    const label = (y, value) =>
+      text(40, y + 8, value, { size: 24, weight: 500, family: G, ls: T.type.figure.tracking, fill: t.primary });
+    out.measures = doc(302,
+      rect(0, 0, W, 302, large, g.ground) +
+      label(55, "Page 192 of 300") + rail("dark", x, 55, width, 192 / 300) +
+      label(119, "16 of 25 books") + goal("dark", x, 119, width, 16, 25) +
+      label(183, "320 of 500 GB · 180 free") + capacity("dark", x, 183, width, 320 / 500) +
+      label(247, "320 of 500 MB copied") + transfer("dark", x, 247, width, 320 / 500),
+      `<style>${face}</style>`);
+  }
+
   // --- Type: names in Geist Medium, beside their marks.
   {
-    const face = `@font-face{font-family:"Geist Figure";src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:100 900}`;
-    const G = `'Geist Figure', Geist, ${SANS}`;
     const wm = T.type.wordmark;
     const pane = (mode, x) => {
       const { g, t, ink, label } = modes[mode];

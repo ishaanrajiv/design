@@ -5,16 +5,20 @@
 //   dist/tokens.css             CSS custom properties (dark by default, light by media query or data-theme)
 //   dist/Design.swift           SwiftUI colours for iOS and macOS
 //   marks/out/<product>/        icon-dark.svg, icon-light.svg, mark-dark.svg, mark-light.svg, mark-*-unlit.svg
+//   dist/reference.html         interactive examples of the shared parts
 //   dist/preview.html           every mark and colour on one page
 //   docs/img/*.svg              the figures in the README and the guide
 //
 // Run: node scripts/build.mjs
+// Read-only local shades: node scripts/build.mjs --accent '#89CABC'
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MARKS, mix } from "../marks/marks.mjs";
 import { figures } from "./figures.mjs";
+import { reference } from "./reference.mjs";
+import { checkOutputs } from "./check/outputs.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const T = JSON.parse(readFileSync(join(root, "tokens/tokens.json"), "utf8"));
@@ -58,23 +62,6 @@ export function shade(h, bg, target) {
   return h;
 }
 
-// --- Resolve each product's accent into the shades the rules call for.
-const products = {};
-for (const [key, p] of Object.entries(T.products)) {
-  const out = { ...p };
-  if (p.accent) {
-    const tileBg = mix(p.accent, M.lightTileBase, M.lightTileTint);
-    out.shades = {
-      dark: p.accent,
-      lightGraphic: shade(p.accent, LIGHT_GROUND, M.contrast.graphic),
-      lightText: shade(p.accent, LIGHT_GROUND, M.contrast.text),
-      lightTile: tileBg,
-      lightTileLit: shade(p.accent, tileBg, M.contrast.graphic),
-    };
-    out.contrastOnDark = Number(contrast(p.accent, T.grounds.dark.ground).toFixed(1));
-  }
-  products[key] = out;
-}
 // --- Parts built from roles (docs/parts.md).
 const P = T.parts;
 const over = (c, bg) => {
@@ -95,10 +82,12 @@ const toward = (h, bgs, target) => {
   return h;
 };
 const alpha = (h, a) => `rgba(${rgb(h).map((x) => Math.round(x * 255)).join(", ")}, ${a})`;
+const groundNames = ["ground", "surface", "raised"];
+const backgrounds = (mode) => groundNames.map((key) => T.grounds[mode][key]);
 const parts = {};
 for (const mode of ["dark", "light"]) {
   const G = T.grounds[mode];
-  const bgs = [G.ground, G.surface, G.raised];
+  const bgs = backgrounds(mode);
   const sec = T.text[mode].secondary;
   parts[mode] = {
     lineStrong: toward(G.line, bgs, P.controlEdge),
@@ -107,6 +96,64 @@ for (const mode of ["dark", "light"]) {
     unlit: alpha(T.text[mode].primary, P.unlit),
     lift: P.lift[mode],
   };
+}
+
+// --- Resolve each product's accent into the shades the rules call for.
+const args = process.argv.slice(2);
+if (args.length && (args.length !== 2 || args[0] !== "--accent" || !/^#[a-f0-9]{6}$/i.test(args[1]))) {
+  console.error("Usage: node scripts/build.mjs [--accent '#89CABC']");
+  process.exit(1);
+}
+const localAccent = args[1];
+const sources = localAccent ? { local: { name: "Local", accent: localAccent } } : T.products;
+const products = {};
+for (const [key, p] of Object.entries(sources)) {
+  const out = { ...p };
+  if (p.accent) {
+    const tileBg = mix(p.accent, M.lightTileBase, M.lightTileTint);
+    out.shades = {
+      dark: p.accent,
+      darkText: toward(p.accent, backgrounds("dark"), M.contrast.text),
+      lightGraphic: shade(p.accent, LIGHT_GROUND, M.contrast.graphic),
+      lightText: shade(p.accent, LIGHT_GROUND, M.contrast.text),
+      lightTile: tileBg,
+      lightTileLit: shade(p.accent, tileBg, M.contrast.graphic),
+    };
+    out.contrastOnDark = Number(contrast(p.accent, T.grounds.dark.ground).toFixed(1));
+  }
+  products[key] = out;
+}
+
+// Check the final colours, including alpha over each actual background, before writing files.
+function checkContrast(role, colour, bg, minimum) {
+  const ratio = contrast(over(colour, bg), bg);
+  if (!(ratio >= minimum)) {
+    throw new Error(`${role}: ${colour} on ${bg} gives ${ratio.toFixed(3)}:1, needs ${minimum}:1`);
+  }
+}
+for (const mode of ["dark", "light"]) {
+  const dark = mode === "dark";
+  checkContrast(`${mode} on-lit`, T.lit[mode].on, T.lit[mode].fill, M.contrast.text);
+  for (const ground of groundNames) {
+    const bg = T.grounds[mode][ground];
+    const check = (name, colour, minimum) => checkContrast(`${mode} ${ground} ${name}`, colour, bg, minimum);
+    check("control edge", parts[mode].lineStrong, P.controlEdge);
+    check("primary text", T.text[mode].primary, M.contrast.text);
+    check("web secondary text", parts[mode].webTextSecondary, P.webTextSecondary);
+    check("error text", T.states.errorText[mode], M.contrast.text);
+    check("critical graphic", T.states.critical[mode], M.contrast.graphic);
+    for (const { name, shades } of Object.values(products)) {
+      if (!shades) continue;
+      check(`${name} graphic`, dark ? shades.dark : shades.lightGraphic, M.contrast.graphic);
+      check(`${name} tint`, dark ? shades.darkText : shades.lightText, M.contrast.text);
+    }
+  }
+}
+
+// A consuming app can derive and check its own colours without publishing an identity.
+if (localAccent) {
+  console.log(JSON.stringify(products.local.shades, null, 2));
+  process.exit(0);
 }
 
 // --- Version: every output carries it, and docs/changes.md must say what changed in it.
@@ -133,14 +180,14 @@ const scheme = (mode) => {
   for (const [k, p] of Object.entries(products)) {
     if (!p.shades) continue;
     lines.push(v(`${k}`, mode === "dark" ? p.shades.dark : p.shades.lightGraphic));
-    lines.push(v(`${k}-tint`, mode === "dark" ? p.shades.dark : p.shades.lightText));
+    lines.push(v(`${k}-tint`, mode === "dark" ? p.shades.darkText : p.shades.lightText));
   }
   return lines.join("\n");
 };
 const css = `/* Design language, version ${VERSION}. What changed in each version: docs/changes.md. */
 /* Generated by scripts/build.mjs from tokens/tokens.json. Do not edit; copy into an app. */
 /* Dark by default. Light follows the system, or set data-theme="light" | "dark" on <html>. */
-/* An app picks its accent once:  :root { --ds-accent: var(--ds-lyrate); --ds-tint: var(--ds-lyrate-tint); } */
+/* Bind --ds-accent and --ds-tint at :root in the app theme (docs/colour.md). */
 /* --ds-text-secondary is the web's: Apple's value, darkened in light mode to 4.5:1 on every ground. */
 /* --ds-font is Geist, for everything on the web; titles and figures change only weight and tracking. */
 /* Radius, space and the web text sizes (--ds-size-*, from Apple's text styles) are trial values (docs/parts.md, "Trial, published"). */
@@ -194,8 +241,8 @@ const swiftAccents = Object.entries(products)
   .map(
     ([k, p]) => `        /// ${p.name}: marks and graphics (3:1 on light ground).
         public static let ${swiftName(k)} = ${pair(p.shades.lightGraphic, p.shades.dark)}
-        /// ${p.name}: the tint, for tab selection, toggles, progress and links (4.5:1 on light ground).
-        public static let ${k}Tint = ${pair(p.shades.lightText, p.shades.dark)}`,
+        /// ${p.name}: the tint, for tab selection, toggles, progress and links (4.5:1 on every ground).
+        public static let ${k}Tint = ${pair(p.shades.lightText, p.shades.darkText)}`,
   )
   .join("\n");
 const swift = `// Design language, version ${VERSION}. What changed in each version: docs/changes.md.
@@ -269,7 +316,7 @@ ${Object.entries(T.states).filter(([k]) => !k.startsWith("$")).map(([k, val]) =>
         public static let navy = Color(hex: ${sx(M.navy)})
     }
 
-    /// Each product's accent. An app sets its tint once: .tint(Design.Accent.lyrateTint)
+    /// Accents maintained here. Other apps use their own colour assets.
     public enum Accent {
 ${swiftAccents}
     }
@@ -380,7 +427,7 @@ h1,h2{font-family:Geist;font-weight:500;letter-spacing:-.025em;margin:0}
     <div class="wm">${rendered[k]["mark-light"]}${p.name}</div></div>`).join("")}
 </div>
 <h2>Accents</h2>
-<div class="sws">${Object.values(products).filter((p) => p.shades).map((p) => sw(p.shades.dark, `${p.name} dark`) + sw(p.shades.lightGraphic, "light graphic") + sw(p.shades.lightText, "light tint")).join("")}</div>
+<div class="sws">${Object.values(products).filter((p) => p.shades).map((p) => sw(p.shades.dark, `${p.name} dark graphic`) + sw(p.shades.darkText, "dark tint") + sw(p.shades.lightGraphic, "light graphic") + sw(p.shades.lightText, "light tint")).join("")}</div>
 <h2>Grounds, lit, states</h2>
 <div class="sws">${Object.entries(T.grounds.dark).map(([k, h]) => sw(h, `dark ${k}`)).join("")}${Object.entries(T.grounds.light).map(([k, h]) => sw(h, `light ${k}`)).join("")}
 ${sw(T.lit.dark.fill, "lit, dark")}${sw(T.lit.light.fill, "lit, light")}${Object.entries(T.states).filter(([k]) => !k.startsWith("$")).map(([k, val]) => sw(val.dark, `${k} dark`) + sw(val.light, `${k} light`)).join("")}</div>
@@ -391,28 +438,35 @@ writeFileSync(join(root, "dist/preview.html"), preview);
 // --- docs/products.md, so the table can't drift from the tokens.
 const rows = Object.values(products).map((p) =>
   p.shades
-    ? `| ${p.name} | ${p.tier} | \`${p.shades.dark}\` | \`${p.shades.lightGraphic}\` | \`${p.shades.lightText}\` | \`${p.shades.lightTile}\` | ${p.contrastOnDark}:1 | ${p.mark} |`
-    : `| ${p.name} | ${p.tier} | none | | | | | ${p.mark} |`,
+    ? `| ${p.name} | ${p.tier} | \`${p.shades.dark}\` | \`${p.shades.darkText}\` | \`${p.shades.lightGraphic}\` | \`${p.shades.lightText}\` | \`${p.shades.lightTile}\` | ${p.contrastOnDark}:1 | ${p.mark} |`
+    : `| ${p.name} | ${p.tier} | none | | | | | | ${p.mark} |`,
 );
 writeFileSync(
   join(root, "docs/products.md"),
-  `# Products\n\nGenerated by \`scripts/build.mjs\` from \`tokens/tokens.json\`. Edit the tokens, not this file.\n\n` +
+  `# Products\n\nWe maintain these identities here. Any app can use the [design language](../DESIGN.md) without an entry. See [local accents](colour.md#local-accents).\n\nGenerated by \`scripts/build.mjs\` from \`tokens/tokens.json\`. Edit the tokens, not this file.\n\n` +
     "Market apps ship publicly and must be told apart from each other. Lab tools are for my own use and may overlap with anything. The site shows the market apps together, so it keeps clear of them as a market app would.\n\n" +
-    "| Product | Tier | Accent (dark) | Light graphic (3:1) | Light tint (4.5:1) | Light icon tile | Accent on Ground | Mark |\n|---|---|---|---|---|---|---|---|\n" +
+    "| Product | Tier | Accent (dark) | Dark tint (4.5:1) | Light graphic (3:1) | Light tint (4.5:1) | Light icon tile | Accent on Ground | Mark |\n|---|---|---|---|---|---|---|---|---|\n" +
     `${rows.join("\n")}\n\nEach mark's files are in \`marks/out/<product>/\`: \`icon-dark.svg\`, \`icon-light.svg\`, \`mark-dark.svg\`, \`mark-light.svg\`, and the unlit marks \`mark-dark-unlit.svg\` and \`mark-light-unlit.svg\`.\n`,
 );
+
+// Render unlit marks after the regular marks to keep the existing SVG ids stable.
+for (const key of Object.keys(MARKS)) {
+  for (const mode of ["dark", "light"]) {
+    const file = `mark-${mode}-unlit`;
+    rendered[key][file] = MARKS[key](ctx(key, mode, false, true));
+    writeFileSync(join(root, "marks/out", key, file + ".svg"), rendered[key][file] + "\n");
+  }
+}
+
+checkOutputs({ rendered, ladder: M.ladder, products, css, swift });
 
 // --- Figures for the README and the guide.
 mkdirSync(join(root, "docs/img"), { recursive: true });
 const font = readFileSync(join(root, "fonts/Geist-Variable.woff2")).toString("base64");
-for (const [name, svg] of Object.entries(figures({ T, products, rendered, contrast, font }))) writeFileSync(join(root, "docs/img", `${name}.svg`), `${svg}\n`);
+const art = (name) => readFileSync(join(root, "docs/reference/art", name + ".svg"), "utf8").trim();
+for (const [name, svg] of Object.entries(figures({ T, parts, products, rendered, contrast, font, art }))) writeFileSync(join(root, "docs/img", `${name}.svg`), `${svg}\n`);
 
-// Unlit marks last, so the ids inside the other marks and the figures don't shift.
-for (const key of Object.keys(MARKS)) {
-  for (const mode of ["dark", "light"]) {
-    writeFileSync(join(root, "marks/out", key, `mark-${mode}-unlit.svg`), `${MARKS[key](ctx(key, mode, false, true))}\n`);
-  }
-}
+writeFileSync(join(root, "dist/reference.html"), reference({ root, css, font, version: VERSION }));
 
 console.log(`Built tokens (${Object.keys(products).length} products) and ${Object.keys(MARKS).length * 6} mark files.`);
-for (const [k, p] of Object.entries(products)) if (p.shades) console.log(`  ${k.padEnd(10)} dark ${p.shades.dark}  light ${p.shades.lightGraphic}  tint ${p.shades.lightText}  tile ${p.shades.lightTile}`);
+for (const [k, p] of Object.entries(products)) if (p.shades) console.log(`  ${k.padEnd(10)} dark ${p.shades.dark}  light ${p.shades.lightGraphic}  tints ${p.shades.darkText}/${p.shades.lightText}  tile ${p.shades.lightTile}`);

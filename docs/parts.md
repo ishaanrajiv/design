@@ -1,6 +1,6 @@
 # Parts
 
-The parts are the pieces every screen is built from, each made of tokens. They're published by name, so an app, or an agent building one, writes `--ds-track` or `Design.Part.track` and never a value. A part has no layout and no shape of its own: a progress bar, a ring and a row's bottom edge are all a fill on a track, and the app decides which one to draw. Why we work this way is in [decisions.md](decisions.md) (2026-12-10); how to use the parts is in [DESIGN.md](../DESIGN.md).
+The parts are the pieces every screen is built from, each made of tokens. They're published by name, so an app, or an agent building one, writes `--ds-track` or `Design.Part.track` and never a value. A part has no layout and no shape of its own: each app composes the parts according to [what the indicator measures](../DESIGN.md#indicators). Why we work this way is in [decisions.md](decisions.md) (2026-12-10); how to use the parts is in [DESIGN.md](../DESIGN.md).
 
 **Published** parts are in `dist/tokens.css` and `dist/Design.swift` today. **To add** parts are decided; the build will generate them from `tokens/tokens.json`. **To try** parts have values that the pilot settles before they become tokens. **Trial, published** parts are in the tokens so nobody invents their own, but their values may still change. **Open** means not decided.
 
@@ -19,12 +19,14 @@ Each level is lighter than the one under it, in both appearances.
 
 ## Colour roles
 
+For [local accents](colour.md#local-accents), use the app’s own adaptive colours. The named Swift constants are available for identities published here.
+
 | Part | Made of | CSS | Swift | Status |
 | --- | --- | --- | --- | --- |
 | Text | The platform's label colours | `--ds-text-primary` … `-quaternary` | `Design.Text.*` (the system's) | Published |
 | Lit | Cream in dark mode, Navy in light: the chosen thing among its peers, and the primary button | `--ds-lit`, `--ds-on-lit` | `Design.Lit.fill`, `Design.Lit.on` | Published |
-| Tint | The product's accent at 4.5:1 on every ground: links in running text, system selection (tabs, toggles), progress. Not a button colour: the next action is lit and the rest are neutral | `--ds-tint` | `Design.Accent.<product>Tint` | Published |
-| Graphic | The product's accent at 3:1 on every ground: marks, a chart's highlighted point, indicators without text | `--ds-accent` | `Design.Accent.<product>` | Published |
+| Tint | The product's accent at 4.5:1 on every ground: links in running text, system selection (tabs, toggles), progress. Not a button colour: the next action is lit and the rest are neutral | `--ds-tint` | `Color("AppTint")` or `Design.Accent.<product>Tint` | Published |
+| Graphic | The product's accent at 3:1 on every ground: marks, a chart's highlighted point, indicators without text | `--ds-accent` | `Color("AppGraphic")` or `Design.Accent.<product>` | Published |
 | States | Critical, fine and error text, shared by every product | `--ds-critical`, `--ds-fine`, `--ds-error-text` | `Design.State.*` | Published |
 | Ask | Lab tools only: something waits on your answer | `--ds-lab-ask` | `Design.labAsk` | Published |
 | Secondary text on the web | Apple's secondary label, darkened by the build in light mode to 4.5:1 on every ground (`#6D6B6F`). Dark mode keeps Apple's value, which passes. On Apple platforms the system's own `.secondary` stays | `--ds-text-secondary` | `Design.Text.secondary` (the system's) | Published |
@@ -34,7 +36,7 @@ Each level is lighter than the one under it, in both appearances.
 | Part | Made of | CSS | Swift | Status |
 | --- | --- | --- | --- | --- |
 | Track | Primary text at 0.12: the empty part of anything that fills | `--ds-track` | `Design.Part.track` | Published |
-| Fill | Tint: the filled part of a track. It always comes with its number or a scale. When the amount is itself the problem (a full disk), it's critical, with the word | `--ds-fill` | `Design.Part.fill` | Published |
+| Fill | Tint on a track for ordinary progress, with a number or scale. For reading and playback, see [Position and selection](../DESIGN.md#position-and-selection). When the amount is itself the problem (a full disk), it's critical, with the word | `--ds-fill` | `Design.Part.fill` | Published |
 | Unlit | Primary text at 0.2, the ladder's last step: the pieces that aren't the point (a chart's other bars, an unlit mark) | `--ds-unlit` | `Design.Part.unlit` | Published |
 | Hover and press | Primary text laid over the thing at 5% and 9% | `--ds-hover`, `--ds-press` | `Design.Part.hover`, `.press` | To try |
 | Disabled | The thing at 40% opacity | `--ds-disabled` | `Design.Part.disabled` | To try |
@@ -57,9 +59,11 @@ Each level is lighter than the one under it, in both appearances.
 | --- | --- | --- | --- | --- |
 | Corners | 8, 12 and 16; a corner inside another is the outer radius minus the padding between them. Full for a capsule | `--ds-radius-1` … `-3`, `--ds-radius-full` | `Design.Radius.r1` … `r3`, `Capsule()` | Trial, published |
 | Spacing | A 4 pt scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64. System containers keep their own spacing | `--ds-space-4` … `-64` | none yet | Trial, published |
-| Motion | None for what happens often or from the keyboard; a spring with no bounce, about 0.35 s, for what happens now and then; a fade when Reduce Motion is on | `--ds-ease`, `--ds-duration` | `Design.Motion.*` | To try |
+| [Motion](../DESIGN.md#motion) | Short spring for the first book, storage details and Bookmark (240 ms). Follow the artwork into the player (350 ms). Both settle without bounce. Fade with Reduce Motion (150 ms). Keyboard actions stay immediate. | `--ds-ease`, `--ds-duration` | `Design.Motion.*` | To try |
 
 ## Marks
+
+These paths apply to the identities published here. For any other app, use its own local assets.
 
 | Part | Made of | Where | Status |
 | --- | --- | --- | --- |

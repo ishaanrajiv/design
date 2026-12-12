@@ -16,9 +16,15 @@ When unsure whether something belongs, leave it out and ask.
 
 Write in the first person: "I" for my own choices, "we" for decisions reached by working them through. Never "the owner" or "the user".
 
+## Using the language in an app
+
+- Work in the consuming app by default. We don’t need to add its name, accent, mark or files here for it to use this design language. An absent product entry is expected. Follow [DESIGN.md](DESIGN.md) and keep the app’s identity local.
+- We can add selected examples when they teach a shared rule. Only add a product to the token and mark sources when deliberately publishing its identity here.
+
 ## Working here
 
 - `tokens/tokens.json` and `marks/marks.mjs` are the sources. Run `node scripts/build.mjs` after changing either, and commit the outputs (`dist/`, `marks/out/`, `docs/products.md`, `docs/img/`) with the change.
+- Edit the permanent reference in `docs/reference/` and rebuild `dist/reference.html` with `node scripts/build.mjs`.
 - Don't edit generated files by hand. `docs/products.md` and the figures in `docs/img/` come from `scripts/build.mjs` and `scripts/figures.mjs`.
 - Record each decision, with what was turned down, in `docs/decisions.md`, newest first.
 - When a change reaches the apps, move `version.date` in `tokens/tokens.json` to the day it's published and add what an app has to do to `docs/changes.md` under that date. Several changes on one day share a version.

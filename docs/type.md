@@ -22,4 +22,6 @@ Whatever the face, text colours follow the platform ([colour.md](colour.md)).
 
 ## Faces considered
 
+On 2026-12-12 we [kept Geist for web interfaces](decisions.md#2026-12-12-keep-geist-on-the-web) after trying DM Sans, Source Sans 3, Sora, Nunito and a pairing of Newsreader headings with Geist.
+
 Compared on 2026-11-14: Outfit, Sora, Plus Jakarta Sans (geometric); Geist, Inter Tight, Instrument Sans (grotesk); Figtree, Manrope, Onest (humanist). The finalists were Sora, Geist and Figtree; Geist was chosen.
