@@ -2,6 +2,10 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2026-12-12: write without the first person
+
+The docs are written impersonally, in the passive where it reads naturally. The first person ("I" for one person's choices, "we" for decisions worked through) was turned down because it made the README read as a personal note rather than a reference. The README was rewritten first.
+
 ## 2026-12-12: check the published marks and accents
 
 We kept Undercut’s dark rubber and its hub at the original strengths. Rounding them to the nearest step would change an existing icon. We check the [three exceptions](marks.md#the-grammar) only for Undercut and use the five shared strengths everywhere else. We also check both appearances of each named accent and tint in the generated CSS and Swift. Comparing just the names would miss a tint that still used the graphic colour.

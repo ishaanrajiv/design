@@ -14,12 +14,12 @@ When unsure whether something belongs, leave it out and ask.
 
 ## Voice
 
-Write in the first person: "I" for my own choices, "we" for decisions reached by working them through. Never "the owner" or "the user".
+Don't write in the first person: no "I", "we", "my" or "our". Describe the design and its reasons impersonally, in the passive where it reads naturally: "the marks are drawn with five strengths of ink", not "I draw" or "we draw". Never "the owner" or "the user".
 
 ## Using the language in an app
 
-- Work in the consuming app by default. We don’t need to add its name, accent, mark or files here for it to use this design language. An absent product entry is expected. Follow [DESIGN.md](DESIGN.md) and keep the app’s identity local.
-- We can add selected examples when they teach a shared rule. Only add a product to the token and mark sources when deliberately publishing its identity here.
+- Work in the consuming app by default. An app can use this design language without its name, accent, mark or files being added here. An absent product entry is expected. Follow [DESIGN.md](DESIGN.md) and keep the app’s identity local.
+- Selected examples can be added when they teach a shared rule. Only add a product to the token and mark sources when deliberately publishing its identity here.
 
 ## Working here
 
