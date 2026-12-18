@@ -6,6 +6,11 @@ Every generated file names its version: the first line of `dist/tokens.css` and 
 
 To update an app: copy the new `dist/tokens.css` or `dist/Design.swift` over the old one, keep the app's own choices (its accent, its tint) where they were, then work through the list below for every version newer than the app's. The reasons are in [decisions.md](decisions.md) under the same dates.
 
+## 2026-12-18
+
+- **`Color.design(light:dark:)` no longer crashes an Apple TV app during video playback.** SwiftUI resolves colours on its own render thread there, and in an app target with main-actor default isolation the light/dark provider was main-actor, so Swift's executor check trapped (`EXC_BREAKPOINT` in `dispatch_assert_queue`). The provider is `@Sendable` now, with both colours built up front. Copy the new `Design.swift` over the old one; an app that patched its own copy can drop the patch.
+- Nothing changes on the web: `tokens.css` differs only in its version.
+
 ## 2026-12-12
 
 - **Paperside’s dark tint** is lighter so links stay legible on Surface and Raised. Copy the new stylesheet or Swift file and use `--ds-paperside-tint` or `Design.Accent.papersideTint` for links, selection and progress. In the resolved JSON, read `shades.darkText` for tint and keep `shades.dark` for graphics. The mark and light colours stay the same.

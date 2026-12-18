@@ -2,6 +2,10 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2026-12-18: fix the colour provider in the generator, not in the apps
+
+Hocin fixed this crash in its own copy of `Design.swift` (2026-11-14), and the next copy of the file wiped the fix, because apps copy the file whole and never edit it. The fix now lives in the generator, so every copy carries it.
+
 ## 2026-12-12: write without the first person
 
 The docs are written impersonally, in the passive where it reads naturally. The first person ("I" for one person's choices, "we" for decisions worked through) was turned down because it made the README read as a personal note rather than a reference. The README was rewritten first.

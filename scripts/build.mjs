@@ -349,11 +349,18 @@ extension Color {
         self.init(.sRGB, red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
     }
 
+    /// The provider is \`@Sendable\`, not main-actor: SwiftUI also resolves colours on its own render
+    /// thread (during video playback on tvOS), where a main-actor closure traps. In an app target
+    /// with main-actor default isolation the closure would otherwise inherit it.
     static func design(light: UInt32, dark: UInt32) -> Color {
         #if canImport(UIKit)
-        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dark)) : UIColor(Color(hex: light)) })
+        let lightColor = UIColor(Color(hex: light)), darkColor = UIColor(Color(hex: dark))
+        return Color(uiColor: UIColor { @Sendable traits in traits.userInterfaceStyle == .dark ? darkColor : lightColor })
         #elseif canImport(AppKit)
-        Color(nsColor: NSColor(name: nil) { $0.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(Color(hex: dark)) : NSColor(Color(hex: light)) })
+        let lightColor = NSColor(Color(hex: light)), darkColor = NSColor(Color(hex: dark))
+        return Color(nsColor: NSColor(name: nil) { @Sendable appearance in
+            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? darkColor : lightColor
+        })
         #endif
     }
 
