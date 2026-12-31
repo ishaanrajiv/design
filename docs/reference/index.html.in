@@ -29,6 +29,8 @@
     <a href="#selection">Selection</a>
     <a href="#measures">Measures</a>
     <a href="#states">States</a>
+    <a href="#answers">Answers</a>
+    <a href="#fields">Fields</a>
   </nav>
 
   <section id="position" aria-labelledby="position-title">
@@ -142,14 +144,14 @@
     </div>
     <div class="notes">
       <h3>Anatomy</h3>
-      <p>Lit fills an explicit choice among peers. A check identifies the current chapter on its ordinary ground. The Bookmark toggle switches from outline to fill to show saved state.</p>
+      <p>An explicit choice among peers is raised on its track and takes a check. A check alone identifies the current chapter on its ordinary ground. The Bookmark toggle switches from outline to fill to show saved state.</p>
       <h3>In context</h3>
       <p>Save on input. Let the ribbon press in slightly without shrinking the hit area. Expose the three states through a checked radio, <code>aria-current</code> and <code>aria-pressed</code>. Native controls keep their own selection treatment.</p>
       <h3>Parts</h3>
-      <p><code>--ds-lit</code> <code>--ds-on-lit</code> <code>--ds-raised</code> <code>--ds-lift</code></p>
+      <p><code>--ds-field</code> <code>--ds-thumb</code> <code>--ds-lift</code></p>
     </div>
     <details><summary>Why we keep the chapter row quiet</summary>
-      <p>A second filled row would give the current chapter the same emphasis as a deliberate preference. A check says which chapter is current without taking over the list.</p>
+      <p>A second raised row would give the current chapter the same emphasis as a deliberate preference. A check says which chapter is current without taking over the list.</p>
     </details>
   </section>
 
@@ -245,6 +247,51 @@
       <h3>Parts</h3>
       <p><code>--ds-surface</code> <code>--ds-text-secondary</code> <code>--ds-error-text</code></p>
     </div>
+  </section>
+
+  <section id="answers" aria-labelledby="answers-title" hidden>
+    <h2 id="answers-title">What needs an answer?</h2>
+    <p>Three things from three apps. Answer one, undo it, or answer them all.</p>
+    <div class="wide">
+      <h3 id="asks-title">Needs you<span class="count" role="status"></span></h3>
+      <div style="height:var(--ds-space-12)"></div>
+      <ul id="asks" aria-labelledby="asks-title"></ul>
+    </div>
+    <div class="notes">
+      <h3>Anatomy</h3>
+      <p>The figure comes first, then what it measures, the name of the thing, one sentence and the answers. Each has its place in every row, so a glance down the left edge is enough. Only the sentence is worded freely.</p>
+      <h3>In context</h3>
+      <p>When nothing can be counted, the figure is how long the question has waited. An answered row stays where it is and offers Undo. The section stays too, and says 0.</p>
+      <h3>Parts</h3>
+      <p><code>--ds-size-figure-lead</code> <code>--ds-line</code> <code>--ds-lit</code> <code>--ds-critical</code></p>
+    </div>
+    <details><summary>Why there’s no headline</summary>
+      <p>“Your storage is almost full” and “Running low on space” are the same news in two shapes, and each has to be read to the end. “96% used · Storage” is recognised the second time without reading.</p>
+    </details>
+  </section>
+
+  <section id="fields" aria-labelledby="fields-title" hidden>
+    <h2 id="fields-title">What can be written in?</h2>
+    <p>Change the limit, clear the name or switch the alert. Save lights up once there’s something to save.</p>
+    <form class="wide" id="form">
+      <div class="fields">
+        <div><label for="limit" id="limit-label">Limit</label><label class="field"><input id="limit" inputmode="numeric" maxlength="3" autocomplete="off" aria-labelledby="limit-label limit-unit" aria-describedby="limit-note" value="90"><span class="unit" id="limit-unit"><b>%</b> used</span></label><small id="limit-note">An alert opens above this.</small></div>
+        <div><label for="rule">Name</label><label class="field"><input id="rule" autocomplete="off" aria-label="Name" aria-describedby="rule-note" placeholder="Rule name" value="Storage"></label><small id="rule-note" class="error" role="alert" hidden></small></div>
+        <div><span id="alert-label">Alert</span><div class="switch" role="group" aria-labelledby="alert-label"><button type="button" aria-pressed="false">Silent</button><button type="button" aria-pressed="true">Normal</button><button type="button" aria-pressed="false">Urgent</button></div></div>
+      </div>
+      <div class="save"><span role="status"></span><button type="button" id="discard">Discard</button><button id="save" class="lit">Save</button></div>
+    </form>
+    <div class="notes">
+      <h3>Anatomy</h3>
+      <p>One soft fill and no outline, the same tone as the track of the switch. Fields in a form share one width, and a unit follows its number. While it’s written in, the field opens to the page and takes a ring in the tint.</p>
+      <h3>In context</h3>
+      <p>A wrong value keeps what was typed and says what would be right. The foot of the form counts the changes, so Save explains itself when it’s off.</p>
+      <h3>Parts</h3>
+      <p><code>--ds-field</code> <code>--ds-thumb</code> <code>--ds-hover</code> <code>--ds-field-height</code></p>
+    </div>
+    <details><summary>Why a field has no outline as well</summary>
+      <p>A fill and an outline together say the same thing twice, and a grey box with a grey edge reads as switched off. One of the two is enough.</p>
+    </details>
   </section>
   <footer>Design {{version}} · Web examples with sample content. Each app owns its layout.</footer>
 </main>

@@ -20,6 +20,23 @@ Geist titles over system body text on iOS looked like two typefaces on one scree
 
 Whatever the face, text colours follow the platform ([colour.md](colour.md)).
 
+## Sizes on the web
+
+The same names serve every page. Which ones it uses depends on what the page is for and how wide it is.
+
+| Text | Working page, desktop | Phone | Something long to read |
+| --- | --- | --- | --- |
+| Page title | `title-1` 28 | 30 | 40, or 32 on a phone |
+| Section heading | `callout` 16 | 18 | `title-2` 22 |
+| Body, rows, fields | `working` 14 | `callout` 16 | `body` 17, line height 1.65 |
+| Secondary line, label | `footnote` 13 | 14 to 15 | `footnote` 13 to 14 |
+| A number in a row | `figure` 18 | `figure` 18 | |
+| The number a row opens with | `figure-lead` 26 | `figure-lead` 26 | `figure-lead` 26 |
+
+- Nothing that has to be read is under 12.
+- A field on a phone is never under 16, because iOS zooms the page into a smaller one.
+- A column of running text is at most 680 px wide.
+
 ## Faces considered
 
 On 2026-12-12 we [kept Geist for web interfaces](decisions.md#2026-12-12-keep-geist-on-the-web) after trying DM Sans, Source Sans 3, Sora, Nunito and a pairing of Newsreader headings with Geist.

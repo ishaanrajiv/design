@@ -13,6 +13,8 @@ We share decisions about what a control means, how it reads and how it responds.
 | [Selection](../../dist/reference.html#selection) | Change the launch preference, pick a chapter and save a bookmark. | A chosen option, current location and saved item each have their own cue. See [interface icons](../../DESIGN.md#interface-icons). |
 | [Measures](../../dist/reference.html#measures) | Fill the drive, finish a transfer, then compare a temperature with time spent reading. | Choose the [indicator](../../DESIGN.md#indicators) by the question it answers. Keep the unit, value and relevant scale visible. |
 | [States](../../dist/reference.html#states) | Add a first item and retry a failed sync. | Name what’s missing or wrong and put the remedy close by. An app without a mark can use the words and action alone. |
+| [Answers](../../dist/reference.html#answers) | Answer a question, then undo it. | The [figure, label, thing, sentence and answers](../../DESIGN.md#needs-you) keep their places in every row. Only the sentence is worded freely. |
+| [Fields](../../dist/reference.html#fields) | Type a limit over 100, clear the name, then discard. | One soft fill, one width and the unit beside its number. Save lights up when there’s something to save. |
 
 ## Applying it elsewhere
 

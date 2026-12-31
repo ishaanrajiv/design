@@ -87,28 +87,43 @@ export function figures({ T, parts, products, rendered, contrast, font, art }) {
     );
   }
 
-  // --- Grounds: the four layers of each appearance, nested as they are used.
+  // A switch between views: the field tone as its track, the chosen part raised on it.
+  const segmented = (mode, x, y, widths, labels, chosen, h = 34) => {
+    const { g, t } = modes[mode];
+    let body = rect(x, y, widths.reduce((a, b) => a + b, 4), h, 8, g.field);
+    let at = x + 2;
+    labels.forEach((label, i) => {
+      if (i === chosen) body += rect(at, y + 2, widths[i], h - 4, 6, g.thumb, mode === "light" ? ` stroke="${g.line}"` : "");
+      body += text(at + widths[i] / 2, y + h / 2 + 4.5, label, { size: 13, weight: i === chosen ? 600 : 500, fill: i === chosen ? t.primary : t.secondary, anchor: "middle" });
+      at += widths[i];
+    });
+    return body;
+  };
+
+  // --- Grounds: the page, and the four tones that sit on it.
   {
     const pane = (mode, x) => {
       const { g, t, label } = modes[mode];
       const pw = 428;
-      const tag = (x2, y, name, hex) =>
-        text(x2, y, name, { size: 13, weight: 600, fill: t.primary }) + text(x2, y + 17, hex, { size: 11, fill: t.secondary, family: MONO });
+      const [left, right] = [x + 24, x + pw - 24];
+      const code = (y, s) => text(right, y, s, { size: 11, fill: t.secondary, family: MONO, anchor: "end" });
+      const line = (y) => rect(left, y, pw - 48, 1, 0, g.line);
+      const name = (y, s, note) => text(left, y, s, { size: 13, weight: 600, fill: t.primary }) + text(left, y + 18, note, { size: 12, fill: t.secondary });
       return (
-        rect(x, 0, pw, 312, 20, g.ground, ` stroke="${g.line}"`) +
-        text(x + 24, 34, label.toUpperCase(), { size: 10, weight: 600, fill: t.secondary, ls: "0.08em" }) +
-        rect(x + 24, 52, pw - 48, 196, 14, g.surface) +
-        tag(x + 42, 80, "Surface", g.surface) +
-        `<line x1="${x + 42}" x2="${x + pw - 42}" y1="${112}" y2="${112}" stroke="${g.line}" stroke-width="1.5"/>` +
-        text(x + pw - 42, 106, `Line ${g.line}`, { size: 11, fill: t.secondary, family: MONO, anchor: "end" }) +
-        rect(x + 42, 130, pw - 84, 100, 12, g.raised) +
-        tag(x + 60, 160, "Raised", g.raised) +
-        text(x + 60, 210, "Cards, popovers and fields", { size: 12, fill: t.secondary }) +
-        tag(x + 24, 270, "Ground", g.ground) +
-        text(x + pw - 24, 270, "Ours on sheets and lists too", { size: 12, fill: t.secondary, anchor: "end" })
+        rect(x, 0, pw, 372, 16, g.ground, ` stroke="${g.line}"`) +
+        text(left, 34, label.toUpperCase(), { size: 10, weight: 600, fill: t.secondary, ls: "0.08em" }) +
+        name(66, "Ground", "The page") + code(66, g.ground) +
+        line(100) + name(126, "Line", "Between rows and sections") + code(126, g.line) +
+        line(160) + name(188, "Field", "What is written in") + rect(x + 190, 174, 130, 36, 8, g.field) +
+        text(x + 202, 197, "Night Orbit", { size: 13, weight: 550, fill: t.primary }) + code(188, g.field) +
+        line(224) + name(252, "Thumb", "The chosen view") + segmented(mode, x + 190, 239, [62, 64], ["Week", "Month"], 1, 36) + code(252, g.thumb) +
+        line(288) + rect(left, 304, 182, 48, 12, g.surface) + text(left + 14, 333, "Surface", { size: 13, weight: 600, fill: t.primary }) +
+        text(left + 168, 333, g.surface, { size: 11, fill: t.secondary, family: MONO, anchor: "end" }) +
+        rect(right - 182, 304, 182, 48, 12, g.raised, mode === "light" ? ` stroke="${g.line}"` : "") +
+        text(right - 168, 333, "Raised", { size: 13, weight: 600, fill: t.primary }) + text(right - 14, 333, g.raised, { size: 11, fill: t.secondary, family: MONO, anchor: "end" })
       );
     };
-    out.grounds = doc(312, pane("dark", 0) + pane("light", 452));
+    out.grounds = doc(372, pane("dark", 0) + pane("light", 452));
   }
 
   // --- Interface icon examples. The bookmark has the same contour in both states.
@@ -226,15 +241,11 @@ export function figures({ T, parts, products, rendered, contrast, font, art }) {
         text(cx, 52, "Reading", { size: 28, weight: 700, fill: t.primary }) +
         text(cx, 76, "Last opened today", { size: 14, fill: t.secondary }) +
         role(52, "primary text") +
-        // Lit: the selected pill.
-        rect(cx, 98, 128, 32, 16, lit.fill) +
-        `<path d="M${cx + 12} 114l3 3 6-7" fill="none" stroke="${lit.on}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` +
-        text(cx + 72, 119, "On this iPhone", { size: 13, weight: 600, fill: lit.on, anchor: "middle" }) +
-        rect(cx + 136, 98, 84, 32, 16, g.raised) +
-        text(cx + 178, 119, "Server", { size: 13, weight: 500, fill: t.secondary, anchor: "middle" }) +
-        role(119, "lit · raised") +
+        // The chosen view is raised on its track. It isn't lit: the next action is.
+        segmented(mode, cx, 98, [118, 82], ["On this iPhone", "Server"], 0) +
+        role(119, "thumb · field") +
         // A grouped list on Surface, with a Line between rows and a tinted toggle and page marker.
-        rect(cx, 148, 262, 152, T.parts.radius[2], g.surface) +
+        rect(cx, 148, 262, 152, T.parts.radius[1], g.surface) +
         text(cx + 16, 176, "The Odyssey", { size: 15, weight: 500, fill: t.primary }) +
         text(cx + 16, 196, "Homer", { size: 13, fill: t.secondary }) +
         text(cx + 246, 196, `Page ${page} of ${total}`, { size: 13, fill: t.secondary, anchor: "end" }) +
@@ -254,10 +265,10 @@ export function figures({ T, parts, products, rendered, contrast, font, art }) {
         `<path transform="translate(${cx} 353)" d="M8 0L16 14H0Z M8 5V8 M8 11v.4" fill="none" stroke="${state("critical", mode)}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>` +
         text(cx + 24, 366, "Sync failed. No connection.", { size: 13, fill: state("errorText", mode) }) +
         role(366, "critical + error text") +
-        // The primary button is lit too.
-        rect(cx, 392, 262, 48, 24, lit.fill) +
+        // The next action is the one lit thing.
+        rect(cx, 392, 262, 48, 8, lit.fill) +
         text(cx + 131, 422, "Continue reading", { size: 16, weight: 600, fill: lit.on, anchor: "middle" }) +
-        role(422, "lit: primary")
+        role(422, "lit: next action")
       );
     };
     out.roles = doc(470, pane("dark", 0) + pane("light", 452));
@@ -406,14 +417,14 @@ export function figures({ T, parts, products, rendered, contrast, font, art }) {
       const accent = products.hocin.shades;
       const tint = mode === "dark" ? accent.darkText : accent.lightText;
       return rect(x, 0, 432, 406, large, g.ground) +
-        rect(x + 24, 24, 384, 358, large, g.surface) +
+        rect(x + 24, 24, 384, 358, medium, g.surface) +
         `<use href="#still" x="${x + 40}" y="40"/>` +
         text(x + 40, 273, "Last light", { family: G, size: 26, weight: title.weight, ls: title.tracking, fill: t.primary }) +
         text(x + 40, 302, "Episode 4", { family: G, size: 19, fill: t.secondary }) +
-        rect(x + 196, 252, 126, 52, 26, lit.fill) +
+        rect(x + 196, 252, 126, 52, small, lit.fill) +
         glyph("play", x + 216, 266, 24, lit.on) +
         text(x + 248, 285, "Play", { family: G, size: 21, weight: 600, fill: lit.on }) +
-        rect(x + 338, 252, 52, 52, 26, g.raised, mode === "light" ? ' filter="url(#lift)"' : "") +
+        rect(x + 338, 252, 52, 52, small, g.raised, mode === "light" ? ' filter="url(#lift)"' : "") +
         glyph("unsaved", x + 350, 264, 28, t.primary) +
         rail(mode, x + 40, 327, 352, 30 / 52, tint) +
         text(x + 40, 363, "30:00", { family: G, size: 18, weight: T.type.figure.weight, fill: t.primary }) +
@@ -423,8 +434,8 @@ export function figures({ T, parts, products, rendered, contrast, font, art }) {
       <clipPath id="frame">${rect(0, 0, 352, 194, small, "white")}</clipPath>
       <g id="still" clip-path="url(#frame)">${place(art("crossing"), 0, 0, 352, 194)}</g>
       <filter id="lift" x="-50%" y="-50%" width="200%" height="200%">
-        <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="${M.navy}" flood-opacity=".06"/>
-        <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="${M.navy}" flood-opacity=".08"/>
+        <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#372608" flood-opacity=".16"/>
+        <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#372608" flood-opacity=".09"/>
       </filter>`;
     out.playback = doc(406, pane("dark", 0) + pane("light", 448), defs);
   }

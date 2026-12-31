@@ -38,15 +38,16 @@ Earlier wins:
 
 Every part is a name in `dist/tokens.css` and `dist/Design.swift`. [docs/parts.md](docs/parts.md) lists them all, with what each is made of and which are still to come.
 
-- **Grounds.** Page (`ground`), group (`surface`) and raised (`raised`), each lighter than the one under it. In light mode a raised thing also carries `lift`. Separators are `line`; a control whose border is its only edge uses `line-strong`.
+- **Grounds.** The page (`ground`) carries nearly everything. `surface` is a quiet group on it, a step up in dark mode and a slight tint in light. `raised` is a thing that stands on its own, such as a button or a dialog, and in light mode it also carries `lift`. Separators are `line`; a control whose border is its only edge, such as a tick box, uses `line-strong`.
+- **Field and thumb.** `field` is the soft fill of anything written in, and the track of a switch between views. `thumb` is the chosen part of that switch.
 - **Text.** The platform's label colours: primary, secondary, tertiary. On the web, `text-secondary` is darkened in light mode to reach 4.5:1, so use it freely for secondary lines. Never cream, and never the accent for body text.
-- **Lit.** Cream in dark mode and Navy in light: the chosen thing among its peers, and the primary button. Text on it is `on-lit`. Lit is a fill, never a text colour.
+- **Lit.** Cream in dark mode and Navy in light: the next action, and a ticked box. Text on it is `on-lit`. Lit is a fill, never a text colour.
 - **Tint.** The accent, dark enough to read as text: links in running text, the system's selection (tabs, toggles), ordinary progress fills and the current point on a reading or playback scale. It isn't a button colour.
 - **Graphic.** The accent at 3:1: marks, a chart's highlighted point, indicators without words.
 - **States.** Critical, fine and error text, shared by every app. Ask is the lab tools' "waiting on you".
 - **Track, fill and unlit.** `track` is the empty part of anything that fills and `fill` the tinted part of an ordinary progress bar. For position within a book or recording, use neutral ink for the range and tint the current point. When the amount is itself the problem, such as a disk that's full, the fill is `critical` instead. `unlit` is for the pieces that aren't the point, such as a chart's other bars.
-- **Type.** One family per platform. On Apple platforms everything is the system font: the platform's text styles, with `Design.Typography.title` and `.figure` for large titles and the figures that matter. On the web everything is Geist (`--ds-font`), sized by `size-*` (Apple's text styles: `size-body`, `size-footnote`…), with `title-*` and `figure-*` changing only weight and tracking. The one exception is a product's name, set in Geist 500 everywhere (`wordmark-*`).
-- **Shape and space.** Corners `radius-1` to `-3` (8, 12, 16), `radius-full` for a capsule (`Capsule()` in SwiftUI), and spacing `space-4` to `space-64`. These are trial values; use them rather than inventing your own.
+- **Type.** One family per platform. On Apple platforms everything is the system font: the platform's text styles, with `Design.Typography.title` and `.figure` for large titles and the figures that matter. On the web everything is Geist (`--ds-font`), sized by `size-*`, with a smaller body on a desktop page than on a phone ([which size where](docs/type.md#sizes-on-the-web)), and with `title-*` and `figure-*` changing only weight and tracking. The one exception is a product's name, set in Geist 500 everywhere (`wordmark-*`).
+- **Shape and space.** Corners `radius-1` to `-3`: 8 on a control, 12 on a group, a dialog or artwork, 16 on a sheet that rises from the foot of a phone. `radius-full` is for a toggle and the ends of a bar. Spacing is `space-4` to `space-64`. On the web, `control`, `field-height` and `row` are heights that grow when the main pointer is a finger. These are trial values; use them rather than inventing your own.
 - **Marks.** Lit, with one accent region; unlit (`mark-*-unlit.svg`), the same mark with its light out, for a screen waiting for its first item. A mark belongs to its own app: its icon, its header or sidebar, its empty states and about screen. It never decorates content made for someone else.
 
 ## The ideas
@@ -77,21 +78,32 @@ Titles, labels and secondary lines use the system's label colours, on the web to
 
 ### Cream is a light
 
-Lit fills the one thing you've chosen and the one thing to do next. If everything on a screen is lit, nothing is.
+Lit fills the one thing to do next. A ticked box takes it too, because it's small and its tick needs the contrast. The chosen view, the current page and the selected row stay quiet: they say where someone is, and that's already known. If everything on a screen is lit, nothing is.
 
-### Soft relief
+### Things sit on the page
 
-We prefer soft relief across the whole interface. Let the page run uninterrupted, group related rows on a quiet surface and give an independent control a little more lift. Keep the same soft edges on buttons and inset controls. A change in tone can suggest a recess without a bevel or a highlight along the rim.
+Content sits straight on the page. A heading, a hairline and space hold a section together, and rows are split by hairlines. A surface or a raised card is for the exception: a thing acted on as a whole, or one that floats.
 
-Use the [published parts](docs/parts.md#grounds-and-edges) while we refine the values. Page, Group and Raised get lighter in that order in both appearances. Today dark mode lifts by tone alone and light mode adds the diffuse `lift` shadow to Raised. Leave cards borderless.
+A raised thing keeps soft relief: a change in tone in dark mode, a hairline ring and a faint shadow in light, and never a bevel or a highlight along the rim.
 
-*Why:* darker cards on a light page look sunk in. It also keeps every tint readable: the page is the darkest thing a tint sits on, and the tints are built for the page. The lift came from a blind test, where both judges found the light cards flat.
+*Why:* on a wide screen, filled boxes with large corners read as a template, and the page turns into a wall of cards. Hairlines carry the same grouping and leave the deepest black and the lightest paper to the content.
 
 ### Geometry and spacing
 
-We prefer circular corners with a moderate radius. Give a group a broader curve than a button and keep the corners on artwork tight. When an image follows the edge of its container, subtract the inset from the outer radius, stopping at zero.
+Corners are circular and small: 8 on a control, 12 on a group. Keep the corners on artwork tight. When an image follows the edge of its container, subtract the inset from the outer radius, stopping at zero.
 
-Keep related details close together. Leave more room between groups than between a cover and its title. In a dense list, tighten the rows first and keep the page margins and touch targets intact. Use the published spacing and corner tokens until we promote the [study values](docs/decisions.md#2026-12-12-geometry-and-spacing).
+Leave room. Sections sit 40 apart, rows are at least 36 high, and nothing comes closer than 8 to a line. Related details stay close together, with more space between groups than inside them. In a dense list, tighten the rows first and keep the page margins and targets intact.
+
+### One language, two sizes
+
+A desktop page and a phone share the colours, corners, hairlines and words. What changes is size, and two different questions decide it:
+
+- **The pointer decides how large a control is.** With a mouse or trackpad a button is 32 high and a field 36. By touch they are 44 and 48. `control`, `field-height` and `row` follow the main pointer by themselves.
+- **The width decides the arrangement and the text.** From about 1240 px there is a sidebar and a second column. Body text is 14 on a working desktop page, 16 on a phone and 17 in something long to read. On a phone the answers to a question go under it, full width, and a dialog rises from the foot of the screen.
+
+A desktop page isn't a phone page stretched. If a control looks large next to the text beside it, it's the touch size in the wrong place.
+
+*Why:* touch sizes on a wide screen make a page of measurements look like a toy, and desktop sizes on a phone can't be hit.
 
 ### One colour for actions
 
@@ -113,13 +125,13 @@ When the app has a mark, let it lead on a welcome screen. Use the bare mark from
 
 Use one accent to answer “Where am I?” Keep the range in neutral ink and mark the current page, playback position or activity sample in the accent. Show the value as well. A book or recording that’s current in a list gets a check on its ordinary background.
 
-Use Lit to answer “Which option did I choose?” In a custom list of choices, fill the chosen row with Cream in dark mode or Navy in light mode. Use On-lit for the label and check. Native controls keep their own selection treatment.
+“Which option did I choose?” is answered quietly. In a switch between views, the chosen part is raised (`thumb`) on the track (`field`), with its label in primary text and semibold. In a list of choices, the chosen row gets the same tone and a check. The current page in a sidebar has a soft fill (`press`) and a semibold label, with no coloured bar beside it. Native controls keep their own selection treatment.
 
 ### Nest shallow
 
 A thing sits in one container at most. A chart draws straight onto its card, and an empty state sits on the page.
 
-Group with space and a heading before reaching for a box. A card is for one thing you act on as a whole. Settings are rows on one surface, split by separators; a page that's a column of identical rounded cards is a dashboard template.
+Group with space and a heading before reaching for a box. A card is for one thing you act on as a whole. Settings are rows on the page, split by separators; a page that's a column of identical rounded cards is a dashboard template.
 
 *Why:* every container adds an edge and a tone. Three in a thumb's width is noise.
 
@@ -160,15 +172,44 @@ Choose the shape from what the number means. Keep the value and its unit or scal
 
 ### Controls and content
 
-- **Switching between views of one thing** (Week, Month, Year) is the platform's segmented control on Apple platforms, with its own raised thumb. On the web it's one raised track holding the options, with the chosen one lit. It is never a row of separate pills.
-- **A filter row** narrows a collection (Reading, Finished, Saved): pills on raised, with the chosen one lit.
+- **Switching between views of one thing** (Week, Month, Year) is the platform's segmented control on Apple platforms, with its own raised thumb. On the web it's one track in the field tone, with the chosen option raised on it. It is never a row of separate pills.
+- **A filter row** narrows a collection (Reading, Finished, Saved). It looks like the switch when one filter applies at a time. When several can, each is a tick box or a button that stays pressed.
 - **Figures** sit in the content they describe, or in one group split by separators. A row of matching stat tiles, each with its own icon, is a template, not a design.
 - **Status in a list** is quiet when it's normal. "Running" or "Synced" is secondary text with no colour; only what needs you carries a state colour, a glyph and a word. What needs you comes first: above the rest of the list, and above any telemetry. A state is said once, where it's explained, not again in a badge beside it. A history is different: each row keeps its own result, so the failed run still carries its glyph and word.
 - **An empty state** uses the unlit mark if available, a line that names what's missing ("No books in Want to read"), and one lit button that fixes it.
-- **A field** is raised, with a control edge where the border is its only sign.
+- **A field** has one soft fill (`field`) and no outline. Fields in a form share one width, and the text inside is semibold so it reads as the value. A unit follows its number (“80% used”), and two halves of one answer share a field (“23:00 to 07:00”). While it's written in, a field opens to the page and takes a 2 px ring in the tint. A wrong value keeps what was typed, turns the fill to a tint of critical and says underneath what would be right. The same field serves search, a choice from a list and long text.
+- **A form** puts the label on the left and the field beside it, or above it on a phone, with a hairline between rows. A hint is one short line under the field.
+- **A dialog** asks one question and names the thing. It shows what will change in the same slots as [Needs you](#needs-you), and its buttons are verbs (“Delete rule”), with Cancel beside them. The keyboard starts on Cancel when the action destroys something.
 - **Actions.** The next step is a lit button. Other actions are raised buttons with primary text, in light mode with `lift`. A destructive action uses the system's destructive role, or a critical glyph and a verb in error text on the web. On Apple platforms, the system tints the buttons it draws in its bars; leave those as they are.
-- **Saving a form.** Save sits at the foot of the group it saves. It's disabled until something has changed, then lit, because saving is now the next step. It never looks like the actions beside it.
+- **Saving a form.** Save sits at the foot of what it saves, with Discard beside it and the number of changes on the left. When a whole page is one form, the foot stays in view. Save is disabled until something has changed, then lit, because saving is now the next step.
 - **An icon-only action** fits when it repeats on every row of a dense list, its glyph is one everyone knows (close, more, search, share, add), and it has a tooltip and an accessible label. Anything else keeps its word. A row that needs you shows its actions with labels, and so do the rows around it.
+
+### Needs you
+
+What waits on an answer comes first on a page, in rows on the page between hairlines. Every row has the same five slots in the same places:
+
+| Slot | What goes in it |
+| --- | --- |
+| **Figure** | At most three digits and a unit, large. When nothing can be counted, how long it has waited (“2 h”). |
+| **What it measures** | One to three words from a fixed list: used, to free, restarts, waiting. A warning glyph goes here when something is wrong. |
+| **The thing** | Its name, the same as everywhere else. Never a sentence. |
+| **Sentence** | What happens, or why. The one part that's worded freely. Two lines at most, three on a phone, and “More” opens the rest. |
+| **Answers** | A verb first, and the same verb for the same action everywhere. The likeliest comes first and is lit in the first row only. |
+
+The three most urgent are shown in full and the rest take one line each, in the same slots. An answered row stays where it is, says what was done and offers Undo. When nothing waits, the section stays and says 0, so its absence never has to be interpreted.
+
+## Words
+
+A page that's read every day is recognised more than it's read. So the part that carries the news has a fixed form and a fixed place, and wording that varies goes underneath it.
+
+- **The exact thing first.** Lead with the figure, the name or the state: “86% used”, not “Your disk is getting rather full”. It should be understood in one look.
+- **One form for one fact.** The same fact has the same words, unit and order everywhere: always “86% used”, never “14% free” on another page. A label stays the same when its value changes, and when there is no value it says “–”.
+- **One word for one thing.** A thing has one name, and an action has one verb: if it's “Acknowledge” in the list, it isn't “Got it” in the dialog. An app with many terms keeps a word list.
+- **Sentences are for events.** What happened, why, or what comes next. A sentence never repeats the figure above it, and a state that hasn't changed doesn't need one.
+- **Text written by a model follows the same slots.** It may fill the sentence. It never writes the figure, the label, the name or the buttons, because their value is in never varying.
+- **Plain and short.** The word someone would say aloud, in sentence case, with no exclamation marks. An error says what's wrong and what would be right.
+
+*Why:* a fresh headline each time has to be read to the end before it can be ignored. A fixed frame lets someone skip it at a glance, and read on only when they want the story.
 
 ## Habits to reject
 
@@ -179,11 +220,17 @@ These turned up in drafts. Each one looks finished but breaks an idea above.
 - Cream text, or the accent on body text.
 - A card inside a card, or a well inside a card.
 - A border around a card. Cards lift by tone, and in light mode by `lift`.
+- A filled box around what needs an answer. It sits on the page, first.
+- A coloured bar beside the selected row.
+- A field with a fill and an outline, or fields of different widths in one form.
+- Touch sizes on a desktop page.
+- A headline worded afresh each time for the same kind of news.
 - A progress bar or meter with no number.
 - A row of separate pills for switching views, where the platform has a segmented control.
 - Matching stat tiles in a row, each with an icon.
 - Every row of a list coloured by its status, when most rows are fine.
-- The accent with more than its jobs: it's the tint and the lit graphic, never a status as well.
+- The accent with more than its jobs: it's the tint and the graphic, never a status as well.
+- Lit on the chosen view as well as on the next action.
 - An icon-only control smaller than the target: 44 pt by touch, 28 pt by pointer.
 - The same action labelled in one place and a bare icon in another on the same screen.
 - Text buttons in the tint beside a lit button: two colours asking for the same click.
@@ -192,7 +239,7 @@ These turned up in drafts. Each one looks finished but breaks an idea above.
 - A full meter in the tint, reading as healthy.
 - Every section in its own identical card.
 - The same state said twice: a badge, and a panel explaining it.
-- Save lit before anything has changed, or floating away from what it saves.
+- Save lit before anything has changed, or away from what it saves.
 - A mark used as decoration on something that isn't its app's.
 - Every bar of a chart in the accent.
 - A destructive action marked only by being red.
@@ -204,8 +251,8 @@ These turned up in drafts. Each one looks finished but breaks an idea above.
 
 `node scripts/build.mjs` builds the tokens, marks, figures and [interactive reference](docs/reference/README.md). The build checks contrast before writing files.
 
-- For the products built here, each tint reaches 4.5:1, and its graphic colour and the control edge reach 3:1, on Ground, Surface and Raised in both appearances.
-- Web primary and secondary text and error text reach 4.5:1 on those grounds. Critical graphics reach 3:1. Text on Lit reaches 4.5:1 on its own fill.
+- For the products built here, each tint reaches 4.5:1, and its graphic colour and the control edge reach 3:1, on Ground, Surface, Raised and Field in both appearances.
+- Web primary and secondary text and error text reach 4.5:1 on those grounds. Critical graphics reach 3:1. Text on Lit and on Thumb reaches 4.5:1 on its own fill.
 - Mark ink uses the five strengths in the [mark guide](docs/marks.md#the-grammar), with the documented exception for Undercut.
 - Each published graphic colour and tint has matching dark and light values under its CSS and Swift names.
 
