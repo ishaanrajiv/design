@@ -2,6 +2,10 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2027-01-01: the interface icons are a set of their own
+
+The interface icons live in [Inkset](https://github.com/ishaanrajiv/inkset-icons), under MIT, and the guide links to them. The name comes from the ink they share with the marks. Keeping them in this repository was turned down: hundreds of free drawings would sit beside marks that are reserved, and an app that only wants the icons would have to take the whole language.
+
 ## 2027-01-01: one toned-down form for desktop and phone
 
 The published parts suited a phone. On a wide screen, and above all on pages of measurements such as Homelab's and Undercut's, their large corners, pills and filled groups looked oversized and generic. The question was whether to refine the whole language or give the desktop a form of its own.

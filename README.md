@@ -40,7 +40,7 @@ The [shape of the indicator](DESIGN.md#indicators) depends on what it has to tel
 
 ![Solid Play and Pause, a book and a download arrow drawn in two strengths of ink, and a bookmark shown first outlined and then filled.](docs/img/glyphs.svg)
 
-Play reads as a single shape. A quieter second layer lets the arrow stand out from its tray. Among the [interface icons](DESIGN.md#interface-icons), only Bookmark changes from outline to fill when a page is saved.
+Play reads as a single shape. A quieter second layer lets the arrow stand out from its tray. Among the [interface icons](DESIGN.md#interface-icons), only Bookmark changes from outline to fill when a page is saved. The full set is [Inkset](https://github.com/ishaanrajiv/inkset-icons).
 
 ## Using the language
 
