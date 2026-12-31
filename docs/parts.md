@@ -59,7 +59,7 @@ For [local accents](colour.md#local-accents), use the app’s own adaptive colou
 
 | Part | Made of | CSS | Swift | Status |
 | --- | --- | --- | --- | --- |
-| Corners | 8 on a control, 12 on a group, dialog or artwork, 16 on a sheet from the foot of a phone; a corner inside another is the outer radius minus the padding between them. Full for a toggle and the ends of a bar | `--ds-radius-1` … `-3`, `--ds-radius-full` | `Design.Radius.r1` … `r3`, `Capsule()` | Trial, published |
+| Corners | 8 on a control, 12 on a group, dialog or artwork, 16 on a sheet from the foot of a phone. On Apple platforms, buttons and grouped rows take the system's corners; a corner inside another is the outer radius minus the padding between them. Full for a toggle and the ends of a bar | `--ds-radius-1` … `-3`, `--ds-radius-full` | `Design.Radius.r1` … `r3`, `Capsule()` | Trial, published |
 | Spacing | A 4 pt scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64. System containers keep their own spacing | `--ds-space-4` … `-64` | none yet | Trial, published |
 | Control heights | With a mouse or trackpad: control 32, field 36, row 36. By touch: 44, 48 and 44. The web switches by the main pointer | `--ds-control`, `--ds-field-height`, `--ds-row` | none: the system's controls | Trial, published |
 | [Motion](../DESIGN.md#motion) | Short spring for the first book, storage details and Bookmark (240 ms). Follow the artwork into the player (350 ms). Both settle without bounce. Fade with Reduce Motion (150 ms). Keyboard actions stay immediate. | `--ds-ease`, `--ds-duration` | `Design.Motion.*` | To try |

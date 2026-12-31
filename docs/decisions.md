@@ -6,6 +6,14 @@ What we decided, why, and what we turned down. Newest first. A product goes by i
 
 The interface icons live in [Inkset](https://github.com/ishaanrajiv/inkset-icons), under MIT, and the guide links to them. The name comes from the ink they share with the marks. Keeping them in this repository was turned down: hundreds of free drawings would sit beside marks that are reserved, and an app that only wants the icons would have to take the whole language.
 
+## 2027-01-01 (later): on iPhone and iPad, the structure stays the platform's
+
+The toned-down form was carried over to four iPhone apps as it stood: filled groups became rows between hairlines, headings grew, and a row of source pills became a segmented control. On the device it was rejected for its structure, layout and elements, while colour, text and density were fine. Settings had lost all hierarchy. The web apps, built from the same rules, were accepted. The rules had been judged on wide screens and on phone mock-ups that were web pages.
+
+- **Chosen: the look is shared, the layout isn't.** iOS and the app as it was give the structure, and the language gives the grounds, the lit action, the accent, glass, icons and words. Hocin's grouped settings were the first to be accepted on a device.
+- **Changed from the version earlier that day:** "things sit on the page" and "never a row of separate pills" now hold for the web.
+- **Turned down: stronger headings and more space around bare rows,** because a heading that competes with the title is the same fault again. **One layout for both,** because what calms a wide page flattens a narrow one.
+
 ## 2027-01-01 (later): glass stays on Apple platforms
 
 The toned-down form was first tried on Hocin's iPhone app with its corners and raised buttons applied to everything. Beside the lit Play button, three glass circles became grey squares. Compared side by side, the glass was preferred: the back button and the tab bar on the same screen were still round and still glass, so the squares looked foreign.

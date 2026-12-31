@@ -58,6 +58,27 @@ On iOS and macOS, tab bars, navigation bars, partial sheets, menus, alerts and t
 
 *Why:* the system redraws its pieces every year. Copying them dates an app; leaving them alone keeps it current. Content is where an app is itself.
 
+### On iPhone and iPad, the structure is the platform's
+
+The web and a native app share a look, not a layout. **On iPhone and iPad the structure, the layout and the controls come from iOS, and from the app as it already is. The language brings the grounds, the one lit action, the accent, the marks and icons, glass where a control floats, and the words.** A rule in this guide about how a page is laid out is for the web unless it names Apple platforms.
+
+| What's on the screen | Its form on iPhone and iPad |
+| --- | --- |
+| **Settings, forms, options and lists of facts** | Grouped rows, as iOS groups them: `surface` on the page, with the system's corners. Hairlines only between rows inside a group. |
+| **A collection** (books, episodes, chapters, devices) | On the page, in the rows, grid or tiles the app already has. |
+| **A page about one thing** (a title, a book) | Its artwork and name first, then the lit action with glass beside it, then the rest. |
+| **A choice of source or a filter** at the head of a collection | The app's own control. A row of capsules that scrolls is fine, and the chosen one may be lit when nothing else at the head of the page is. |
+| **A few fixed views of one thing** (Week, Month, Year) | The system's segmented control, where it fits without stretching. |
+
+- **Three levels that can't be confused:** the page's title; a small label above a group, in secondary text and sentence case; the rows, in body text. A label as strong as its rows is no label.
+- **A value sits at the end of its row,** beside the name, and goes under it only when the two don't fit. The explanation is in secondary text under the name. A note about the whole group sits close under it.
+- **An action that destroys something** has a group to itself, at the end.
+- **Adopting a new version changes colours before it changes structure.** When an existing screen is restructured, it's compared with the old one first, as pictures of the real app.
+
+The Mac is a wide screen: settings may sit on the page beside a sidebar, with [the system's shapes](#glass-above-content-below) for controls.
+
+*Why:* a wide page has room, columns and headings to hold its sections together, so boxes only add noise. A phone shows one narrow column, where everything lines up on the same edge. With the boxes gone, a setting, its heading and its neighbour all looked alike.
+
 ### Glass above, content below
 
 On Apple platforms a screen has two layers. **Liquid Glass is for what acts on the content, and the language's own grounds, hairlines and fills are for the content itself.** Three questions decide a control, in this order:
@@ -99,7 +120,7 @@ Lit fills the one thing to do next. A ticked box takes it too, because it's smal
 
 ### Things sit on the page
 
-Content sits straight on the page. A heading, a hairline and space hold a section together, and rows are split by hairlines. A surface or a raised card is for the exception: a thing acted on as a whole, or one that floats.
+Content sits straight on the page, on the web above all. On iPhone and iPad, settings and forms are [grouped as iOS groups them](#on-iphone-and-ipad-the-structure-is-the-platforms). A heading, a hairline and space hold a section together, and rows are split by hairlines. A surface or a raised card is for the exception: a thing acted on as a whole, or one that floats.
 
 A raised thing keeps soft relief: a change in tone in dark mode, a hairline ring and a faint shadow in light, and never a bevel or a highlight along the rim.
 
@@ -113,7 +134,7 @@ Leave room. Sections sit 40 apart, rows are at least 36 high, and nothing comes 
 
 ### One language, two sizes
 
-A desktop page and a phone share the colours, corners, hairlines and words. What changes is size, and two different questions decide it:
+On the web, a desktop page and a phone share the colours, corners, hairlines and words. A native app follows [the platform's structure](#on-iphone-and-ipad-the-structure-is-the-platforms) instead. What changes is size, and two different questions decide it:
 
 - **The pointer decides how large a control is.** With a mouse or trackpad a button is 32 high and a field 36. By touch they are 44 and 48. `control`, `field-height` and `row` follow the main pointer by themselves.
 - **The width decides the arrangement and the text.** From about 1240 px there is a sidebar and a second column. Body text is 14 on a working desktop page, 16 on a phone and 17 in something long to read. On a phone the answers to a question go under it, full width, and a dialog rises from the foot of the screen.
@@ -148,7 +169,7 @@ Use one accent to answer “Where am I?” Keep the range in neutral ink and mar
 
 A thing sits in one container at most. A chart draws straight onto its card, and an empty state sits on the page.
 
-Group with space and a heading before reaching for a box. A card is for one thing you act on as a whole. Settings are rows on the page, split by separators; a page that's a column of identical rounded cards is a dashboard template.
+Group with space and a heading before reaching for a box. A card is for one thing you act on as a whole. On the web, settings are rows on the page, split by separators; on iPhone and iPad they are the system's groups. A page that's a column of identical rounded cards is a dashboard template.
 
 *Why:* every container adds an edge and a tone. Three in a thumb's width is noise.
 
@@ -189,13 +210,13 @@ Choose the shape from what the number means. Keep the value and its unit or scal
 
 ### Controls and content
 
-- **Switching between views of one thing** (Week, Month, Year) is the platform's segmented control on Apple platforms, with its own raised thumb. On the web it's one track in the field tone, with the chosen option raised on it. It is never a row of separate pills.
+- **Switching between views of one thing** (Week, Month, Year) is the platform's segmented control on Apple platforms, with its own raised thumb. On the web it's one track in the field tone, with the chosen option raised on it. On the web it is never a row of separate pills. A choice of source at the head of a collection is [a different thing](#on-iphone-and-ipad-the-structure-is-the-platforms) on iPhone and iPad.
 - **A filter row** narrows a collection (Reading, Finished, Saved). It looks like the switch when one filter applies at a time. When several can, each is a tick box or a button that stays pressed.
 - **Figures** sit in the content they describe, or in one group split by separators. A row of matching stat tiles, each with its own icon, is a template, not a design.
 - **Status in a list** is quiet when it's normal. "Running" or "Synced" is secondary text with no colour; only what needs you carries a state colour, a glyph and a word. What needs you comes first: above the rest of the list, and above any telemetry. A state is said once, where it's explained, not again in a badge beside it. A history is different: each row keeps its own result, so the failed run still carries its glyph and word.
 - **An empty state** uses the unlit mark if available, a line that names what's missing ("No books in Want to read"), and one lit button that fixes it.
 - **A field** has one soft fill (`field`) and no outline. Fields in a form share one width, and the text inside is semibold so it reads as the value. A unit follows its number (“80% used”), and two halves of one answer share a field (“23:00 to 07:00”). While it's written in, a field opens to the page and takes a 2 px ring in the tint. A wrong value keeps what was typed, turns the fill to a tint of critical and says underneath what would be right. On something raised, such as a dialog, `field` can't be told from the ground around it in dark mode, so the field is cut down to `ground` there and a neutral button takes `thumb`. The same field serves search, a choice from a list and long text.
-- **A form** puts the label on the left and the field beside it, or above it on a phone, with a hairline between rows. A hint is one short line under the field.
+- **A form** on the web puts the label on the left and the field beside it, or above it on a phone, with a hairline between rows. A hint is one short line under the field.
 - **A dialog** asks one question and names the thing. It shows what will change in the same slots as [Needs you](#needs-you), and its buttons are verbs (“Delete rule”), with Cancel beside them. The keyboard starts on Cancel when the action destroys something.
 - **Actions.** The next step is a lit button. Other actions are raised buttons with primary text, in light mode with `lift`. On Apple platforms those at the head of a page or over artwork are glass. A destructive action uses the system's destructive role, or a critical glyph and a verb in error text on the web. On Apple platforms, the system tints the buttons it draws in its bars; leave those as they are.
 - **Saving a form.** Save sits at the foot of what it saves, with Discard beside it and the number of changes on the left. When a whole page is one form, the foot stays in view. Save is disabled until something has changed, then lit, because saving is now the next step.
@@ -213,7 +234,7 @@ What waits on an answer comes first on a page, in rows on the page between hairl
 | **Sentence** | What happens, or why. The one part that's worded freely. Two lines at most, three on a phone, and “More” opens the rest. |
 | **Answers** | A verb first, and the same verb for the same action everywhere. The likeliest comes first and is lit in the first row only. |
 
-The three most urgent are shown in full and the rest take one line each, in the same slots. An answered row stays where it is, says what was done and offers Undo. When nothing waits, the section stays and says 0, so its absence never has to be interpreted.
+The three most urgent are shown in full and the rest take one line each, in the same slots. An answered row stays where it is, says what was done and offers Undo. When nothing waits, the section stays and says so in one line, so its absence never has to be interpreted.
 
 ## Words
 
@@ -235,6 +256,7 @@ These turned up in drafts. Each one looks finished but breaks an idea above.
 - A hex value, font size, weight or opacity that isn't a token or a text style.
 - Imitated glass, glass on glass, or glass on a row of a list.
 - A grey block where the platform has a glass control, beside bars that are still glass.
+- A web page's layout on a phone app: settings as bare rows between hairlines, or headings as large as the titles they sit under.
 - The system's grey leaking into a sheet or grouped list.
 - Cream text, or the accent on body text.
 - A card inside a card, or a well inside a card.
