@@ -64,7 +64,7 @@ The web and a native app share a look, not a layout. **On iPhone and iPad the st
 
 | What's on the screen | Its form on iPhone and iPad |
 | --- | --- |
-| **Settings, forms, options and lists of facts** | Grouped rows, as iOS groups them: `surface` on the page, with the system's corners. Hairlines only between rows inside a group. |
+| **Settings, forms, options and lists of facts** | Grouped rows, as iOS groups them: `surface` on the page, with the system's corners. In light mode `surface` is close to the page, so a group that has no text field in it may take `field` to stand out more clearly. Hairlines only between rows inside a group. |
 | **A collection** (books, episodes, chapters, devices) | On the page, in the rows, grid or tiles the app already has. |
 | **A page about one thing** (a title, a book) | Its artwork and name first, then the lit action with glass beside it, then the rest. |
 | **A choice of source or a filter** at the head of a collection | The app's own control. A row of capsules that scrolls is fine, and the chosen one may be lit when nothing else at the head of the page is. |
