@@ -38,7 +38,7 @@ input[type=checkbox] { width: 16px; height: 16px; }
 button, select { border: 0; color: inherit; font-family: inherit; }
 button { font-size: var(--ds-size-subheadline); font-weight: 550; justify-content: center; }
 button, .options label {
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-1);
   background: var(--ds-raised);
   box-shadow: var(--ds-lift);
   padding: var(--ds-space-8) var(--ds-space-16);
@@ -82,8 +82,8 @@ details { padding-top: var(--ds-space-8); }
 summary { font-weight: 550; padding: var(--ds-space-12) 0; }
 .mistake { max-width: 22rem; }
 .mistake .progress { flex: 1; }
-.surface { padding: var(--ds-space-20); background: var(--ds-surface); border-radius: var(--ds-radius-3); border: 0; }
-.lit, .options label:has(:checked) { color: var(--ds-on-lit); background: var(--ds-lit); }
+.surface { padding: var(--ds-space-20); background: var(--ds-surface); border-radius: var(--ds-radius-2); border: 0; }
+.lit { color: var(--ds-on-lit); background: var(--ds-lit); box-shadow: none; }
 .row > div { flex: 1; min-width: 0; }
 .row strong, small { display: block; }
 .row strong { font-size: var(--ds-size-title-3); letter-spacing: var(--ds-title-tracking); }
@@ -149,7 +149,8 @@ output { color: var(--ds-text-primary); font-weight: var(--ds-figure-weight); le
 .books > div { min-height: 66px; }
 .books img { width: 32px; border-radius: var(--ds-space-4); }
 .books > div + div, #chapters button + button, .sync .row + .row { border-top: 1px solid var(--ds-line); }
-.options { display: grid; gap: var(--ds-space-4); padding: var(--ds-space-8); min-inline-size: 0; }
+.options { display: grid; padding: var(--ds-space-4); min-inline-size: 0; background: var(--ds-field); }
+.options label:has(:checked) { background: var(--ds-thumb); }
 .options label { font-size: var(--ds-size-subheadline); font-weight: 550; position: relative; justify-content: space-between; border-radius: var(--ds-radius-1); }
 .options label:not(:has(:checked)) { background: transparent; box-shadow: none; }
 .options input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
@@ -189,6 +190,53 @@ output { color: var(--ds-text-primary); font-weight: var(--ds-figure-weight); le
 .brand img { width: 40px; }
 .sync .row + .row { margin-top: var(--ds-space-16); padding-top: var(--ds-space-16); }
 
+/* A field is one soft fill. It opens to the page and takes the ring while it is written in. */
+.fields { display: grid; }
+.fields > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--ds-space-4) var(--ds-space-16); padding: var(--ds-space-16) 0; border-top: 1px solid var(--ds-line); align-items: center; }
+.fields > div > :nth-child(n+3) { grid-column: 2; }
+.fields > div > label:first-child, .fields > div > span:first-child { font-size: var(--ds-size-subheadline); font-weight: 550; }
+.field { display: flex; align-items: center; min-height: max(44px, var(--ds-field-height)); padding: 0 var(--ds-space-12); border-radius: var(--ds-radius-1); background: var(--ds-field); font-size: var(--ds-size-callout); cursor: text; }
+.field:hover { background-image: linear-gradient(var(--ds-hover), var(--ds-hover)); }
+.field:focus-within { background: var(--ds-ground); box-shadow: inset 0 0 0 2px var(--ds-tint); }
+.field.bad { background: color-mix(in srgb, var(--ds-critical) 13%, var(--ds-ground)); }
+.field.bad:focus-within { box-shadow: inset 0 0 0 2px var(--ds-critical); }
+.field input { appearance: none; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-weight: 550; padding: 0; width: 100%; cursor: text; }
+.field #limit { width: 2ch; font-variant-numeric: tabular-nums; flex: none; }
+.field .unit { color: var(--ds-text-secondary); white-space: pre; }
+.field .unit b { color: var(--ds-text-primary); font-weight: 550; }
+.switch { display: inline-flex; justify-self: start; padding: 2px; border-radius: var(--ds-radius-1); background: var(--ds-field); }
+.switch button { background: none; box-shadow: none; color: var(--ds-text-secondary); border-radius: 6px; min-height: 44px; padding: 0 var(--ds-space-12); }
+.switch [aria-pressed=true] { background: var(--ds-thumb); box-shadow: var(--ds-lift); color: var(--ds-text-primary); }
+.save { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-8); padding-top: var(--ds-space-16); border-top: 1px solid var(--ds-line); font-size: var(--ds-size-subheadline); color: var(--ds-text-secondary); }
+.save [role=status] { margin-right: auto; }
+button:disabled { background: var(--ds-field); box-shadow: none; color: var(--ds-text-secondary); cursor: default; }
+
+/* What needs an answer: figure, what it measures, the thing, one sentence, the answers. */
+#asks { list-style: none; margin: 0; padding: 0; }
+#asks li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: var(--ds-space-12) var(--ds-space-24); padding: var(--ds-space-20) 0; border-top: 1px solid var(--ds-line); align-items: start; }
+#asks li:last-child { border-bottom: 1px solid var(--ds-line); }
+#asks .lead { display: block; font-size: var(--ds-size-figure-lead); line-height: 1.1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+#asks small { font-size: var(--ds-size-footnote); margin-top: 6px; }
+#asks .thing { font-size: var(--ds-size-callout); display: block; }
+#asks p { font-size: var(--ds-size-subheadline); margin-top: var(--ds-space-4); }
+#asks .answers { display: flex; flex-wrap: wrap; gap: var(--ds-space-8); align-items: center; }
+#asks .answers span { font-size: var(--ds-size-subheadline); color: var(--ds-text-secondary); }
+#asks .done .lead { color: var(--ds-text-secondary); }
+.count { font-size: var(--ds-size-subheadline); color: var(--ds-text-secondary); font-weight: 400; margin-left: var(--ds-space-8); }
+.wide { margin: var(--ds-space-32) 0; }
+.warn { color: var(--ds-critical); }
+@media (max-width: 660px) {
+  #asks li { grid-template-columns: 6rem minmax(0, 1fr); gap: var(--ds-space-12) var(--ds-space-16); }
+  #asks .answers { grid-column: 1 / -1; }
+  #asks .answers button { flex: 1 1 auto; }
+  .fields > div { grid-template-columns: minmax(0, 1fr); }
+  .fields > div > :nth-child(n+3) { grid-column: 1; }
+}
+.large .fields > div { grid-template-columns: minmax(0, 1fr); }
+.large .fields > div > :nth-child(n+3) { grid-column: 1; }
+.large #asks li { grid-template-columns: minmax(0, 1fr); }
+.large #asks .answers { grid-column: 1; }
+
 @media (max-width: 420px) {
   .large .surface .row { flex-direction: column; align-items: flex-start; }
   .large .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -196,5 +244,5 @@ output { color: var(--ds-text-primary); font-weight: var(--ds-figure-weight); le
 @media (forced-colors: active) {
   .rail input, .adjust input { opacity: 1; }
   .rail::before, .rail::after, .rail i, .adjust > div { visibility: hidden; }
-  .options label:has(:checked), .lit { outline: 1px solid ButtonText; }
+  .options label:has(:checked), .switch [aria-pressed=true], .lit { outline: 1px solid ButtonText; }
 }

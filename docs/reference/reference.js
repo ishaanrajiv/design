@@ -173,3 +173,72 @@ $("#reset").onclick = () => {
   library(false);
   sync(true);
 };
+
+const asks = [
+  { figure: "96%", label: "used", warn: true, thing: "Storage", text: "Full in about 6 days. The largest folder is Downloads.", answers: [["Free up space", "Clearing Downloads"], ["Remind me", "Tomorrow at 09:00"]] },
+  { figure: "3", label: "to review", thing: "Reading notes", text: "Two devices changed the same notes while one was offline.", answers: [["Keep both", "Both kept"], ["Compare", "Opened"]] },
+  { figure: "2 h", label: "waiting", thing: "Counterform", text: "The new edition replaces the one on this device. Highlights carry over.", answers: [["Replace", "Replaced"], ["Keep", "Kept"]] },
+];
+const answered = new Map();
+function drawAsks(focus) {
+  $("#asks").innerHTML = asks.map((ask, i) => {
+    const done = answered.get(i);
+    const answers = done === undefined
+      ? ask.answers.map(([verb], j) => `<button data-row="${i}" data-answer="${j}" aria-label="${verb}: ${ask.thing}"${i === asks.findIndex((_, k) => !answered.has(k)) && j === 0 ? ' class="lit"' : ""}>${verb}</button>`).join("")
+      : `<span>${ask.answers[done][1]}</span><button data-row="${i}" aria-label="Undo: ${ask.thing}">Undo</button>`;
+    return `<li${done === undefined ? "" : ' class="done"'}><div><strong class="lead">${ask.figure}</strong><small>${ask.warn && done === undefined ? '<span class="warn" aria-hidden="true">⚠</span> ' : ""}${ask.label}</small></div>
+      <div><strong class="thing">${ask.thing}</strong><p>${ask.text}</p></div><div class="answers">${answers}</div></li>`;
+  }).join("");
+  $("#answers .count").textContent = asks.length - answered.size + " waiting";
+  if (focus !== undefined) $(`#asks [data-row="${focus}"]`).focus();
+}
+$("#asks").onclick = event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const row = Number(button.dataset.row);
+  if (button.dataset.answer) answered.set(row, Number(button.dataset.answer));
+  else answered.delete(row);
+  drawAsks(row);
+};
+drawAsks();
+
+const limit = $("#limit"), rule = $("#rule"), choices = all(".switch button");
+const written = () => [limit.value, rule.value, choices.findIndex(choice => choice.getAttribute("aria-pressed") === "true")];
+let kept = written(), saved = false;
+function check() {
+  const percent = /^\d+$/.test(limit.value) ? Number(limit.value) : 0;
+  const problems = [
+    [limit, $("#limit-note"), percent >= 1 && percent <= 100 ? "" : "⚠ Enter a number from 1 to 100.", "An alert opens above this."],
+    [rule, $("#rule-note"), rule.value.trim() ? "" : "⚠ Give the rule a name.", ""],
+  ];
+  for (const [input, note, problem, hint] of problems) {
+    input.closest(".field").classList.toggle("bad", Boolean(problem));
+    input.setAttribute("aria-invalid", String(Boolean(problem)));
+    note.textContent = problem || hint;
+    note.classList.toggle("error", Boolean(problem));
+    note.hidden = !note.textContent;
+  }
+  limit.style.width = Math.max(1, limit.value.length) + "ch";
+  const changes = written().filter((value, i) => value !== kept[i]).length;
+  $(".save [role=status]").textContent = changes ? changes + (changes === 1 ? " change" : " changes") : saved ? "Saved" : "0 changes";
+  $("#save").disabled = !changes || problems.some(([, , problem]) => problem);
+  $("#discard").disabled = !changes;
+}
+function choose(index) {
+  choices.forEach((choice, i) => choice.setAttribute("aria-pressed", String(i === index)));
+  check();
+}
+choices.forEach((choice, i) => { choice.onclick = () => choose(i); });
+$("#form").oninput = check;
+$("#form").onsubmit = event => {
+  event.preventDefault();
+  if ($("#save").disabled) return;
+  kept = written();
+  saved = true;
+  check();
+};
+$("#discard").onclick = () => {
+  [limit.value, rule.value] = kept;
+  choose(kept[2]);
+};
+check();

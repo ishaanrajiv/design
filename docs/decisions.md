@@ -2,6 +2,24 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2027-01-01: one toned-down form for desktop and phone
+
+The published parts suited a phone. On a wide screen, and above all on pages of measurements such as Homelab's and Undercut's, their large corners, pills and filled groups looked oversized and generic. The question was whether to refine the whole language or give the desktop a form of its own.
+
+Four directions were drawn on the same screens and judged without knowing who had made which: two refined the language everywhere (A, B) and two toned it down for the desktop (C, D). A and C stood out and couldn't live side by side, so three versions followed: A everywhere, something between, and C everywhere. **C everywhere was chosen.** Three more rounds gave it more room, a lighter light mode, fixed slots for what needs an answer, and new fields.
+
+- **On the page, not in boxes.** Hairlines and space group things. Controls have corners of 8 and groups 12. This replaces the larger radii, the filled groups and the capsule buttons of 2026-12-12. A's softer cards were liked and turned down, because they meant two languages.
+- **Quiet selection.** Lit is kept for the next action. A chosen view is raised on its track, and the current page has a soft fill. This reverses the lit choice of 2026-12-12: with two lit things on a page, the eye couldn't tell where it was from what to do. A coloured bar beside the selected row was tried and dropped.
+- **Dark stays, light gets lighter.** C's advantage was contrast, and the dark grounds were already deep enough. The light page went from `#F2EDED`, which looked dull and grey, to a near white, `#FCFBF9`. A warmer paper, a brighter one and pure white were turned down. The rule that every level is lighter than the one under it can't hold on a page that's nearly white, so in light mode a group is now a slight tint. The 2026-12-10 objection, that darker cards look sunk in, still holds for cards: those are white, with a hairline ring.
+- **Accents and marks don't move.** Their light shades are still derived for `#F2EDED`, which is darker than every new light ground, so each one passes and no icon had to be redrawn.
+- **More room.** C's first version was too dense and some labels ran into lines. Rows went from 32 to 36 and sections from 24 to 40 apart.
+- **Needs you: the figure first.** The filled box was disliked in every direction. Turned down: the plain list, two outlined panels, and one question at a time. The figure won because it's the same shape each time.
+- **Fields: one soft fill.** The first field had a grey fill and a faint outline, and looked switched off. Turned down: an outline alone, and a value written on the page over a short line, which was the quietest but weak for search and long text.
+
+## 2027-01-01: the fixed part comes first
+
+Copy written afresh each time, by an agent above all, asks for a full reading every time. Reading is the cost, so the figure, the label, the name and the buttons now have one form and one place, and only the sentence under them varies. A headline that sums up the situation was turned down for the same reason, even when it's well written.
+
 ## 2026-12-18: fix the colour provider in the generator, not in the apps
 
 Hocin fixed this crash in its own copy of `Design.swift` (2026-11-14), and the next copy of the file wiped the fix, because apps copy the file whole and never edit it. The fix now lives in the generator, so every copy carries it.

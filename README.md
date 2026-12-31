@@ -1,6 +1,6 @@
 # Design
 
-This is the design language behind a reader, a media player and a terminal. It’s mostly greys and warm ink, with colour kept for the few things that need it.
+This is the design language behind a reader, a media player and a terminal. It’s mostly greys and warm ink on a plain page, with colour kept for the few things that need it.
 
 ![Four marks on a dark ground. Lyrate’s fanned pages, Paperside’s comic panels, Hocin’s projector beam and Tern’s lowercase t with a yellow cursor.](docs/img/identities.svg)
 
@@ -26,7 +26,7 @@ The orange cover is often remembered before the title, *Counterform*. On a shelf
 
 ![The same illustrated still and playback controls in dark and light appearances. The Play button is cream on dark and navy on light. A quieter circular button holds the bookmark.](docs/img/playback.svg)
 
-A small change in tone groups the controls. Play lights up in cream or navy. Bookmark gets just enough lift to feel pressable. One blue stroke marks where playback paused.
+A small change in tone groups the controls. Play lights up in cream or navy, because it’s the next thing to do. Bookmark gets just enough lift to feel pressable. One blue stroke marks where playback paused.
 
 Open the player in the [interactive reference](docs/reference/README.md) to see the artwork, button and marker carry over into the larger view.
 

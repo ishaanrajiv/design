@@ -6,6 +6,36 @@ Every generated file names its version: the first line of `dist/tokens.css` and 
 
 To update an app: copy the new `dist/tokens.css` or `dist/Design.swift` over the old one, keep the app's own choices (its accent, its tint) where they were, then work through the list below for every version newer than the app's. The reasons are in [decisions.md](decisions.md) under the same dates.
 
+## 2027-01-01
+
+The language is toned down, most of all on wide screens, and light mode is lighter. Copying the file changes the colours; the rest is work in the app. The reasons are in [decisions.md](decisions.md).
+
+### Values that moved
+
+- **Light grounds:** Ground `#F2EDED` → `#FCFBF9`, Surface `#FAF8F7` → `#F6F4F0`, Line `#DAD5D6` → `#E6E3DD`. Raised stays white. Surface is now slightly darker than the page, so anything that has to stand out from the page moves to Raised with `lift`.
+- **Lift** is a hairline ring and a warmer, smaller shadow. On the web it includes the ring, so remove any border drawn to do the same.
+- **Secondary text on the web, light mode:** `#6D6B6F` → `#59575C`.
+- **Text on Lit, light mode:** `#F3EBDD` → `#FAF8F4`.
+- **Control edge, light mode:** `#8C8889` → `#8B8986`.
+- Dark mode's colours, every accent and every mark stay the same.
+
+### Names added
+
+- `--ds-field` / `Design.Ground.field` and `--ds-thumb` / `Design.Ground.thumb`.
+- On the web: `--ds-hover`, `--ds-press`, `--ds-size-working` (14), `--ds-size-figure` (18), `--ds-size-figure-lead` (26), and the heights `--ds-control`, `--ds-field-height` and `--ds-row`, which grow by themselves for touch.
+
+### Habits to change
+
+Each has a fuller entry in [DESIGN.md](../DESIGN.md).
+
+- **Selection is quiet.** Move the chosen view, filter, sidebar page and list row off Lit: a raised thumb on a field track, or a soft fill. Lit stays on the next action and on ticked boxes. Controls the system draws stay as they are.
+- **Things sit on the page.** Replace filled groups with a heading, hairlines and space. Keep a surface or a card for the exception.
+- **Smaller corners.** 8 on controls, 12 on groups, dialogs and artwork. Buttons are no longer capsules on the web.
+- **Desktop sizes on a desktop.** Body 14, controls 32, fields 36, rows 36, sections 40 apart. Touch sizes only where the main pointer is a finger.
+- **Fields** have one soft fill and no outline, and share one width in a form.
+- **Needs you** uses the [five fixed slots](../DESIGN.md#needs-you) and no box.
+- **Copy:** the figure, label, name and buttons keep one form everywhere, and varied wording goes underneath. See [Words](../DESIGN.md#words).
+
 ## 2026-12-18
 
 - **`Color.design(light:dark:)` no longer crashes an Apple TV app during video playback.** SwiftUI resolves colours on its own render thread there, and in an app target with main-actor default isolation the light/dark provider was main-actor, so Swift's executor check trapped (`EXC_BREAKPOINT` in `dispatch_assert_queue`). The provider is `@Sendable` now, with both colours built up front. Copy the new `Design.swift` over the old one; an app that patched its own copy can drop the patch.

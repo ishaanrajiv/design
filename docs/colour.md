@@ -8,9 +8,10 @@ Each colour has one job. The values are in `tokens/tokens.json`; the build turns
 
 | Role | Dark | Light | Rule |
 | --- | --- | --- | --- |
-| **Text and icons** | system: `#FFFFFF`, then `rgba(235,235,245)` at 60 / 30 / 18% | system: `#000000`, then `rgba(60,60,67)` at 60 / 30 / 18% | On iOS and macOS use the system’s `.primary` / `.secondary`. On the web the build adjusts secondary to 4.5:1 on every ground (`#6D6B6F` in light mode). Never cream. |
-| **Grounds** | Ground `#080808`, Surface `#161616`, Raised `#1F1E1D`, Line `#272624` | Ground `#F2EDED`, Surface `#FAF8F7`, Raised `#FFFFFF`, Line `#DAD5D6` | Ours, everywhere: override sheets and grouped lists too. Each level is lighter than the one under it, in both appearances. |
-| **Lit** | fill Paper `#F3EBDD`, text `#0C0E15` on it | fill Navy `#232838`, text Paper on it | The selected or lit thing (a chosen filter) and the primary button. Never text on its own. |
+| **Text and icons** | system: `#FFFFFF`, then `rgba(235,235,245)` at 60 / 30 / 18% | system: `#000000`, then `rgba(60,60,67)` at 60 / 30 / 18% | On iOS and macOS use the system’s `.primary` / `.secondary`. On the web, secondary is `#59575C` in light mode. Never cream. |
+| **Grounds** | Ground `#080808`, Surface `#161616`, Raised `#1F1E1D`, Line `#272624` | Ground `#FCFBF9`, Surface `#F6F4F0`, Raised `#FFFFFF`, Line `#E6E3DD` | Ours, everywhere: override sheets and grouped lists too. In dark mode each level is lighter than the one under it. In light mode the page is nearly white, a group is slightly darker and a raised thing is white with `lift`. |
+| **Field and thumb** | Field `#1C1B1A`, Thumb `#33312E` | Field `#F1EEE8`, Thumb `#FFFFFF` | Field is what's written in, and the track of a switch. Thumb is the chosen part of the switch. |
+| **Lit** | fill Paper `#F3EBDD`, text `#0C0E15` on it | fill Navy `#232838`, text `#FAF8F4` on it | The next action and a ticked box. Never text on its own. |
 | **Tint** | accent lightened if needed | accent darkened if needed | Tab selection, toggles, progress, links. Set once per app. |
 | **Marks** | Paper units, accent lit | Navy units, accent's 3:1 shade lit | See [marks.md](marks.md). |
 | **States** | critical `#E5675B`, fine `#8FAE8B`, error text `#F39C92` | critical `#A83630`, fine `#376B43`, error text `#A83630` | Shared by every product. Never an accent; an accent never means a state. |
@@ -27,6 +28,8 @@ iOS draws parts of every screen itself: Liquid Glass tab bars and buttons, sheet
 Each product has one accent, taken from its own world and kept at a pastel lightness (4.9:1 or more on Night). We derive the light-mode shades from the accent. The same calculation works for an accent kept entirely in the app.
 
 - **Dark tint** (4.5:1 on all three dark grounds) keeps the accent where it passes. Paperside keeps its vermilion graphic and uses a lighter tint for links, selection and progress.
+The light shades are derived for Light paper (`#F2EDED`), which is a little darker than every light ground, so they pass on all of them and don't move when a ground does.
+
 - **Light graphic** (3:1 on Light paper): marks and controls on light pages.
 - **Light tint** (4.5:1 on Light paper): the tint, since it often colours text (links).
 - **Light tile** (accent mixed 14% into `#F7F4EF`) and **tile lit** (3:1 on that tile): the light-mode icon.
@@ -45,7 +48,7 @@ Keep the identity in the app by default. We can calculate the same shades for an
 node scripts/build.mjs --accent '#89CABC'
 ```
 
-Use the app’s own colour in that command. In its theme, pair `dark` with `lightGraphic` for the graphic and `darkText` with `lightText` for the tint. The command checks both roles against Ground, Surface and Raised in both appearances. If the dark graphic fails, start with a lighter colour. Recheck when the grounds change.
+Use the app’s own colour in that command. In its theme, pair `dark` with `lightGraphic` for the graphic and `darkText` with `lightText` for the tint. The command checks both roles against Ground, Surface, Raised and Field in both appearances. If the dark graphic fails, start with a lighter colour. Recheck when the grounds change.
 
 ### On the web
 

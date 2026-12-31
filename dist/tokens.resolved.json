@@ -2,20 +2,25 @@
   "$comment": "The single source of truth for colour, marks and type. Edit here, then run `node scripts/build.mjs`. The tint in each appearance and the light shades of each accent are derived by the build (see docs/colour.md), not written by hand.",
   "version": {
     "$comment": "The date this version of the language was published. Every generated file carries it, so a copy in an app says which version it is. Change it when a change reaches the apps, and say what changed in docs/changes.md under the same date; the build checks that the entry exists.",
-    "date": "2026-12-18"
+    "date": "2027-01-01"
   },
   "grounds": {
+    "$comment": "field is the soft fill of anything written in, and the track of a switch between views; thumb is the chosen part of that switch.",
     "dark": {
       "ground": "#080808",
       "surface": "#161616",
       "raised": "#1F1E1D",
-      "line": "#272624"
+      "line": "#272624",
+      "field": "#1C1B1A",
+      "thumb": "#33312E"
     },
     "light": {
-      "ground": "#F2EDED",
-      "surface": "#FAF8F7",
+      "ground": "#FCFBF9",
+      "surface": "#F6F4F0",
       "raised": "#FFFFFF",
-      "line": "#DAD5D6"
+      "line": "#E6E3DD",
+      "field": "#F1EEE8",
+      "thumb": "#FFFFFF"
     }
   },
   "text": {
@@ -34,14 +39,14 @@
     }
   },
   "lit": {
-    "$comment": "The fill of the selected or lit thing and of the primary button. Never a text colour on its own.",
+    "$comment": "The fill of the next action and of a ticked box. Never a text colour on its own.",
     "dark": {
       "fill": "#F3EBDD",
       "on": "#0C0E15"
     },
     "light": {
       "fill": "#232838",
-      "on": "#F3EBDD"
+      "on": "#FAF8F4"
     }
   },
   "states": {
@@ -78,6 +83,8 @@
       0.32,
       0.2
     ],
+    "lightPaper": "#F2EDED",
+    "$lightPaper": "The light ground the accents' light shades are derived for. A little darker than every published light ground, so the shades pass on all of them and no mark moves when a ground does.",
     "lightTileBase": "#F7F4EF",
     "lightTileTint": 0.14,
     "contrast": {
@@ -86,15 +93,41 @@
     }
   },
   "parts": {
-    "$comment": "Parts built from the roles above; see docs/parts.md. The build derives the control edge and the web's secondary text to the contrast given here.",
+    "$comment": "Parts built from the roles above; see docs/parts.md. The build derives the control edge to the contrast given here, and checks the web's secondary text against it.",
     "controlEdge": 3,
     "webTextSecondary": 4.5,
+    "webSecondary": {
+      "light": "#59575C"
+    },
+    "hover": {
+      "dark": "rgba(255, 255, 255, 0.05)",
+      "light": "rgba(30, 28, 24, 0.045)"
+    },
+    "press": {
+      "dark": "rgba(255, 255, 255, 0.1)",
+      "light": "rgba(30, 28, 24, 0.075)"
+    },
+    "size": {
+      "$comment": "Web heights in px: [with a mouse or trackpad, by touch].",
+      "control": [
+        32,
+        44
+      ],
+      "field-height": [
+        36,
+        48
+      ],
+      "row": [
+        36,
+        44
+      ]
+    },
     "track": 0.12,
     "unlit": 0.2,
     "lift": {
-      "$comment": "Light mode only: raised things are white on near-white paper, so they carry a faint shadow. Dark mode lifts by tone alone.",
+      "$comment": "Light mode only: raised things are white on a near-white page, so they carry a hairline ring and a faint shadow. Dark mode lifts by tone alone.",
       "dark": "none",
-      "light": "0 1px 2px rgba(35, 40, 56, 0.06), 0 8px 20px -12px rgba(35, 40, 56, 0.16)"
+      "light": "0 0 0 1px rgba(55, 38, 8, 0.08), 0 1px 2px rgba(55, 38, 8, 0.07), 0 6px 16px -8px rgba(55, 38, 8, 0.14)"
     },
     "radius": [
       8,
@@ -139,15 +172,18 @@
       "numeric": "tabular-nums"
     },
     "sizes": {
-      "$comment": "The web's text sizes in px, from Apple's text styles; trial values. Apple platforms use the text styles themselves.",
+      "$comment": "The web's text sizes in px; trial values. Most are Apple's text styles. working is the body of a desktop page, figure a number in a row, figure-lead the number a row opens with. Which to use where is in docs/type.md. Apple platforms use the text styles themselves.",
       "caption": 12,
       "footnote": 13,
+      "working": 14,
       "subheadline": 15,
       "callout": 16,
       "body": 17,
       "headline": 17,
+      "figure": 18,
       "title-3": 20,
       "title-2": 22,
+      "figure-lead": 26,
       "title-1": 28
     }
   },
@@ -353,11 +389,11 @@
       "lift": "none"
     },
     "light": {
-      "lineStrong": "#8C8889",
-      "webTextSecondary": "#6D6B6F",
+      "lineStrong": "#8B8986",
+      "webTextSecondary": "#59575C",
       "track": "rgba(0, 0, 0, 0.12)",
       "unlit": "rgba(0, 0, 0, 0.2)",
-      "lift": "0 1px 2px rgba(35, 40, 56, 0.06), 0 8px 20px -12px rgba(35, 40, 56, 0.16)"
+      "lift": "0 0 0 1px rgba(55, 38, 8, 0.08), 0 1px 2px rgba(55, 38, 8, 0.07), 0 6px 16px -8px rgba(55, 38, 8, 0.14)"
     }
   }
 }
