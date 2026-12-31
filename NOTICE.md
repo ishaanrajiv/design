@@ -17,6 +17,8 @@ The marks identify my apps, so they aren't covered by the MIT licence:
 
 You're welcome to look at them, link to them and write about them. Please don't use them, or anything confusingly similar, as the icon, logo or name of your own app or product, or in a way that suggests I endorse it.
 
+The interface icons are a separate set, [Inkset](https://github.com/ishaanrajiv/inkset-icons), under its own MIT licence.
+
 The helpers in `marks/marks.mjs` (`tile`, `mix`, `roundPoly` and the rest) are code and are under MIT.
 
 ## Geist

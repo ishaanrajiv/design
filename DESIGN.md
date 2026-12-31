@@ -60,7 +60,7 @@ On iOS and macOS, tab bars, navigation bars, partial sheets, menus, alerts and t
 
 ### Interface icons
 
-On iOS and the web, use our own icon for an action wherever the app supplies the glyph. This includes everyday actions like Search, Share and Download. If we haven't drawn one yet, use an SF Symbol on iOS or the app's default icon on the web.
+On iOS and the web, use an icon from [Inkset](https://github.com/ishaanrajiv/inkset-icons) for an action wherever the app supplies the glyph. This includes everyday actions like Search, Share and Download. If Inkset doesn't have one yet, use an SF Symbol on iOS or the app's default icon on the web.
 
 Keep the native control, its behaviour and its accessible name. For example, a toolbar button can carry our Search icon. Leave the system's own back indicator alone.
 
