@@ -54,9 +54,26 @@ Every part is a name in `dist/tokens.css` and `dist/Design.swift`. [docs/parts.m
 
 ### The system draws navigation; we draw content
 
-On iOS and macOS, tab bars, navigation bars, partial sheets, menus, alerts and the keyboard belong to the system, including its glass. The grounds under content are ours, on sheets and grouped lists too, which iOS would otherwise paint grey. We don't make glass of our own, except for controls that float over media.
+On iOS and macOS, tab bars, navigation bars, partial sheets, menus, alerts and the keyboard belong to the system, including its glass. The grounds under content are ours, on sheets and grouped lists too, which iOS would otherwise paint grey.
 
 *Why:* the system redraws its pieces every year. Copying them dates an app; leaving them alone keeps it current. Content is where an app is itself.
+
+### Glass above, content below
+
+On Apple platforms a screen has two layers. **Liquid Glass is for what acts on the content, and the language's own grounds, hairlines and fills are for the content itself.** Three questions decide a control, in this order:
+
+1. **Is it already on glass** (a bar, a menu, a sheet at partial height)? Then it gets no glass of its own. The system draws it.
+2. **Does it float over content, or act on the page as a whole?** Glass. That covers the actions beside the lit one at the head of a page (Watched, More, Trailer), anything over artwork, video, a photo or a book's page, and a bar that stays while content scrolls under it.
+3. **Is it part of the content?** Solid. That covers rows, forms, fields, choices, chips, the answers in [Needs you](#needs-you), and anything repeated down a list.
+
+- **The next action stays lit.** It is a solid fill, never tinted glass, in the same shape and height as the glass beside it.
+- **Shapes are the system's.** A button is a capsule, an icon alone is a circle, and on the Mac a small control keeps the corners macOS gives it. This holds for solid buttons too. The corners of 8 and 12 are for fields, groups, dialogs and artwork.
+- **Glass is the system's material**, `glassEffect` or the `.glass` button style, regular by default and clear only over pictures and video. It isn't imitated with a blur, a grey or a gradient. The system then answers Reduce Transparency and Increase Contrast by itself.
+- **Few pieces.** Neighbours share one glass container. When a page would have glass in every section, those controls belong to the content.
+
+The web has no such layer: there, a neutral action is raised, with corners of 8.
+
+*Why:* in the first conversion of a video app, the glass circles beside Play became grey squares. They matched nothing around them, because the back button above and the tab bar below were still round and still glass. An app sits inside the system's frame, so its floating controls have to belong to that frame.
 
 ### Interface icons
 
@@ -90,7 +107,7 @@ A raised thing keeps soft relief: a change in tone in dark mode, a hairline ring
 
 ### Geometry and spacing
 
-Corners are circular and small: 8 on a control, 12 on a group. Keep the corners on artwork tight. When an image follows the edge of its container, subtract the inset from the outer radius, stopping at zero.
+Corners are circular and small: 8 on a control, 12 on a group. On Apple platforms buttons take [the system's shapes](#glass-above-content-below) instead. Keep the corners on artwork tight. When an image follows the edge of its container, subtract the inset from the outer radius, stopping at zero.
 
 Leave room. Sections sit 40 apart, rows are at least 36 high, and nothing comes closer than 8 to a line. Related details stay close together, with more space between groups than inside them. In a dense list, tighten the rows first and keep the page margins and targets intact.
 
@@ -107,7 +124,7 @@ A desktop page isn't a phone page stretched. If a control looks large next to th
 
 ### One colour for actions
 
-On a screen, the thing to do next is lit and every other action is neutral: primary text on raised. A state colour appears only where something is wrong or an action destroys something. An action looks the same everywhere on a screen: if it has a label in one place, it has one in every place.
+On a screen, the thing to do next is lit and every other action is neutral: primary text on raised, or on glass [where a control floats on Apple platforms](#glass-above-content-below). A state colour appears only where something is wrong or an action destroys something. An action looks the same everywhere on a screen: if it has a label in one place, it has one in every place.
 
 *Why:* in a blind test, a page with a lit primary button, text buttons in the tint and a failure in red read as three colours competing. With one lit action, the eye goes to it and then to whatever is wrong.
 
@@ -177,10 +194,10 @@ Choose the shape from what the number means. Keep the value and its unit or scal
 - **Figures** sit in the content they describe, or in one group split by separators. A row of matching stat tiles, each with its own icon, is a template, not a design.
 - **Status in a list** is quiet when it's normal. "Running" or "Synced" is secondary text with no colour; only what needs you carries a state colour, a glyph and a word. What needs you comes first: above the rest of the list, and above any telemetry. A state is said once, where it's explained, not again in a badge beside it. A history is different: each row keeps its own result, so the failed run still carries its glyph and word.
 - **An empty state** uses the unlit mark if available, a line that names what's missing ("No books in Want to read"), and one lit button that fixes it.
-- **A field** has one soft fill (`field`) and no outline. Fields in a form share one width, and the text inside is semibold so it reads as the value. A unit follows its number (“80% used”), and two halves of one answer share a field (“23:00 to 07:00”). While it's written in, a field opens to the page and takes a 2 px ring in the tint. A wrong value keeps what was typed, turns the fill to a tint of critical and says underneath what would be right. The same field serves search, a choice from a list and long text.
+- **A field** has one soft fill (`field`) and no outline. Fields in a form share one width, and the text inside is semibold so it reads as the value. A unit follows its number (“80% used”), and two halves of one answer share a field (“23:00 to 07:00”). While it's written in, a field opens to the page and takes a 2 px ring in the tint. A wrong value keeps what was typed, turns the fill to a tint of critical and says underneath what would be right. On something raised, such as a dialog, `field` can't be told from the ground around it in dark mode, so the field is cut down to `ground` there and a neutral button takes `thumb`. The same field serves search, a choice from a list and long text.
 - **A form** puts the label on the left and the field beside it, or above it on a phone, with a hairline between rows. A hint is one short line under the field.
 - **A dialog** asks one question and names the thing. It shows what will change in the same slots as [Needs you](#needs-you), and its buttons are verbs (“Delete rule”), with Cancel beside them. The keyboard starts on Cancel when the action destroys something.
-- **Actions.** The next step is a lit button. Other actions are raised buttons with primary text, in light mode with `lift`. A destructive action uses the system's destructive role, or a critical glyph and a verb in error text on the web. On Apple platforms, the system tints the buttons it draws in its bars; leave those as they are.
+- **Actions.** The next step is a lit button. Other actions are raised buttons with primary text, in light mode with `lift`. On Apple platforms those at the head of a page or over artwork are glass. A destructive action uses the system's destructive role, or a critical glyph and a verb in error text on the web. On Apple platforms, the system tints the buttons it draws in its bars; leave those as they are.
 - **Saving a form.** Save sits at the foot of what it saves, with Discard beside it and the number of changes on the left. When a whole page is one form, the foot stays in view. Save is disabled until something has changed, then lit, because saving is now the next step.
 - **An icon-only action** fits when it repeats on every row of a dense list, its glyph is one everyone knows (close, more, search, share, add), and it has a tooltip and an accessible label. Anything else keeps its word. A row that needs you shows its actions with labels, and so do the rows around it.
 
@@ -216,7 +233,9 @@ A page that's read every day is recognised more than it's read. So the part that
 These turned up in drafts. Each one looks finished but breaks an idea above.
 
 - A hex value, font size, weight or opacity that isn't a token or a text style.
-- Glass we drew ourselves, or the system's grey leaking into a sheet or grouped list.
+- Imitated glass, glass on glass, or glass on a row of a list.
+- A grey block where the platform has a glass control, beside bars that are still glass.
+- The system's grey leaking into a sheet or grouped list.
 - Cream text, or the accent on body text.
 - A card inside a card, or a well inside a card.
 - A border around a card. Cards lift by tone, and in light mode by `lift`.

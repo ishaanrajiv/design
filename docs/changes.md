@@ -30,9 +30,10 @@ Each has a fuller entry in [DESIGN.md](../DESIGN.md).
 
 - **Selection is quiet.** Move the chosen view, filter, sidebar page and list row off Lit: a raised thumb on a field track, or a soft fill. Lit stays on the next action and on ticked boxes. Controls the system draws stay as they are.
 - **Things sit on the page.** Replace filled groups with a heading, hairlines and space. Keep a surface or a card for the exception.
-- **Smaller corners.** 8 on controls, 12 on groups, dialogs and artwork. Buttons are no longer capsules on the web.
+- **Smaller corners.** 8 on controls, 12 on groups, dialogs and artwork. Buttons are no longer capsules on the web. On Apple platforms they keep the system's capsule and circle.
+- **Glass stays on Apple platforms.** Keep Liquid Glass on what floats over content or acts on the whole page, and use solid fills inside the content. An app that turned its glass buttons grey for this version turns them back. See [Glass above, content below](../DESIGN.md#glass-above-content-below).
 - **Desktop sizes on a desktop.** Body 14, controls 32, fields 36, rows 36, sections 40 apart. Touch sizes only where the main pointer is a finger.
-- **Fields** have one soft fill and no outline, and share one width in a form.
+- **Fields** have one soft fill and no outline, and share one width in a form. In dark mode, a field on something raised takes Ground, and a neutral button there takes Thumb.
 - **Needs you** uses the [five fixed slots](../DESIGN.md#needs-you) and no box.
 - **Copy:** the figure, label, name and buttons keep one form everywhere, and varied wording goes underneath. See [Words](../DESIGN.md#words).
 
