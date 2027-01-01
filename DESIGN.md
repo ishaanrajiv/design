@@ -67,7 +67,7 @@ The web and a native app share a look, not a layout. **On iPhone and iPad the st
 | **Settings, forms, options and lists of facts** | Grouped rows, as iOS groups them: `surface` on the page, with the system's corners. In light mode `surface` is close to the page, so a group that has no text field in it may take `field` to stand out more clearly. Hairlines only between rows inside a group. |
 | **A collection** (books, episodes, chapters, devices) | On the page, in the rows, grid or tiles the app already has. |
 | **A page about one thing** (a title, a book) | Its artwork and name first, then the lit action with glass beside it, then the rest. |
-| **A choice of source or a filter** at the head of a collection | The app's own control. A row of capsules that scrolls is fine, and the chosen one may be lit when nothing else at the head of the page is. |
+| **A choice of source or a filter** at the head of a collection | The app's own control. A row of capsules that scrolls is fine. The chosen one is lit, when nothing else at the head of the page is. |
 | **A few fixed views of one thing** (Week, Month, Year) | The system's segmented control, where it fits without stretching. |
 
 - **Three levels that can't be confused:** the page's title; a small label above a group, in secondary text and sentence case; the rows, in body text. A label as strong as its rows is no label.
@@ -78,6 +78,23 @@ The web and a native app share a look, not a layout. **On iPhone and iPad the st
 The Mac is a wide screen: settings may sit on the page beside a sidebar, with [the system's shapes](#glass-above-content-below) for controls.
 
 *Why:* a wide page has room, columns and headings to hold its sections together, so boxes only add noise. A phone shows one narrow column, where everything lines up on the same edge. With the boxes gone, a setting, its heading and its neighbour all looked alike.
+
+### The parts on iPhone and iPad
+
+These fix what a part looks like and leave its place on the screen to the app. Most iOS apps are already close to them.
+
+| Part | Its form |
+| --- | --- |
+| **Buttons** | A capsule: 50 high across the width of a page, 44 as a rule, 34 in a row, where the area that answers a tap is still 44. An icon alone is a circle of 48 over content. |
+| **The button beside the lit one** | Glass where it floats, a quiet fill (`raised`, or `thumb` on a group in dark mode) inside the content. Its text is primary and semibold. One that deletes has an icon and a verb in error text on the same fill. |
+| **Text** | Three weights. Bold for the page's title (34) and a section's heading (20). Semibold for names, buttons and group labels (17, and 16 in secondary text for a label), and for figures. Regular for settings, values (17) and second lines (15). Sizes follow Dynamic Type. |
+| **Icons** | Solid, in the colour of the text beside them; the accent only on what's on. 22 in a bar or a circle, 18 beside a word. |
+| **Toolbar** | The filter on the left, actions on the right, and Add by itself at the far right. Four at most. Entering or leaving a mode is a word (Select, Edit, Done, Cancel), not an icon. |
+| **Corners** | The system's on a group, about 26. Inside it, the outer radius minus the gap, and 12 on a picture. 6 on a book cover. A group has no outline. |
+| **A chosen capsule** | Lit, with no check: a source, a font. |
+| **A chosen row in a list** | The row stays as it is and gets a check in the accent. |
+
+*Why:* a lit capsule in a short row reads at once and is small. The same fill across a whole row outweighs everything else on the page. A raised grey capsule with a check was tried in its place and looked dull.
 
 ### Glass above, content below
 
@@ -116,7 +133,7 @@ Titles, labels and secondary lines use the system's label colours, on the web to
 
 ### Cream is a light
 
-Lit fills the one thing to do next. A ticked box takes it too, because it's small and its tick needs the contrast. The chosen view, the current page and the selected row stay quiet: they say where someone is, and that's already known. If everything on a screen is lit, nothing is.
+Lit fills the one thing to do next. A ticked box takes it too, because it's small and its tick needs the contrast. The chosen view, the current page and the selected row stay quiet: they say where someone is, and that's already known. The one exception is [a chosen capsule](#the-parts-on-iphone-and-ipad) on iPhone and iPad. If everything on a screen is lit, nothing is.
 
 ### Things sit on the page
 
@@ -151,7 +168,7 @@ On a screen, the thing to do next is lit and every other action is neutral: prim
 
 ### One point of attention
 
-Decide what the eye should find first. Give it space and the strongest type or contrast. On a reading screen, the current book and Continue belong together. A chosen filter can stay lit and a page marker can keep its tint while both take less space than the book.
+Decide what the eye should find first. Give it space and the strongest type or contrast. On a reading screen, the current book and Continue belong together. On iPhone and iPad a chosen capsule can stay lit, and everywhere a page marker can keep its tint, while both take less space than the book.
 
 Within a mark, one region carries the accent. Within a chart, light the point that matters and leave the rest unlit. An empty screen shows its mark unlit and lights it when the first item arrives.
 
@@ -163,7 +180,7 @@ When the app has a mark, let it lead on a welcome screen. Use the bare mark from
 
 Use one accent to answer “Where am I?” Keep the range in neutral ink and mark the current page, playback position or activity sample in the accent. Show the value as well. A book or recording that’s current in a list gets a check on its ordinary background.
 
-“Which option did I choose?” is answered quietly. In a switch between views, the chosen part is raised (`thumb`) on the track (`field`), with its label in primary text and semibold. In a list of choices, the chosen row gets the same tone and a check. The current page in a sidebar has a soft fill (`press`) and a semibold label, with no coloured bar beside it. Native controls keep their own selection treatment.
+“Which option did I choose?” is answered quietly. In a switch between views, the chosen part is raised (`thumb`) on the track (`field`), with its label in primary text and semibold. In a list of choices, the chosen row gets the same tone and a check; on iPhone and iPad the check is enough, and [a chosen capsule](#the-parts-on-iphone-and-ipad) is lit. The current page in a sidebar has a soft fill (`press`) and a semibold label, with no coloured bar beside it. Native controls keep their own selection treatment.
 
 ### Nest shallow
 

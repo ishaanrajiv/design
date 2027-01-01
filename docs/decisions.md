@@ -2,6 +2,16 @@
 
 What we decided, why, and what we turned down. Newest first. A product goes by its name; its mark has a name of its own (Lyrate's Riffle, Hocin's Throw).
 
+## 2027-01-01 (later): the parts on iPhone and iPad
+
+With every app's layout left alone, seven parts were decided one at a time: buttons, the second button, text weights, icons, toolbars, corners and the chosen item. They were drawn as options on the apps' own screens, then tried in Lyrate beside the version in use.
+
+- **Chosen: [the parts on iPhone and iPad](../DESIGN.md#the-parts-on-iphone-and-ipad).** Six of the seven changed little in Lyrate. They write down what the better screens already did, so that the others can follow.
+- **A chosen capsule stays lit.** Turned down: a raised grey capsule with a check in the accent. It matches the web's switch, and it looked dull beside the lit one.
+- **A chosen row in a list gets a check.** Turned down: the lit row, which was the loudest thing on its page.
+- **Bold titles on Apple platforms,** as iOS draws its own. The web keeps semibold, where titles are smaller and the pages had been approved.
+- **Turned down:** rounded rectangles for buttons, which look foreign beside the system's round ones; outlined and tinted icons; and a menu in place of toolbar buttons.
+
 ## 2027-01-01: the interface icons are a set of their own
 
 The interface icons live in [Inkset](https://github.com/ishaanrajiv/inkset-icons), under MIT, and the guide links to them. The name comes from the ink they share with the marks. Keeping them in this repository was turned down: hundreds of free drawings would sit beside marks that are reserved, and an app that only wants the icons would have to take the whole language.
