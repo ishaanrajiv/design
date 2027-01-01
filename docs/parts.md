@@ -50,7 +50,7 @@ For [local accents](colour.md#local-accents), use the app’s own adaptive colou
 | --- | --- | --- | --- | --- |
 | Name | Geist 500, tracked −0.025em, sentence case, on every platform | `--ds-wordmark-*` | none yet | Published (CSS) |
 | Text on the web | Geist, for everything: body, labels, titles and figures | `--ds-font` | | Published |
-| Title | Semibold at the large-title size (34): the system font on Apple platforms, scaling with Dynamic Type; Geist tracked −0.03em on the web | `--ds-title-font`, `-weight`, `-tracking`, `-size` | `Design.Typography.title`, `.designTitle` | Published |
+| Title | The large-title size (34): the system font in bold on Apple platforms, scaling with Dynamic Type; Geist in semibold, tracked −0.03em, on the web | `--ds-title-font`, `-weight`, `-tracking`, `-size` | `Design.Typography.title`, `.designTitle` | Published |
 | Figure | Semibold with equal-width digits: a chart's caption, a stat. The system font on Apple platforms, Geist on the web | `--ds-figure-font`, `-weight`, `-tracking`, `-numeric` | `Design.Typography.figure`, `.designFigure` | Published |
 | Text sizes on the web | Caption 12, footnote 13, working 14, subheadline 15, callout 16, body and headline 17, figure 18, title-3 20, title-2 22, figure-lead 26, title-1 28. [Which where](type.md#sizes-on-the-web) | `--ds-size-*` | the text styles themselves | Trial, published |
 | Everything else on Apple platforms | The platform's text styles (`.body`, `.headline`, `.footnote`…) | | the system's | Published |

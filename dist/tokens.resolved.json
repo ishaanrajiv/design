@@ -164,7 +164,7 @@
       "weight": 600,
       "tracking": "-0.03em",
       "size": 34,
-      "note": "The large-title size; it scales with Dynamic Type. On Apple platforms the system's large title, semibold, with its own tracking."
+      "note": "The large-title size; it scales with Dynamic Type. On Apple platforms the system's large title, bold, with its own tracking; the weight here is the web's."
     },
     "figure": {
       "weight": 600,

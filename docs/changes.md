@@ -28,9 +28,10 @@ The language is toned down, most of all on wide screens, and light mode is light
 
 Each has a fuller entry in [DESIGN.md](../DESIGN.md).
 
-- **Selection is quiet.** Move the chosen view, filter, sidebar page and list row off Lit: a raised thumb on a field track, or a soft fill. Lit stays on the next action and on ticked boxes. Controls the system draws stay as they are.
+- **Selection is quiet,** except for a chosen capsule on iPhone and iPad. Move the chosen view, filter, sidebar page and list row off Lit: a raised thumb on a field track, or a soft fill. Lit stays on the next action and on ticked boxes. Controls the system draws stay as they are.
 - **Things sit on the page, on the web.** Replace filled groups with a heading, hairlines and space. Keep a surface or a card for the exception.
 - **On iPhone and iPad, keep the structure.** Take the new colours, glass, the lit action and the icons, and leave groups, headings, switchers, tiles and buttons in the form the app had. An app that flattened its settings for this version groups them again. See [On iPhone and iPad](../DESIGN.md#on-iphone-and-ipad-the-structure-is-the-platforms).
+- **On iPhone and iPad, check the parts** against [their forms](../DESIGN.md#the-parts-on-iphone-and-ipad). A chosen capsule stays lit, a chosen row gets a check instead of a fill, and Select is a word in the toolbar. `Design.Typography.title` is now bold.
 - **Smaller corners.** 8 on controls, 12 on groups, dialogs and artwork. Buttons are no longer capsules on the web. On Apple platforms they keep the system's capsule and circle.
 - **Glass stays on Apple platforms.** Keep Liquid Glass on what floats over content or acts on the whole page, and use solid fills inside the content. An app that turned its glass buttons grey for this version turns them back. See [Glass above, content below](../DESIGN.md#glass-above-content-below).
 - **Desktop sizes on a desktop.** Body 14, controls 32, fields 36, rows 36, sections 40 apart. Touch sizes only where the main pointer is a finger.

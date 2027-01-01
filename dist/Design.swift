@@ -37,7 +37,7 @@ public enum Design {
     /// Large titles and the figures that matter, in the system font like everything else on Apple platforms.
     /// Only the wordmark is Geist.
     public enum Typography {
-        public static let title = Font.largeTitle.weight(.semibold)
+        public static let title = Font.largeTitle.weight(.bold)
         public static let figure = Font.body.weight(.semibold).monospacedDigit()
     }
 
